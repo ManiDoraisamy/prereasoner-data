@@ -530,16 +530,16 @@ class TableQuery:
         from engine.program.answer import totals_asked
 
         key, prepared = prepared_workbook(tables)
-        own_key, own = key, prepared
+        own_key, own, whole = key, prepared, database.whole or question
         links = database.links(key, tables)
         wanted = None
         if links is not None:
             key, prepared = database.connected(own_key, None, lambda: connected_workbook(own_key, own, links, database.connection))
-            wanted = TableQuery.currencies(question, key, prepared.catalog, own_key, own.catalog, links, database)
+            wanted = TableQuery.currencies(whole, key, prepared.catalog, own_key, own.catalog, links, database)
             if wanted is not None:
                 key, prepared = database.connected(own_key, wanted.asked, lambda: connected_workbook(
                     own_key, own, links, database.connection, wanted.asked, wanted.said, wanted.days))
-        plain_key, plain, whole = key, prepared, database.whole or question
+        plain_key, plain = key, prepared
         put_in = plain.catalog.amounts_put() if wanted is not None and wanted.sure else {}
         gathered, rolled, spent = database.answered(("totals", plain_key), whole, lambda: totals_asked(whole, plain, put_in))
         if rolled:

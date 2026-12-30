@@ -5,6 +5,23 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Every part of a compound question is held to the currency its question wants (2026-12-30)
+
+A question whose amounts the engine cannot give in the currency it wants is answered with a sentence that says so. The parts
+of a compound question had no such check: "Which products were never returned, and what did each bring in, in dinars?" over
+a sheet in dollars gave its amounts in dollars, in one answer with the rest and with no word of it. And a question one part
+of which names a currency ("What did we take in US dollars, and what was the largest order?") read two forms of the
+workbook, the first with its amounts in dollars and the second without, on a request's database that holds the program
+tables of one: it ended in an error. Both were found by reading the route; no evaluation set holds a compound question that
+names a currency.
+
+**Decision.** The currency is asked once, of the whole question (`engine/tables.py` `TableQuery.workbook`,
+`RequestDatabase.whole`), as what one tab's rows come to beside another's figure is, and every part reads its amounts in it.
+A part whose reading gives amounts in another one, or that names a currency of its own, is refused with the reason
+(`engine/decomposition.py` `unconverted_rejection`): its next reading that gives none is taken, and with none the chat model
+is told, as of every other rejected part. Nothing is asked more, and a question that is answered by itself is read as
+before.
+
 ## A number that no line holds is asked about all the same (2026-12-30)
 
 "Is there any wine with a quality rating of 10?", of qualities 3 to 8, was answered yes: by whether any line is other than 10. A

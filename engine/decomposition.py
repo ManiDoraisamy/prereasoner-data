@@ -267,6 +267,34 @@ def unstated_cutoff_rejection(node_id: str, question: str, limit: int | None) ->
     )
 
 
+def unconverted_rejection(node_id: str, asks: str, question: str, selection, index: int) -> str | None:
+    """Model-facing rejection when a leaf's reading gives amounts of money in another currency than the question wants.
+
+    A question of its own is answered with a sentence there, not with the amount (engine/tables.py _serve_ast,
+    engine/calculations assess_currency). A step of a fused answer has none, and until 2026-12-28 its amounts stood as
+    the sheet gives them, with no word that they were not converted. A leaf that names a currency of its own ("the orders
+    in USD and the refunds in EUR") is one too: an analysis reads its amounts in the one the whole question wants.
+    ``asks`` is the leaf's question, ``question`` the one its proposal decomposes.
+    """
+    wanted = selection.converts
+    if wanted is None:
+        return None
+    from engine.calculations import ComputationEvidence, assess_currency, unserved
+    from engine.currency_intent import currency_intent
+    from engine.program.connected import amounts_read, unmatched
+
+    named = currency_intent(asks)
+    if named is not None and named.target != wanted.asked:
+        return (
+            f"subquestion {node_id!r} asks for amounts in {named.target} and the question's others are read in "
+            f"{wanted.asked}; one analysis reads its amounts in one currency"
+        )
+    program = selection.programs[index]
+    evidence = ComputationEvidence((), amounts=amounts_read(selection.catalog, program, wanted, unmatched(selection.catalog, program)))
+    refused = next((row for row in assess_currency(question, evidence) if unserved(row)), None)
+    return None if refused is None else f"subquestion {node_id!r} cannot give its amounts in {wanted.asked}: {refused['reason']}"
+
+
 def build_decomposed_plan(
     planner,
     slug: str,
@@ -501,6 +529,8 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
             node["id"], option.query, feeds_cross
         ) or unstated_cutoff_rejection(
             node["id"], question, option.query.limit
+        ) or unconverted_rejection(
+            node["id"], node["question"], question, selection, index
         )
         if rejection is not None:
             if first_rejection is None:

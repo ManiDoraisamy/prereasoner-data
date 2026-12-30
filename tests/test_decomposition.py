@@ -523,6 +523,38 @@ def test_a_leaf_keeps_only_a_cutoff_the_question_states():
     assert plan.output
 
 
+def test_a_leaf_gives_no_amount_in_another_currency_than_the_question_wants():
+    """"Which products were never returned, with what they brought in, in dinars" over a sheet in dollars: asked alone the
+    engine says it cannot convert the amounts, and as one step of a fused answer they stood in dollars with no word
+    (found 2026-12-29 by reading the route; it had no currency check). The leaf's next reading that gives none is taken,
+    and with none the proposal is refused. Contrasts: amounts the sheet gives in the currency wanted, a sheet that names
+    no currency, a question that wants none."""
+    from engine.currency_intent import CURRENCY_UNSAID
+    from engine.program.answer import Currencies
+    from engine.program.language import Breakdown, Col, Show
+    from engine.program.names import SUM
+
+    catalog = _catalog([["product", "paid", "code"], ["Coat", 40, "USD"], ["Hat", 25, "USD"]])
+    name, paid = Col("t0", 0), Col("t0", 1)
+    totals, names = Breakdown(SUM, paid, "t0", (name,)), Show("t0", (name,), listing=True)
+
+    def reads(wanted, *programs, said="USD", leaf="available products"):
+        """Whether the fused plan of leaves read as ``programs`` holds the amounts paid."""
+        currencies = Currencies(wanted, True, {paid: said}, {"t0": None}) if wanted else None
+        planner = _leaf_planner(lambda _leaf: replace(_programs(catalog, *programs), converts=currencies))
+        proposal = _proposal()
+        proposal["subquestions"][0]["question"] = leaf
+        plan = build_decomposed_plan(planner, "answer", [], (), proposal,
+                                     question=f"available products never purchased, with what was paid{f' in {wanted}' if wanted else ''}")
+        return "c1_n" in {column.name for table in plan.tables for column in table.columns}
+    assert reads("USD", totals) and reads(None, totals) and reads("KWD", totals, said=CURRENCY_UNSAID)
+    _reject(lambda: reads("KWD", totals))
+    assert not reads("KWD", totals, names), "the reading that gives no amount is the leaf's"
+    # one analysis reads its amounts in one currency
+    assert reads("USD", totals, leaf="available products with what was paid in USD")
+    _reject(lambda: reads("USD", totals, leaf="available products with what was paid in EUR"))
+
+
 def test_leaves_over_one_table_fuse_by_the_columns_each_reads():
     """A leaf's plan declares the columns its query reads (engine/program/lowering.py plan_schema), which is all the
     store holds of a table that a request's links make wider than a SQLite table (engine/program/store.py): the fused
@@ -609,7 +641,7 @@ TESTS = [
     test_long_leaf_names_are_unique_postgres_identifiers_with_the_root_slug,
     test_long_leaf_names_keep_hash_free_labels,
     test_decomposition_tries_next_ranked_candidate_when_best_cannot_dual_lower,
-    test_a_leaf_keeps_only_a_cutoff_the_question_states,
+    test_a_leaf_keeps_only_a_cutoff_the_question_states, test_a_leaf_gives_no_amount_in_another_currency_than_the_question_wants,
     test_validation_is_closed_and_idempotent_at_transport_boundaries,
     test_size_limit_counts_utf8_bytes_not_characters,
     test_a_node_id_is_a_readable_name_because_it_names_the_sheets,

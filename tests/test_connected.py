@@ -8282,6 +8282,31 @@ def test_which_rows_of_a_tab_count_is_read_value_by_value() -> None:
     assert rolled_record("Which categories are over budget?", named.catalog) == ({}, {}, {})
 
 
+def _parts_served(questions, rule, uploads, links, of=None, hold=lambda _database: None):
+    """([the served entry's response to each question], [the form of the workbook each reads], the calls asked), all on the one
+    database of a served request (``hold`` puts on it what the request's links reach), whose questions are parts of ``of``."""
+    from engine import prepared
+    from engine.deterministic.context import analysis_execution_context
+    from tests.test_sql_ast import _hermetic_planner
+
+    class AsServed(prepared.RequestDatabase):
+        served = True
+    _use_fake_reader()
+    transport, database = FakeTransport(rule), AsServed(None)
+    database.whole, token = of, prepared._DATABASE.set(database)
+    hold(database)
+    database.link_with(lambda _tables: links)
+    try:
+        with analysis_execution_context({"slug": "answer", "revision": 1}, "", execution_mode="verify"):     # no conversation: nothing kept is read
+            planner, tables = _hermetic_planner(), normalize_tables([dict(upload) for upload in uploads])
+            served = [_with_transport(transport, lambda: planner.serve([dict(upload) for upload in uploads], question)) for question in questions]     # noqa: B023
+            forms = [_with_transport(transport, lambda: planner.workbook(question, tables, database)[0]) for question in questions]     # noqa: B023
+    finally:
+        prepared._DATABASE.reset(token)
+        database.close()
+    return served, forms, transport.bodies
+
+
 def test_the_parts_of_a_compound_question_read_the_one_form_it_needs() -> None:
     """A compound question is answered by its parts, each read by itself on the request's one database, which holds the program
     tables of one form of its workbook (engine/prepared.py RequestDatabase.program_tables). Whether a tab's rows are to be
@@ -8291,13 +8316,10 @@ def test_the_parts_of_a_compound_question_read_the_one_form_it_needs() -> None:
     part's other form is refused, which is what the whole question is there for. An evaluator's questions share a database that
     serves no one, where a second form has tables of its own."""
     from engine import prepared
-    from engine.deterministic.context import analysis_execution_context
     from tests.test_answer import _counting_rule
     from tests.test_answer import _option as option_of
     from tests.test_sql_ast import _hermetic_planner
 
-    class AsServed(prepared.RequestDatabase):
-        served = True
     whole = "What is the most any budget has had spent against it, and what is the highest budget there is?"
     parts = {"What is the most any budget has had spent against it?": TOTAL, "What is the highest budget there is?": "Budget"}
     rules = {part: _counting_rule({"form": "agg", "aggregate": "max", "measure": measure}) for part, measure in parts.items()}
@@ -8311,21 +8333,9 @@ def test_the_parts_of_a_compound_question_read_the_one_form_it_needs() -> None:
         return rules.get(state.get("question"), rules[second])(name, one, state)
 
     def asked(questions, of=None):
-        """([the served entry's response to each question], [the form each reads], the questions of the rolled call), all on one
-        database, whose questions are parts of ``of``"""
-        _use_fake_reader()
-        transport, database = FakeTransport(rule), AsServed(None)
-        database.whole, token = of, prepared._DATABASE.set(database)
-        database.link_with(lambda _tables: links)
-        try:
-            with analysis_execution_context({"slug": "answer", "revision": 1}, "", execution_mode="verify"):     # no conversation: nothing kept is read
-                planner, tables = _hermetic_planner(), normalize_tables([dict(upload) for upload in uploads])
-                served = [_with_transport(transport, lambda: planner.serve([dict(upload) for upload in uploads], question)) for question in questions]     # noqa: B023
-                forms = [_with_transport(transport, lambda: planner.workbook(question, tables, database)[0]) for question in questions]     # noqa: B023
-        finally:
-            prepared._DATABASE.reset(token)
-            database.close()
-        return served, forms, [json.loads(body["input"][len("STATE:\n"):])["question"] for body in transport.bodies if any(name.startswith("rolled_") for name in body["questions"])]
+        """_parts_served, of its calls the questions the rolled one is asked"""
+        served, forms, bodies = _parts_served(questions, rule, uploads, links, of)
+        return served, forms, [json.loads(body["input"][len("STATE:\n"):])["question"] for body in bodies if any(name.startswith("rolled_") for name in body["questions"])]
     (most, highest), forms, of = asked(parts, whole)
     assert most["error"] is None is highest["error"] and most["result"]["rows"] == [[100]] == highest["result"]["rows"], (most["error"], highest["error"], most["result"], highest["result"])
     assert most["read_as"] == f'the highest of {TOTAL} on "Budget"' and highest["read_as"] == 'the highest of Budget on "Budget"', (most["read_as"], highest["read_as"])
@@ -8340,6 +8350,43 @@ def test_the_parts_of_a_compound_question_read_the_one_form_it_needs() -> None:
         database.link_with(lambda _tables: links)
         chosen = [_with_transport(transport, lambda: planner.select_query(question, tables)) for question in parts]     # noqa: B023
     assert [tuple(map(tuple, one.rows[one.selected])) for one in chosen] == [((100.0,),)] * 2 and chosen[0].tables is not chosen[1].tables, "an evaluator's two questions, a form each"
+
+
+def test_the_parts_of_a_compound_question_are_read_in_the_one_currency_it_wants() -> None:
+    """"What did we take in US dollars, and what was the largest order?" is answered by its parts on the request's one
+    database, which holds the program tables of one form of the workbook: the part that names dollars read it with its
+    amounts in dollars and the other without, whose tables were then refused ("a request's database holds the program tables
+    of one workbook") and the question ended in an error (found 2026-12-30 by reading the route). The currency is asked of
+    the whole question, and every part reads its amounts in it. Contrasts: the parts asked as two questions read a form
+    each, the second its amounts as the sheet gives them; and a whole question that names no currency wants none for either."""
+    from engine.currency_intent import CURRENCY_OWN
+    from tests.test_answer import _counting_rule
+    from tests.test_answer import _option as option_of
+
+    whole, plain = "What was the total amount in US dollars, and what is the highest amount of one order?", "What was the total amount, and what is the highest amount of one order?"
+    dollars, own, links = f"Amount{ARROW}USD", "Amount", _links(keys=())
+    first, second = parts = ("What was the total amount in US dollars?", "What is the highest amount of one order?")
+
+    def rule(name, one, state):
+        asked = state.get("question") or ""
+        if name == "convert":
+            return {option_of(one, "USD"): 0.97, NONE: 0.02} if "US dollars" in asked else {NONE: 0.97}
+        if name == "m00":
+            return {CURRENCY_OWN: 0.9}
+        measure = dollars if any(dollars in str(text) for text in one["criteria"].values()) else own
+        return _counting_rule({"form": "agg", "aggregate": "sum" if asked == first else "max", "answer_type": "number", "measure": measure})(name, one, state)
+
+    served, forms, bodies = _parts_served(parts, rule, [ORDERS, CUSTOMERS], links, whole, _knowledgebase)
+    assert [one["error"] for one in served] == [None, None], [one["error"] for one in served]
+    assert [one["read_as"] for one in served] == [f'the total of {dollars} on "orders"', f'the highest of {dollars} on "orders"'] and len(set(forms)) == 1, ([one["read_as"] for one in served], forms)
+    asked = [json.loads(body["input"][len("STATE:\n"):])["question"] for body in bodies if "convert" in body["questions"]]
+    assert asked == [whole], ("the currency is asked once, of the whole question", asked)
+    apart = [_parts_served([part], rule, [ORDERS, CUSTOMERS], links, None, _knowledgebase) for part in parts]
+    assert [one["read_as"] for served, _forms, _bodies in apart for one in served] == [f'the total of {dollars} on "orders"', f'the highest of {own} for each Currency on "orders"'] and apart[0][1] != apart[1][1], [one["read_as"] for served, _forms, _bodies in apart for one in served]
+    (_total, highest), forms, _bodies = _parts_served(parts, rule, [ORDERS, CUSTOMERS], links, None, _knowledgebase)
+    assert len(set(forms)) == 2 and "holds the program tables of one workbook" in str(highest["error"]), (forms, highest["error"])
+    served, forms, _bodies = _parts_served(("What was the total amount?", second), rule, [ORDERS, CUSTOMERS], links, plain, _knowledgebase)
+    assert [one["error"] for one in served] == [None, None] and len(set(forms)) == 1 and all(own in one["read_as"] and dollars not in one["read_as"] for one in served), [one["read_as"] for one in served]
 
 
 def test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet() -> None:
@@ -9438,7 +9485,7 @@ TESTS = [
     test_no_figure_of_a_tabs_rows_adds_two_currencies_up,
     test_a_figure_of_the_things_whose_rows_come_to_more_than_a_number_is_read_off_their_own_tab,
     test_which_rows_of_a_tab_count_is_read_value_by_value,
-    test_the_parts_of_a_compound_question_read_the_one_form_it_needs,
+    test_the_parts_of_a_compound_question_read_the_one_form_it_needs, test_the_parts_of_a_compound_question_are_read_in_the_one_currency_it_wants,
 ]
 
 

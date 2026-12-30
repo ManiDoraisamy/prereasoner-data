@@ -139,7 +139,9 @@ closed natural-language proposal: two to four leaf questions, one to four `cross
 nodes, one output, and a stated grain. Runtime guards require the exact original question and analysis
 request identity, reject proactive or repeated decomposition, reject dead nodes, and bound Cartesian products
 by explicit leaf limits. A leaf may keep only a row cutoff the decomposed question states, so a proposal
-cannot meet that bound by inventing one. The existing AST planner independently binds every leaf; common dimension keys
+cannot meet that bound by inventing one. The existing AST planner independently binds every leaf, each on the one form of the
+workbook the whole question needs (what another tab's rows come to, the currency it wants its amounts in); a leaf whose amounts
+stand in another currency is refused. Common dimension keys
 for an anti-join come from those typed relations, and the evidence relation must preserve every physical
 dimension in the left input's grain: an evidence leaf serves the first of its contract-compatible
 readings, in ranked order, that does. The result is one `AnalysisPlan`, not independently
