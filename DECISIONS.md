@@ -5,6 +5,18 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A call Google never answers does not hold the Sheets sidebar (2026-12-30)
+
+In Google Sheets one opening of the sidebar stayed at "Preparing your sheets…" for more than three minutes: its read of
+the saved chat never reached the engine, and Google Apps Script gave neither an answer nor an error. A question asked
+meanwhile would have waited with it. Closed and opened again, the sidebar had the chat in four seconds.
+
+**Decision.** (`web/public/office/sheets/sidebar.js`) A call that reads, or that puts the same state, is made once more
+when it has been silent for 20 seconds (a tab's cells: two minutes), and the first to answer counts. A question is never
+sent twice, since each asking is a turn: when Google has not returned it 20 seconds after its live trace ended, or after
+four minutes with no sign of it, the sidebar takes the trace's answer or ends it with Try again. A retry in the
+background ends the same way and leaves its answer as it was. Nothing new is on the screen.
+
 ## What a cell shows beside its number, and what a text file says, reach the engine as they stand (2026-12-29)
 
 A rent typed as 85 and shown as "$85.00" is "85" in the CSV the browser's importer sends, so nothing the engine saw said

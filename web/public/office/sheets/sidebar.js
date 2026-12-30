@@ -24,18 +24,32 @@
   // the script reads from it: Apps Script loads no file of the page's (sheets-addon/Code.js limits_).
   var LIMITED = ['getSidebarContext', 'getWorkbookSchema', 'getWorkbookPlan', 'getWorkbookTab',
     'syncPrereasonerConversation', 'askPrereasoner', 'savePrereasonerSheetConversation'];
+
+  // Google can lose a call: neither its answer nor an error ever comes back, and the function may never have run. One lost
+  // read of the saved chat kept the sidebar at "Preparing your sheets…" and held every question asked meanwhile, until it
+  // was closed (2026-12-30). A call that may be made twice, which reads or puts the same state, is made once more when it
+  // has been silent this many ms, and the first to answer counts. A tab takes up to a minute or two to read.
+  var SILENT_MS = 20000;
+  var MADE_AGAIN_MS = {getSidebarContext: SILENT_MS, getWorkbookSchema: SILENT_MS, getWorkbookPlan: SILENT_MS,
+    getWorkbookTab: 120000, restorePrereasonerSheetConversation: SILENT_MS, savePrereasonerSheetConversation: SILENT_MS,
+    clearPrereasonerSheetConversation: SILENT_MS};
   function callServer(name, arg) {
+    var again;
     return new Promise(function (resolve, reject) {
-      var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
       if (LIMITED.indexOf(name) >= 0) arg = Object.assign({}, arg, {limits: window.UPLOAD_LIMITS});
-      if (typeof runner[name] !== 'function') {
-        reject(new Error('This copy of Prereasoner is out of date. Close and reopen the sidebar, and try again later if it still fails.'));
-      } else if (arg === undefined) {
-        runner[name]();
-      } else {
-        runner[name](arg);
+      function call() {
+        var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+        if (typeof runner[name] !== 'function') {
+          reject(new Error('This copy of Prereasoner is out of date. Close and reopen the sidebar, and try again later if it still fails.'));
+        } else if (arg === undefined) {
+          runner[name]();
+        } else {
+          runner[name](arg);
+        }
       }
-    });
+      call();
+      if (MADE_AGAIN_MS[name]) again = window.setTimeout(call, MADE_AGAIN_MS[name]);
+    }).finally(function () { window.clearTimeout(again); });
   }
 
   // In a browser signed in to several Google accounts, Apps Script sends the sidebar's calls as the
@@ -150,21 +164,35 @@
     return {conversationId: body.conversation_id || conversationId, sourceHash: body.source_hash || ''};
   }
 
+  // Fails once `ms` have passed, unless stopped.
+  function tooLong(ms) {
+    var timer, lost = new Promise(function (_, reject) {
+      timer = window.setTimeout(function () {
+        reject(new Error('The analysis is taking longer than expected. You can try again.'));
+      }, ms);
+    });
+    return {lost: lost, stop: function () { window.clearTimeout(timer); }};
+  }
+
   // A question, asked through the script and followed on its live trace. Each request is a trace of its own, with its own
   // listener: the chat service ends a refused request's trace with an error, and a request sent again under its id
   // finished from that trace (the 2026-12-15 review). A request can be cut while its turn runs on (Apps Script's own time
   // limit, a lost connection): a turn that began is then ended by its trace, with the answer or the reason. The sidebar
-  // said such a question had failed, and its answer came and was kept without it (2026-12-24).
+  // said such a question had failed, and its answer came and was kept without it (2026-12-24). A question is never sent
+  // twice: one Google lost ends as a cut one does, SILENT_MS after its trace did, and a retry, which has no trace, when
+  // it has been silent as long as both.
   async function send(request) {
-    var trace = {stop: function () {}}, asked = request;
+    var trace, asked = request;
     if (!request.retry) {
       if (signedIn) await Promise.race([signedIn.catch(function () {}),
         new Promise(function (resolve) { window.setTimeout(resolve, 5000); })]);
       asked = Object.assign({turnId: R.newTurnKey()}, request);
       trace = followTurn(asked.turnId);
+    } else {
+      trace = tooLong(R.TRACE_QUIET_MS + SILENT_MS);
     }
     try {
-      return window.RESULT_WIRE.decode(await callServer('askPrereasoner', asked));
+      return window.RESULT_WIRE.decode(await Promise.race([callServer('askPrereasoner', asked), trace.lost]));
     } catch (error) {
       if (trace.began) await trace.ended;
       if (trace.done && trace.reply) return {reply: trace.reply, conversationId: trace.conversationId};
@@ -176,14 +204,19 @@
 
   // The turn as it runs: the calls the assistant makes, each call's steps as they finish, and the reply as it is
   // written (lib/firebase-init.js subscribeTurn/subscribeRun). `ended`: the turn is done or failed (`error`: why), or
-  // nothing was heard of it for R.TRACE_QUIET_MS.
+  // nothing was heard of it for R.TRACE_QUIET_MS. `lost`: fails SILENT_MS later, when its request has not answered.
   function followTurn(id) {
-    var calls = [], subscriptions = [], end, quiet;
+    var calls = [], subscriptions = [], end, quiet, limit;
     var trace = {began: false, done: false, reply: '', error: '', conversationId: '', ended: new Promise(function (resolve) { end = resolve; }),
       stop: function () {
         window.clearTimeout(quiet);
+        if (limit) limit.stop();
         subscriptions.forEach(function (stop) { try { stop(); } catch (_) {} });
       }};
+    trace.lost = trace.ended.then(function () {
+      limit = tooLong(SILENT_MS);
+      return limit.lost;
+    });
     if (!uid || !window.subscribeTurn || !window.subscribeRun) return trace;
     function heard() {
       window.clearTimeout(quiet);
@@ -224,6 +257,7 @@
       onReply: function (text) { trace.reply = String(text || ''); draw(); },
       onConversation: function (id) { if (id) trace.conversationId = String(id); }
     }));
+    heard();                                              // a turn that never begins ends too
     return trace;
   }
 

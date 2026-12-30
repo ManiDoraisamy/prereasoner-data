@@ -138,6 +138,9 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
           const once = window.__server.workbookOptions.failOnce || {};
           const message = once[name] || failing[name];
           delete once[name];
+          // `loseOnce` never answers the next call to a function, as Google does with one it loses.
+          const lost = (window.__server.workbookOptions.loseOnce || {})[name];
+          if (lost) { delete window.__server.workbookOptions.loseOnce[name]; return; }
           // `delays`: how long a function takes, in ms. The first read of a slow sheet is a slow getSidebarContext, a later one a
           // slow getWorkbookPlan.
           const delay = (window.__server.workbookOptions.delays || {})[name] || 10;

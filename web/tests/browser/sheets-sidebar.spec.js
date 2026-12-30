@@ -945,6 +945,110 @@ test.describe('a question whose request is cut while it runs', () => {
   });
 });
 
+// Google answered nothing to one read of the saved chat, no error either: the sidebar stayed at "Preparing your sheets…",
+// a question asked meanwhile waited with it, and only closing the sidebar ended it (2026-12-30).
+test.describe('a call Google never answers', () => {
+  const kept = {conversationId: conversation, sourceHash: '', state: {client: 'google-sheets-addon', version: 2,
+    turns: [{question: 'total amount', reply: '1,860', steps: [], asks: []}], history: []}};
+
+  for (const [name, options] of [['restorePrereasonerSheetConversation', {}], ['getSidebarContext', {}], ['getWorkbookTab', {after: 120000}]]) {
+    test(`is made once more when it only reads: ${name}`, async ({page}) => {
+      await page.clock.install();
+      await openSidebar(page, orders, {}, {restored: kept, loseOnce: {[name]: true}});
+      await expect.poll(async () => (await calls(page, name)).length).toBe(1);
+      await page.clock.fastForward((options.after || 20000) - 2000);
+      expect((await calls(page, name)).length).toBe(1);
+      await expect(page.locator('#syncStatus')).toHaveText('Syncing…');
+      await page.clock.fastForward(3000);
+      await expect(page.locator('#syncStatus')).toHaveText(/^Synced/);
+      await expect(page.locator('.turn.user')).toHaveText('total amount');
+      expect((await calls(page, name)).length).toBe(2);
+      await ask(page, 'and the number of orders');
+      expect((await asked(page)).question).toBe('and the number of orders');
+    });
+  }
+
+  test('is not made again once it has answered', async ({page}) => {
+    await page.clock.install();
+    await openSidebar(page, orders, {}, {restored: kept});
+    await expect(page.locator('#syncStatus')).toHaveText(/^Synced/);
+    await page.clock.fastForward(130000);
+    for (const name of ['restorePrereasonerSheetConversation', 'getSidebarContext', 'getWorkbookTab', 'savePrereasonerSheetConversation']) {
+      expect((await calls(page, name)).length, name).toBe(1);
+    }
+  });
+
+  test('clears the chat the second time for New chat', async ({page}) => {
+    await page.clock.install();
+    await openSidebar(page, orders, {}, {restored: kept, loseOnce: {clearPrereasonerSheetConversation: true}});
+    await expect(page.locator('#syncStatus')).toHaveText(/^Synced/);
+    await page.locator('#newConversation').click();
+    await expect.poll(async () => (await calls(page, 'clearPrereasonerSheetConversation')).length).toBe(1);
+    await page.clock.fastForward(21000);
+    await expect(page.locator('.turn.user')).toHaveCount(0);
+    expect((await calls(page, 'clearPrereasonerSheetConversation')).length).toBe(2);
+  });
+
+  // A question runs once: the engine is asked, and the turn kept, for each time it is sent.
+  test('takes a question\'s answer from its trace, and never sends the question twice', async ({page}) => {
+    await page.clock.install();
+    await openSidebar(page, orders);
+    await expect(page.locator('#newConversation')).toBeEnabled();
+    await ask(page, 'total amount');
+    const turn = 'runs/sheet-user/' + (await asked(page)).turnId;
+    await expect.poll(() => page.evaluate(() => window.__rtdb.paths())).toContain('value:' + turn + '/error');
+    const says = (path, value) => page.evaluate(([path, value]) => window.__rtdb.value(path, value), [path, value]);
+    await says(turn + '/status', 'running');
+    await says(turn + '/reply', 'Total sales are US$1,860.');
+    await says(turn + '/conversation_id', conversation);
+    await says(turn + '/status', 'done');
+    await page.clock.fastForward(19000);
+    await expect(page.locator('#liveTurn')).toHaveCount(1);
+    await page.clock.fastForward(2000);
+    await expect(page.locator('#liveTurn')).toHaveCount(0);
+    await expect(page.locator('.turn-answer')).toHaveText('Total sales are US$1,860.');
+    expect((await calls(page, 'askPrereasoner')).length).toBe(1);
+  });
+
+  test('ends a retry, which leaves the answer and its Retry', async ({page}) => {
+    await page.clock.install();
+    await openSidebar(page, orders);
+    await expect(page.locator('#newConversation')).toBeEnabled();
+    await ask(page, 'total amount');
+    await asked(page);
+    await page.evaluate(conversation => {
+      window.__server.workbookOptions.loseOnce = {askPrereasoner: true};
+      window.__server.pendingAsk.ok({reply: '2', conversationId: conversation, history: [], traces: [{jobId: 'job-1',
+        question: 'total amount', check: {state: 'erred', level: 'very_likely_wrong', confidence: 0.31, reason: 'Very likely wrong.'}, views: []}]});
+    }, conversation);
+    const mark = page.locator('.turn-check');
+    await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(2);
+    await page.clock.fastForward(259000);
+    await expect(mark).toHaveClass(/check-retrying/);
+    await page.clock.fastForward(2000);
+    await expect(mark).not.toHaveClass(/check-retrying/);
+    await expect(page.locator('.turn-answer')).toContainText('2');
+    await mark.locator('summary').click();
+    await expect(mark.locator('.checkretry')).toBeVisible();
+    expect((await calls(page, 'askPrereasoner')).length).toBe(2);
+  });
+
+  test('ends a question that never began with Try again', async ({page}) => {
+    await page.clock.install();
+    await openSidebar(page, orders);
+    await expect(page.locator('#newConversation')).toBeEnabled();
+    await ask(page, 'total amount');
+    await asked(page);
+    await page.clock.fastForward(239000);
+    await expect(page.locator('#liveTurn')).toHaveCount(1);
+    await page.clock.fastForward(2000);
+    await page.clock.fastForward(21000);
+    await expect(page.locator('.answer.error')).toHaveText('The analysis is taking longer than expected. You can try again.');
+    await expect(page.locator('.turn-failure .turn-action')).toBeVisible();
+    expect((await calls(page, 'askPrereasoner')).length).toBe(1);
+  });
+});
+
 test('the send button works while the sidebar opens, as the Enter key does', async ({page}) => {
   await openSidebar(page, orders, {}, {delays: {getSidebarContext: 1500, restorePrereasonerSheetConversation: 1500}});
   await page.waitForFunction(() => window.__calls.some(call => call.name === 'getSidebarContext'));   // the read it must not wait for begins here
