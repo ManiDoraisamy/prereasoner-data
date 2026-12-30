@@ -9,6 +9,31 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The engine in production since 11:03 UTC on the public tests, not complete: HiTab's first answers 426 -> 424 and served 421 -> 419 of 500; six other questions ask something no kept answer holds: `5a54077b` (2026-12-30)
+
+`5a54077b` (engine hash 3c67a4e68203) was replayed on the paid answers the launch run kept, retries too, with no API key ($0.00), as `2ff4b673` was in
+the entry below ("The engine in production on the public tests ..."). HiTab is whole. On the two other sets six questions ask the Decisions API something new and were not answered,
+so their totals are not this engine's score. The table of `2ff4b673` stays the published one.
+
+| Set | Questions | Not answered | First answer | As served | First answer, the six taken as they were on `2ff4b673` | As served, likewise |
+|---|---:|---:|---:|---:|---:|---:|
+| HiTab test sample | 500 | 0 | 426 -> 424 | 421 -> 419 | 424 | 419 |
+| DataBench test, files within the upload limit | 450 | 3 | - | - | 388 -> 388 | 398 -> 398 |
+| WikiTableQuestions test sample, its first 489 | 489 | 3 | - | - | 393 -> 394 | 400 -> 400 |
+| **The three** | **1,439** | **6** | - | - | **1,207 -> 1,206** | **1,219 -> 1,217** |
+
+- **Two right first answers of HiTab are lost, both marked likely wrong on both engines.**
+  `ht/4ba53383e5adda924eea3bf632b92ea9`, "of the approximately 709,700 seh doctoral degree holders in the labor force in 2010, how many percent in
+  mathematics and statistics?": the sheet holds a block of head counts and, under it, a block of unemployment rates with the same row names. The answer was
+  32,500 / 709,700 and is (32,500 + 1.5) / (709,700 + 2.4): a rate is added to a head count.
+  `ht/5a49c629798990b6e9a26703f274a152`, "... what was the increase in rate?": 21, the sheet's own "change in rate" in percent, is now 1, the rate of 2019
+  less that of 2018; the key is 21.
+- **One first answer of WikiTableQuestions is won**, `nu-2367`; its retry had already served it right.
+- **Not answered**: `db/074_Lift/4`, `/20`, `/22`; `nu-186`, `nu-2154`, `nu-672`. Five retries had no kept answer either: `db/074_Lift/26`, `/29`, `/30`,
+  `db/070_OpenFoodFacts/10` and HiTab's `4ba53383...`.
+- Neon and Opus are as in the entry below: the grader is the same file. `db/070_OpenFoodFacts/13` is corrected in the record as there.
+- Records: `regress/sets/public/records/live-5a54077b/`, each unanswered question an error row.
+
 ## A figure every single row is worked out with stays on its rows, and an order's amount after its discount is set against a further figure: 88 -> 98 of 99 questions right at the first answer; none of 1,960 never-read first answers moves, 1,612 -> 1,612, wrong with no warning 136 -> 136: `5a54077b` (2026-12-30)
 
 One commit on the engine of the entry below (`8db73fcd`, engine hash 6384b3598f21); its engine hash is 3c67a4e68203. That engine was live from 06:38 to 07:04 UTC

@@ -14,7 +14,9 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
 [5a54077b](https://github.com/ManiDoraisamy/prereasoner-data/commit/5a54077b) (engine hash `3c67a4e68203`), live since
 2026-12-30 at 11:03 UTC (engine `prereasoner-api-00669-foq`, chat `prereasoner-chat-00377-wef`), with Option 1 settings
 (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). It reads several linked
-tabs better (`spider/results/RESULTS.md`, its two newest entries on the engine). It was not run on the public sets below. On
+tabs better (`spider/results/RESULTS.md`, its two newest entries on the engine). It has no complete run of
+the public sets below: on HiTab it gives 424 right first answers and serves 419, two fewer of each than the table, and six
+questions of the two other sets are not answered yet (`regress/sets/public/records/live-5a54077b/`). On
 the 1,960 questions of the keep gate it won none and lost none, with as many wrong answers that carry no warning, against
 [2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), the engine live
 before it, which the table is of (`regress/sets/gates/2026-12-30-q53-cand.json`, `regress/sets/gates/2026-12-30-q54-cand.json`).
