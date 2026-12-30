@@ -1608,6 +1608,32 @@ class Catalog:
             lines = tuple(None if line is None else lines[line] for line in self.parents[hop][2])
         return other, key, lines
 
+    @cached_property
+    def _thing_keys(self) -> dict[tuple[str, tuple[int, ...]], int | None]:
+        return {}
+
+    def thing_key(self, table_id: str, positions: tuple[int, ...]) -> int | None:
+        """The position of the column that names, on each line of table ``table_id``, the one thing all the columns at
+        ``positions`` are facts of, as another tab holds them: the leaves' Name, of the pay and the age the staff's tab
+        holds; the orders' "Order → Customer", of a city reached through both. None where one of them is the line's own (a
+        quantity, an amount at the rate of the line's day), where they are of two things, where two writings of the key name
+        one thing (it would be read once for each), and where every line names another thing, so nothing is read again."""
+        if (held := self._thing_keys.get((table_id, positions), "")) != "":
+            return held
+        chains = {self.hops(table_id, position) if position >= 0 else () for position in positions}
+        key, chain = None, next(iter(chains), ())
+        if len(chains) == 1 and chain:
+            key = chain[0][1] if len(chain) == 1 else next(
+                (at for at in range(len(self.table(table_id).columns)) if self.hops(table_id, at) == chain[:-1] and self.owner(table_id, at) == chain[-1]), None)
+        if key is not None:
+            table, parent = self.table(table_id), self.parent(table_id, key)
+            named = [(fold_of, line) for fold_of, line, data in zip(table.folds[key], parent[2], table.is_data) if data and line is not None] if parent is not None else []
+            things = {line for _fold, line in named}
+            if not things or len(things) == len(named) or len(things) != len({fold_of for fold_of, _line in named}):
+                key = None
+        self._thing_keys[(table_id, positions)] = key
+        return key
+
     def keys_again(self, table_id: str, position: int, part: str) -> bool:
         """Whether the column at ``position``, on the side of request table ``part`` (store.py trail_table), is a column
         of that table's own that is a key into the same table: the customers' rep reports to another line of the staff.

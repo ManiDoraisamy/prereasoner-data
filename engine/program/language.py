@@ -1893,6 +1893,22 @@ class Taken:
 SUMMED_IN = (COUNT, *NUMBER_AGGREGATES)     # the figures read with a long table's summary lines as well as without (Agg.summaries)
 
 
+# The figures that a second line naming the same thing changes. The highest, the lowest and the number of different values of
+# a fact another tab holds are the same whether a thing is read once or for every line that names it, and a count of lines is of lines.
+READ_ONCE = (SUM, AVG, RATIO, *SERIES_AGGREGATES, PERCENTILE)
+
+
+def _read_once(program: "Agg | Rank | Breakdown | Groups", functions: tuple[str | None, ...], otherwise: bool = False) -> None:
+    """What a figure of the things a column of its lines names is (``once``): each thing the kept lines name, or a
+    group's lines, read once, however many of them name it. "What is the total salary of everyone who took a holiday"
+    is of the people the leaves' lines name, and the salary stands on the staff's tab: read for every leave, those who took
+    two counted twice, 230,000 for 141,000 (made-up sheets, 2026-12-29). The lines behind it are the ones the conditions
+    keep, so a condition reads each of them as it does without. ``otherwise``: the figure takes its lines in a
+    way of its own (cell by cell, by their place, by an absence)."""
+    if program.once is not None and (otherwise or program.once.table != program.table or program.once.position < 0 or not set(functions) <= set(READ_ONCE) or addresses_printed(program.where)):
+        raise ValueError("a figure of things each read once is a total, an average or another figure that a second line naming one would change, of its table's data lines")
+
+
 @dataclass(frozen=True, slots=True)
 class Agg:
     """f of a measure over the data lines the conditions keep. Blanks and text cells are skipped; count takes no measure, a distinct count a column. magnitude states the result by its size.
@@ -1935,8 +1951,10 @@ class Agg:
     # does: "how many customers has never ordered anything from us" was answered 0, the customers whose own id is
     # blank, where 17 are on no order (2026-12-25)
     absent: Absent | None = None
+    once: Col | None = None     # each thing this key column names read once, however many of the kept lines name it (_read_once)
 
     def __post_init__(self):
+        _read_once(self, (self.function,), self.cells or self.taken is not None or self.absent is not None or self.summaries)
         if self.absent is not None and (self.function not in SUMMED_IN and self.function != COUNT_DISTINCT or self.function != COUNT and not isinstance(self.measure, Col)
                                         or self.absent.key.table != self.table or self.magnitude or self.taken is not None or self.cells or self.summaries or self.items
                                         or self.grain is not None or self.also is not None or addresses_printed(self.where)):
@@ -2157,6 +2175,7 @@ class Rank:
     power: int = 0
     written: int = 0
     parts: tuple[str | None, ...] = ()
+    once: Col | None = None     # each thing this key column names read once in a group's figure (_read_once)
 
     @property
     def several(self) -> bool:
@@ -2181,6 +2200,7 @@ class Rank:
         return self.entity == ENTITY_LINE and self.nth > 1 and self.tie is None and isinstance(self.measure, Col) and self.shown == (self.measure,)
 
     def __post_init__(self):
+        _read_once(self, (self.function,), self.entity != ENTITY_GROUP or self.kept is not None)
         if not _times_shown(self.timed, self.shown) or (self.timed and self.entity != ENTITY_LINE):
             raise ValueError("a cell read with its time of day is one a ranking of lines shows")
         if not _parts_shown(self) or self.parts and (self.entity != ENTITY_LINE or self.tie is not None and self.parts[0] is not None):
@@ -2548,8 +2568,10 @@ class Breakdown:
     bounds: tuple[str, float] | None = None
     power: int = 0
     written: int = 0
+    once: Col | None = None     # each thing this key column names read once in a group's figures (_read_once)
 
     def __post_init__(self):
+        _read_once(self, tuple(function for function, _measure in self.figures), self.by_column)
         _in_a_size(self, any(not isinstance(measure, DateOf) for _function, measure in self.figures))
         if self.also or self.by_column or self.bounds is not None:
             self._several()
@@ -2691,6 +2713,7 @@ class Groups:
     named: Col | None = None
     stated: Quantity | None = None
     grain: str | None = None
+    once: Col | None = None     # each thing this key column names read once in the figure a group is kept by (_read_once)
 
     @property
     def written(self) -> float | None:
@@ -2698,6 +2721,7 @@ class Groups:
         return self.number if self.stated is None else self.stated.numbers[0]
 
     def __post_init__(self):
+        _read_once(self, (self.function,))
         if self.named is not None and (not self.listing or self.grain is not None or self.named == self.key or self.named.table != self.table or self.named.position < 0):
             raise ValueError("a name is shown beside the keys of listed groups, from another column of their table")
         if self.kept not in KEPT or self.key.table != self.table or self.key.position < 0 or addresses_labels(self.where):
@@ -3104,7 +3128,7 @@ def one_by_one(program: Program) -> "tuple[Agg | Breakdown, ...]":
     if program.groups:     # a count is in no unit: the lines of each unit counted, it groups them as a key does
         return tuple(replace(program, function=function, measure=measure, also=(), power=0, written=0, **({"keys": program.groups, "unit": None} if function in (COUNT, COUNT_DISTINCT) else {}))
                      for function, measure in program.figures)
-    return tuple(Agg(function, measure, program.table, program.where) for function, measure in program.figures)
+    return tuple(Agg(function, measure, program.table, program.where, once=program.once) for function, measure in program.figures)
 
 
 def both_ends(program: Program) -> tuple[Rank, ...]:
@@ -3696,6 +3720,48 @@ def over_lines(program: Program, where: tuple) -> Program:
     keeps them by that figure of those lines too."""
     kept = getattr(program, "kept", None)
     return replace(program, where=where, kept=replace(kept, where=where)) if isinstance(kept, Groups) else replace(program, where=where)
+
+
+def _with_figures(program: Program, changed: Callable[[Program], Program]) -> Program:
+    """A program with each of its figures as ``changed`` gives it: both sides of a calc or a check, the one a stated figure is."""
+    if isinstance(program, Stated):
+        return replace(program, figure=_with_figures(program.figure, changed))
+    if isinstance(program, (Calc, Check)):
+        return replace(program, left=_with_figures(program.left, changed), right=None if program.right is None else _with_figures(program.right, changed))
+    return changed(program)
+
+
+def read_again(program: Program) -> Program:
+    """A program that reads each thing once in a figure (READ_ONCE) with it read again for every line that names it."""
+    return _with_figures(program, lambda figure: replace(figure, once=None) if getattr(figure, "once", None) is not None else figure)
+
+
+def figures_once(program: Program) -> "tuple[Agg | Rank | Breakdown | Groups, ...]":
+    """The figures of a program that read each thing a key names once (READ_ONCE), in the order it holds them."""
+    if isinstance(program, Stated):
+        return figures_once(program.figure)
+    if isinstance(program, (Calc, Check)):
+        return tuple(figure for side in (program.left, program.right) if side is not None for figure in figures_once(side))
+    return () if getattr(program, "once", None) is None else (program,)
+
+
+def worked_from(figure: "Agg | Rank | Breakdown | Groups") -> tuple[Col, ...]:
+    """The columns a figure, or each of a breakdown's, is worked out from; () where one of them only counts."""
+    measures = [measure for _function, measure in figure.figures] if isinstance(figure, Breakdown) else [figure.measure]
+    return () if any(measure is None or isinstance(measure, (GroupCalc, LineOrder)) for measure in measures) else tuple(dict.fromkeys(column for measure in measures for column in measure_columns(measure)))
+
+
+def read_once(program: Program, catalog) -> Program:
+    """A program with each thing read once in every figure of its that a second line naming one changes (READ_ONCE): a figure
+    of what another tab holds of the things a key of the lines names (Catalog.thing_key). Itself where it has none."""
+    def of_things(figure: Program) -> Program:
+        if not isinstance(figure, (Agg, Rank, Breakdown, Groups)) or (key := catalog.thing_key(figure.table, tuple(column.position for column in worked_from(figure)))) is None:
+            return figure
+        try:
+            return replace(figure, once=Col(figure.table, key))
+        except ValueError:     # a figure a second line does not change, or one of its lines in a way of its own
+            return figure
+    return _with_figures(program, of_things)
 
 
 def own_day(program: Show | Agg) -> tuple[str, InPeriod] | None:

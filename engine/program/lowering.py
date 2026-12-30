@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import fields, is_dataclass, replace
+from functools import wraps
 
 from engine.numeric import hundredth
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
@@ -55,6 +56,10 @@ LOWEST_HELD = "lowest"     # the lowest number, or the earliest day, a group of 
 KEEPS = "keeps"             # the figure that keeps a group, where another ranks it (Rank.kept)
 ALSO = "key_2"             # a second key's cell beside the first, where the groups are the pairs two columns make
 EACH = "each"              # the cell of the group a row is the best of (Rank.each), first in the row
+THINGS = "things"           # the derived table of the things a figure's lines name, each once (language.READ_ONCE)
+THING = "thing"             # what names the thing there
+OF_IT = "of_it"             # a fact of it
+FIRST_LINE = "first_line"   # the first line that names it
 TIED_LINE = "tied_line"     # the line number a line rank's tied lines are ordered by (execute drops it from the answer)
 # The places a time given in a unit of its own is worked out to: a cell's hours (8:05 is 8.08333...) are no exact number,
 # and 31:50 came to 1910.00000000000007 minutes (2026-12-25).
@@ -586,6 +591,78 @@ def _order_cut(program: Agg, table):
     return BooleanExpr("OR", (Comparison(value, beyond, literal), BooleanExpr("AND", (Comparison(value, "=", literal), places))))
 
 
+def _of_things_once(build):
+    """What writes a figure's query, for a figure of things each read once too (language.READ_ONCE): the query it writes of
+    the lines, over the things they name (_over_things)."""
+    @wraps(build)
+    def built(program, catalog, *rest, **more):
+        if program.once is None:
+            return build(program, catalog, *rest, **more)
+        return _over_things(build(replace(program, once=None), catalog, *rest, **more), program.once)
+    return built
+
+
+def _over_things(node, key: Col):
+    """``node`` with each statement in it that works a figure out of the lines of ``key``'s table reading, in place of the
+    lines its conditions keep, the things ``key`` names on them (_figures_of_things). A statement over groups has none of
+    its own: the groups it reads are such a statement's, and so is a figure of all of them that its filter holds a group
+    against. What a line is held against (the average of a column of its own) is of the lines still."""
+    if isinstance(node, SelectQuery):
+        if node.from_table != sql_table(key.table):
+            return replace(node, from_table=_over_things(node.from_table, key), where=_over_things(node.where, key))
+        return _figures_of_things(node, key) if next(_nodes((node.select, node.having, node.order_by), Aggregate), None) is not None else node
+    if isinstance(node, tuple):
+        return tuple(_over_things(item, key) for item in node)
+    if not is_dataclass(node):
+        return node
+    changed = {field.name: new for field in fields(node) if (new := _over_things(old := getattr(node, field.name), key)) is not old}
+    return replace(node, **changed) if changed else node
+
+
+def _figures_of_things(query: SelectQuery, key: Col) -> SelectQuery:
+    """A statement's groups and figures out of the things ``key`` names on the lines it keeps, each once: a derived table with
+    one row for each thing of a group, which holds what the figures read of it. An end of what the lines themselves hold (the
+    first of them, by which a sheet's groups stand; the lowest number of a range) is worked out there, thing by thing, and the
+    statement's is the end of those. So "the average pay by department of those who took leave" is read as a person would: the
+    people of each department's leaves listed once, then averaged."""
+    line = Aggregate("MIN", ColumnRef(query.from_table, LINE, SQLType.INTEGER))
+    told, rows, ends = {}, [], [SelectItem(line, FIRST_LINE)]
+
+    def hold(expression, name: str) -> None:
+        if expression not in told:
+            told[expression] = ColumnRef(THINGS, name, expression_type(expression))
+            rows.append(SelectItem(expression, name))
+
+    for at, group in enumerate(query.group_by):
+        hold(group, f"{KEY}_{at}")
+    hold(_fold(key), THING)
+    told[line] = Aggregate("MIN", ColumnRef(THINGS, FIRST_LINE, SQLType.INTEGER))
+    for figure in dict.fromkeys(_nodes((query.select, query.having, query.order_by), Aggregate)):
+        if figure in told:
+            continue
+        if figure.function in ("MIN", "MAX"):
+            ends.append(SelectItem(figure, f"{FIRST_LINE}_{len(ends)}"))
+            told[figure] = Aggregate(figure.function, ColumnRef(THINGS, ends[-1].alias, expression_type(figure)))
+        else:
+            for column in dict.fromkeys(_nodes(figure, ColumnRef)):
+                hold(column, f"{OF_IT}_{len(rows)}")
+
+    def of_things(node):
+        if isinstance(node, tuple):
+            return tuple(map(of_things, node))
+        if not is_dataclass(node):
+            return node
+        if node in told:
+            return told[node]
+        changed = {field.name: new for field in fields(node) if (new := of_things(old := getattr(node, field.name))) is not old}
+        return replace(node, **changed) if changed else node
+
+    things = SelectQuery((*rows, *ends), query.from_table, where=query.where, group_by=tuple(row.expression for row in rows))
+    return replace(query, select=of_things(query.select), from_table=SubquerySource(things, THINGS), where=None, group_by=of_things(query.group_by),
+                   having=of_things(query.having), order_by=of_things(query.order_by))
+
+
+@_of_things_once
 def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
     table = program.table
     if program.function == COLUMN_COUNT:     # the sheet's own columns, one row each, counted by their names
@@ -709,6 +786,7 @@ def _group_calc(held: GroupCalc, where: tuple[Condition, ...], catalog: Catalog)
     return value, _where(guard, either), Comparison(value, "IS NOT", Literal(None)) if without else None
 
 
+@_of_things_once
 def _breakdown_query(program: Breakdown, catalog: Catalog) -> SelectQuery:
     """One row per group: its key cells (and its unit) by fold, then the figure; groups in the order they first appear,
     the days of a week from Monday to Sunday, the groups no column lists from the lowest: a range by the lowest number,
@@ -766,6 +844,7 @@ def _each_column_query(program: Breakdown, catalog: Catalog) -> SelectQuery:
     return SelectQuery((SelectItem(name, KEY), *_values(figures)), peers, joins=joins, where=_where(*terms), group_by=(name,), order_by=(placed,))
 
 
+@_of_things_once
 def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
     """A ranking, its top, its first few or the one at a place. One asked inside each group (``each``) orders the rows by
     the group's cell first, shows it first, and its limit, ties and offset hold inside each (SelectQuery.within); a whole
@@ -950,6 +1029,7 @@ def _groups_counted(held: SQLType = SQLType.TEXT) -> Aggregate:
     return Aggregate("COUNT", ColumnRef(GROUPS, KEY, held), distinct=True)
 
 
+@_of_things_once
 def _groups_query(program: Groups, catalog: Catalog) -> SelectQuery:
     """The groups of a key kept by a figure of their own (Groups), counted or listed: the groups and their figures as a
     derived table, the kept ones those whose figure compares with the number; a list gives their keys, the largest
@@ -1081,6 +1161,7 @@ def _kept_cell(program: Show, numeric: bool) -> ScalarSubquery:
     return ScalarSubquery(SelectQuery((SelectItem(value, VALUE),), sql_table(program.table), where=_where(*map(_condition, program.where)), order_by=tuple(order), limit=1))
 
 
+@_of_things_once
 def _top_value(program: Rank, catalog: Catalog, numeric: bool, line: bool = False) -> ScalarSubquery:
     """The one value a rank of one gives a check: the top line's shown cell (its number, or its folded text; with line,
     its line number) or the top group's folded key; a tie goes to the first line in sheet order, or the first key."""

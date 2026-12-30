@@ -3677,6 +3677,12 @@ def sheet_contract(response, tables, truth=None, *, evidence=None, headless=0) -
             while grouping is not None and grouping.get("op") in ("convert", "filter", "cross") and (grouping.get("inputs") or [None])[0] in views_by:
                 grouping = views_by[grouping["inputs"][0]]      # a figure worked out for each group, the groups that hold one kept
             below = (grouping.get("inputs") or [None])[0] if grouping is not None and grouping.get("op") == "group_agg" else None
+            while (things := views_by.get(below)) is not None:     # the groups of a sheet of things each once stand in the order of the lines that name them, which that sheet's own rows do not
+                while things is not None and things.get("op") in ("convert", "filter", "cross"):
+                    things = views_by.get((things.get("inputs") or [None])[0])
+                if things is None or things.get("op") != "group_agg":
+                    break
+                below = (things.get("inputs") or [None])[0]
             broken += _ordered(view, told[name], (ordered, told[ordered]), grouping is not None and grouping.get("op") == "group_agg", told.get(below))
         drawn[name] = sheet
         views_by[name] = view

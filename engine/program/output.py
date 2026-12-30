@@ -27,7 +27,7 @@ from engine.program.language import PERIOD_FIRST, PERIOD_LAST, PeriodSpan, days_
 from engine.program.names import OWN_FIRST, OWN_LAST
 from engine.program.language import CompareEach, CompareFigure, figures_apart, held_by, InUnit, is_a_share, needed_sides, one_over_another, part_of_itself, Quantity, worked_figures, worked_out, says_enough
 from engine.program.names import LIMIT_ANY, LIMIT_EVERY, LIMIT_FEWER, LIMIT_HALF, LIMIT_JUST, LIMIT_LEAST, LIMIT_MORE, LIMIT_MOST, LIMIT_NONE
-from engine.program.language import group_gap
+from engine.program.language import figures_once, group_gap, read_again
 from engine.program.names import A_CODE, A_COMPANY, A_DATE, A_NAME, A_NUMBER, A_PERSON, A_PLACE, COLUMN_COUNT, ENTITY_PEER, LOWEST
 from engine.program.names import ITEMS, KEPT_STANDS, OPENS
 from engine.program.names import AMOUNT_PLUS, AMOUNT_SHARE, WORDS_AT
@@ -819,6 +819,8 @@ def _size_told(program: Breakdown | Rank, catalog: Catalog) -> str:
 
 def read_as(program: Program, catalog: Catalog) -> str:
     """The program in the sheet's own words."""
+    if things := dict.fromkeys(_name(catalog, figure.once) for figure in figures_once(program)):     # "the average of Name → Pay on "Leave" where Days is above 5, each Name counted once"
+        return f"{read_as(read_again(program), catalog)}, {' and '.join(f'each {name}' for name in things)} counted once"
     if isinstance(program, Check):
         return _check_words(program, catalog)
     if isinstance(program, Stated):

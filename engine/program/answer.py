@@ -55,7 +55,7 @@ from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
 from engine.program.index import index_of, stated_probability, words_of
 from engine.program.execute import run
-from engine.program.language import Check, Col, Groups, Program, Stated, by_day, columns_of, coordinates, end_of_days, is_sound, other_ways, turned, with_times
+from engine.program.language import Check, Col, Groups, Program, Stated, by_day, columns_of, coordinates, end_of_days, is_sound, other_ways, read_once, turned, with_times
 from engine.program.mark import EDGE, mark_formula
 from engine.program.naming import with_names
 from engine.program.units import holds_two_units, in_full
@@ -804,6 +804,27 @@ def _says_nothing(candidate, decoder: Decoder) -> bool:
     return bool(candidate.rows) or isinstance(program, Groups) and program.listing or getattr(program, "absent", None) is not None or decoder.reads_no_line(program)
 
 
+def _with_things_once(listed: Sequence, tables: RequestTables, expected, ran: dict) -> tuple:
+    """A list's candidates and, behind each that works its figure out of what another tab holds of the things its lines name, the
+    same of each thing once (language.read_once), where that is another answer. The right reading of "what is the total pay of
+    those who took a holiday" stood on no list, two of them away twice, and the choice said none of them at 0.96
+    (made-up sheets, 2026-12-29)."""
+    catalog = tables.catalog
+    scored = [candidate.verified.scored for candidate in listed]
+    once = {held.program: twin for held in scored if (twin := read_once(held.program, catalog)) != held.program}
+    if not once:
+        return tuple(listed)
+    ran_once = {verified.scored.program: verified for verified in verify([replace(held, program=once[held.program]) for held in scored if held.program in once], tables, expected, top=DECODE_K, ran=ran)}
+    answer_of = lambda verified: answer_key(asked_rows(verified.scored.program, verified.result.rows, catalog))     # noqa: E731
+    out = []
+    for candidate in listed:
+        out.append(candidate)
+        twin = ran_once.get(once.get(candidate.verified.scored.program))
+        if twin is not None and twin.result is not None and answer_of(twin) != answer_of(candidate.verified):
+            out.append(replace(candidate, verified=twin))
+    return tuple(out)
+
+
 def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in_view: str | None, decoded: Decoded, ran: dict, late: bool = True, told: Mapping[str, str] | None = None) -> _Listing:
     """The list one reading builds of its decode: verified and scored. ran: each program's verification by its expected
     answer type, shared by the lists of one question. Of a sheet laid out by the items its cells list or by its cells,
@@ -830,7 +851,7 @@ def _listing(question: str, prepared: Prepared, tables: RequestTables, fused, in
                 continue
             nothing += 1
         listed.append(candidate)
-    listed = tuple(listed)
+    listed = _with_things_once(listed, tables, fused.expected, ran)
     lines = tuple(read_as(candidate.verified.scored.program, catalog) for candidate in listed)
     asked = [asked_rows(candidate.verified.scored.program, candidate.rows, catalog) for candidate in listed]
     answers = tuple(map(answer_key, asked))
@@ -1527,7 +1548,7 @@ def _answered(question: str, prepared: Prepared, tables: RequestTables, active_s
     probabilities = late_probabilities = kinds_probabilities = None
     if stock.questions is not None or ask_late or ask_kinds:
         divides = any(held.reading.scores.get(coordinate(SLOT_CALC_OP, OVER), 0.0) > 0 for held in (fused, late_fused))
-        twins_state, twins_questions, pairs = twins_record(question, [(listing.programs, listing.lines) for listing in (stock, late, kinded)], divides)
+        twins_state, twins_questions, pairs = twins_record(question, [(listing.programs, listing.lines) for listing in (stock, late, kinded)], catalog, divides)
         tables_state, tables_questions, readings = tables_record(question, [listing.programs for listing in (stock, late, kinded)], catalog, in_view)
         with span("decisions_choose"), ThreadPoolExecutor(max_workers=4) as beside:
             twins_call = beside_call(beside, twins_state, twins_questions)

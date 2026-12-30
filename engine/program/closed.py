@@ -94,7 +94,7 @@ from engine.program.names import SLOT_STANDS, STANDS_EVERY, STANDS_NAMED
 from engine.program.names import MARK_WITH, MARK_WITHOUT, SLOT_MARKED
 from engine.program.names import ACROSS_OP, COMPARE_OPS, FIGURES_APART, FIGURES_LINES, FIGURES_ONE, FIGURES_PART, SLOT_FIGURES
 from engine.program.names import NE, SLOT_CALC_LEFT, SLOT_CELLS, SLOT_FILTER, SLOT_KEY
-from engine.program.language import TOGETHER, is_an_amount, one_by_one
+from engine.program.language import TOGETHER, figures_once, is_an_amount, one_by_one, read_again, worked_from
 from engine.program.names import CELL_TEXTS, SLOT_ASKED_UNIT, SLOT_HELD_UNIT, SLOT_IN_UNIT
 from engine.program.output import ordinal
 from engine.program.scoring import Reading
@@ -9045,6 +9045,16 @@ DATED_QUESTION = ("The question says one time (a year, a month, a day), and a li
 EITHER_OR_BOTH_QUESTION = ("The question says two things a line of the sheet may hold. Does it ask for the lines that hold both of them, or for the lines "
                            "that hold either? Both, where the two are said of the same ones (\"joined and left in 2020\", \"red ones that were "
                            "sold\"); either, where it says or, or adds up two kinds (\"late or damaged\", \"the red ones and the sold ones\").")
+# A figure of what another tab holds of the things a tab's lines name, of each thing once (language.READ_ONCE) and of every line
+# again. "What is the total salary of everyone who took a holiday" is the first, 141,000, and was answered 230,000, two of
+# them away twice; "how much did the visits of November bring in" is the second, though the fee stands with the class
+# (made-up sheets, 2026-12-29). Asked of 52 such phrases in English, German, French and Spanish, 26 of them kept back
+# until the wording stood, the likelier of the two was the one meant for 51 (2026-12-30).
+ONCE_QUESTION = ("Each row of '{lines}' names one {thing}, and several rows may name the same one. '{things}' says of each {thing} its {facts}. The question asks for one figure worked out of {facts}. "
+                 "Is a {thing} that several rows name counted once in it, or again for every row that names it? once = the question is about the {thing}s themselves, those that the rows pick out, and "
+                 "{facts} is a fact of each that no further row adds to. again = the question is about what the rows record, each a sale, a trip, a visit of its own, and every one of them adds the {facts} "
+                 "of the {thing} it names. none if the question asks for no such figure.")
+ONCE_OR_AGAIN = ("once, however many rows name it", "again for every row that names it")
 # One reading on the lines of two tables or more: the customers counted on their own table (793) and among one region's
 # orders (629), the people of three countries and of those countries' cities (7,561,900 and 2,947,140).
 WHOSE_LINES_QUESTION = (
@@ -9060,10 +9070,13 @@ TWIN_COLUMNS = 12          # its first columns,
 TWIN_CHARS = 24            # and what a cell of theirs begins with
 
 
-def twins_record(question: str, listings: Sequence[tuple[Sequence[Program], Sequence[str]]], divides: bool = True) -> tuple[dict, dict, dict[str, tuple[tuple[Program | None, ...], ...]]]:
+def twins_record(question: str, listings: Sequence[tuple[Sequence[Program], Sequence[str]]], catalog: Catalog, divides: bool = True) -> tuple[dict, dict, dict[str, tuple[tuple[Program | None, ...], ...]]]:
     """The twins call, beside the choice: lines of a list that read one thing the question says two or three ways, and which
     of them it says. (STATE, questions, the twins each question settles), all empty where no list offers any. The options
     are the lines of the first such twins, so a value the question names by another word ("women") needs no matching.
+
+    once_1, once_2, ...: a figure of the things a key of the lines names, each read once, and the same figure of every line
+    (ONCE_QUESTION): one question for each fact the lists read of what a key names.
 
     division: a division and the same one turned round. Both stand at one score, and the choice took the figure named first
     over the one named second whatever was asked: "how many times the average age of female is the average age of male" is
@@ -9101,6 +9114,21 @@ def twins_record(question: str, listings: Sequence[tuple[Sequence[Program], Sequ
                 shown = told_apart([lines[offered[twin]] for twin in twins if twin is not None])
                 questions["dated"] = {"instructions": DATED_QUESTION, "criteria": {**dict(zip([option for option, twin in zip(TWINS, twins) if twin is not None], shown)), NONE: "none of these"}}
             pairs.setdefault("dated", {})[twins] = None
+    facts: dict[tuple, str] = {}     # what the lists read of the things a key names -> its question
+    for programs, _lines in listings:
+        offered = set(programs[:CHOOSE_K])
+        for program in programs[:CHOOSE_K]:
+            if not (figures := figures_once(program)) or (again := read_again(program)) not in offered:
+                continue
+            read = (figures[0].once, tuple(dict.fromkeys(column for figure in figures for column in worked_from(figure))))
+            if read not in facts:
+                key, columns = read
+                facts[read] = f"once_{len(facts) + 1}"
+                owners = [catalog.owner(column.table, column.position) for column in (key, *columns)]
+                thing, *names = (catalog.table(table).columns[position].name for table, position in owners)
+                questions[facts[read]] = {"instructions": ONCE_QUESTION.format(lines=catalog.table(key.table).tab, thing=thing, things=catalog.table(owners[1][0]).tab, facts=" and ".join(f"'{name}'" for name in names)),
+                                          "criteria": {**dict(zip(TWINS, ONCE_OR_AGAIN)), NONE: "neither"}}
+            pairs.setdefault(facts[read], {})[(program, again)] = None
     return ({"question": question} if questions else {}), questions, {name: tuple(held) for name, held in pairs.items()}
 
 

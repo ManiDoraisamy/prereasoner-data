@@ -8733,15 +8733,15 @@ def test_the_division_asked_for_is_the_one_the_question_words() -> None:
     age = Col("t0", 1); women, men = (Agg(AVG, age, "t0", (Equals(Col("t0", 0), who),)) for who in ("female", "male"))
     over, turned, plain = Calc(women, OVER, men), Calc(men, OVER, women), women
     lines = ["the women's over the men's", "the women's", "the men's over the women's"]
-    state, questions, pairs = twins_record("how many times the average age of female is the average age of male", [((plain,), ("the women's",)), ((over, plain, turned), lines)])
+    state, questions, pairs = twins_record("how many times the average age of female is the average age of male", [((plain,), ("the women's",)), ((over, plain, turned), lines)], None)
     pair = pairs["division"]
     assert pair == ((over, turned),) and state == {"question": "how many times the average age of female is the average age of male"}
     assert questions["division"]["criteria"] == {"qa": lines[0], "qb": lines[2], NONE: "neither"}
-    assert twins_record("how many", [((plain, over), lines[:2])]) == ({}, {}, {})
+    assert twins_record("how many", [((plain, over), lines[:2])], None) == ({}, {}, {})
     highest, lowest = (Rank(ENTITY_GROUP, "t0", end, measure=age, function=AVG, key=Col("t0", 0), figure=True) for end in (HIGHEST, LOWEST))
     ends = Calc(highest, OVER, lowest)
-    assert twins_record("how many", [((ends, plain), lines[:2])]) == ({}, {}, {}), "the two ends of one ranking stand one way alone"
-    assert twins_record("how many", [((ends, over, turned), lines)])[2] == {"division": ((over, turned),)}, "and the pair beside them is asked"
+    assert twins_record("how many", [((ends, plain), lines[:2])], None) == ({}, {}, {}), "the two ends of one ranking stand one way alone"
+    assert twins_record("how many", [((ends, over, turned), lines)], None)[2] == {"division": ((over, turned),)}, "and the pair beside them is asked"
     chosen = {"r00": 0.6, "r01": 0.1, "r02": 0.2, NONE: 0.1}
     settled = settled_as_asked(chosen, (over, plain, turned), pair, {"qa": 0.1, "qb": 0.85, NONE: 0.05})
     assert abs(settled["r00"] - 0.8 * 0.1 / 0.95) < 1e-9 and abs(settled["r02"] - 0.8 * 0.85 / 0.95) < 1e-9 and settled["r01"] == 0.1 and settled[NONE] == 0.1, settled
@@ -8808,12 +8808,12 @@ def test_a_stretch_of_time_is_said_of_one_date_or_of_both() -> None:
     on_both, first, second, other = of(InPeriod(sold, month), InPeriod(bought, month)), of(InPeriod(sold, month)), of(InPeriod(bought, month)), of()
     lines = ["sold and bought in 2015-09", "sold in 2015-09", "bought in 2015-09", "every line"]
     question = "how many bottles did we sell in September 2015"
-    state, questions, pairs = twins_record(question, [((on_both, first, second, other), lines)])
+    state, questions, pairs = twins_record(question, [((on_both, first, second, other), lines)], None)
     assert state == {"question": question} and set(questions) == {"dated"} and pairs == {"dated": ((on_both, first, second),)}, (questions, pairs)
     assert [questions["dated"]["criteria"][option] for option in ("qa", "qb", "qc")] == lines[:3] and set(questions["dated"]["criteria"]) == {"qa", "qb", "qc", NONE}
-    _state, questions, pairs = twins_record(question, [((on_both, second, other), [lines[0], lines[2], lines[3]])])
+    _state, questions, pairs = twins_record(question, [((on_both, second, other), [lines[0], lines[2], lines[3]])], None)
     assert pairs == {"dated": ((on_both, None, second),)} and set(questions["dated"]["criteria"]) == {"qa", "qc", NONE}, "one of the two alone"
-    assert twins_record(question, [((first, second, other), lines[1:])]) == ({}, {}, {}) and twins_record(question, [((on_both, other), [lines[0], lines[3]])]) == ({}, {}, {})
+    assert twins_record(question, [((first, second, other), lines[1:])], None) == ({}, {}, {}) and twins_record(question, [((on_both, other), [lines[0], lines[3]])], None) == ({}, {}, {})
     chosen = {"r00": 0.6, "r01": 0.2, "r02": 0.1, "r03": 0.05, NONE: 0.05}
     settled = settled_as_asked(chosen, (on_both, first, second, other), ((on_both, first, second),), {"qa": 0.1, "qb": 0.8, "qc": 0.1, NONE: 0.0})
     assert abs(settled["r01"] - 0.9 * 0.8) < 1e-9 and abs(settled["r00"] - 0.09) < 1e-9 and settled["r03"] == 0.05
@@ -8821,9 +8821,9 @@ def test_a_stretch_of_time_is_said_of_one_date_or_of_both() -> None:
     assert abs(settled["r02"] - 0.7 * 0.75) < 1e-9 and settled["r01"] == 0.2, "a reading not offered keeps its own"
     late, damaged = Equals(Col("t0", 3), "late"), Equals(Col("t0", 4), "damaged")
     either, both = of(Either(late, damaged)), of(late, damaged)
-    _state, questions, pairs = twins_record("which came late or damaged", [((either, both, other), ["late or damaged", "late and damaged", "every line"])])
+    _state, questions, pairs = twins_record("which came late or damaged", [((either, both, other), ["late or damaged", "late and damaged", "every line"])], None)
     assert set(questions) == {"both"} and pairs == {"both": ((either, both),)} and questions["both"]["criteria"]["qa"] == "late or damaged"
-    assert twins_record("which came late", [((either, other), ["late or damaged", "every line"])]) == ({}, {}, {})
+    assert twins_record("which came late", [((either, other), ["late or damaged", "every line"])], None) == ({}, {}, {})
 
 
 def test_the_table_whose_lines_the_question_asks_about_is_asked_where_two_hold_its_figure() -> None:

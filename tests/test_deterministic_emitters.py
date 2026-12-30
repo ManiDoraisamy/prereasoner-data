@@ -1933,10 +1933,10 @@ def test_a_query_over_groups_counts_lists_and_places_them_in_both_programs():
     # Contrast: a query over the lines themselves lowers as before, with no stage named for groups.
     plain = lower_select_query("plain", replace(counted, where=None), schema, ())
     assert not any("_groups_" in view.name for view in plain.views)
-    # Negative: a derived table that is no grouped query, and an outer query that groups again, stay refused.
+    # Negative: a derived table that is no grouped query, and an outer query that joins its groups to a table, stay refused.
     for bad in (SelectQuery((SelectItem(Aggregate("COUNT", Star()), "value"),),
                             SubquerySource(SelectQuery((SelectItem(city, "city"),), "orders"), "groups")),
-                replace(kept(counted, ">", 1), select=(SelectItem(key, "city"), SelectItem(Aggregate("COUNT", Star()), "n")), group_by=(key,))):
+                replace(kept(counted, ">", 1), joins=(Join("orders", key, city),))):
         try:
             lower_select_query("refused", bad, schema, ())
         except UnsupportedDeterministicPlan:

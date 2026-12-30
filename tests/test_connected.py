@@ -3857,6 +3857,11 @@ def _census():
         ("name with the fewest lines in 2024 of those on at least 1", Rank(N.ENTITY_GROUP, "t0", N.LOWEST, (in_2024,), key=name, function=N.COUNT, kept=Groups("t0", name, N.COUNT, (in_2024,), None, N.GE, 1))),
         # a group's own figure against one over all the lines, or against the average group's (2026-12-25)
         ("names with more than a fifth of the total score", Groups("t0", name, N.SUM, (), score, N.GT, 0.2, listing=True, share=True)),
+        # each thing a column of the lines names read once (2026-12-30): in one figure, in each group's, in the one a group is ranked or kept by
+        ("average amount, each currency once", Agg(N.AVG, amount, "t1", once=D["Currency"])),
+        ("total and average amount by desk, each currency once", Breakdown(N.SUM, amount, "t1", keys=(D["Desk"],), also=((N.AVG, amount),), once=D["Currency"])),
+        ("desk with the highest average amount, each currency once", Rank(N.ENTITY_GROUP, "t1", key=D["Desk"], function=N.AVG, measure=amount, once=D["Currency"])),
+        ("desks by total above 2, each currency once", Groups("t1", D["Desk"], N.SUM, (), amount, N.GT, 2, listing=True, once=D["Currency"])),
         ("number of years with more than 15% of the lines", Groups("t0", C["Year"], N.COUNT, (), None, N.GT, 0.15, share=True)),
         ("name with the lowest average bonus of those with more than a fifth of the total score",
          Rank(N.ENTITY_GROUP, "t0", N.LOWEST, key=name, function=N.AVG, measure=bonus, kept=Groups("t0", name, N.SUM, (), score, N.GT, 0.2, share=True))),
@@ -7615,6 +7620,141 @@ def test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_s
             assert [row[keyed] for row in combined["rows"]] == ["Travel", "Food", "Travel", None], combined["rows"]
 
 
+LEAVES = ("Leave", ["Name", "Kind", "Days"], [["Ann Lee", "Holiday", 6], ["Ann Lee", "Sick", 8], ["Bo Day", "Holiday", 10], ["Cy Fox", "Holiday", 7], ["Cy Fox", "Holiday", 9],
+                                               ["Di Orr", "Sick", 2], ["Di Orr", "Sick", 3], ["Bo Day", "Holiday", 4]])
+STAFF_PAID = ("Staff", ["Name", "Department", "Salary", "Bonus"], [["Ann Lee", "Sales", 40000, 1000], ["Bo Day", "Sales", 52000, 500], ["Cy Fox", "Finance", 61000, 900],
+                                                                    ["Di Orr", "Finance", 45000, 700], ["Ed Poe", "IT", 30000, 100]])
+
+
+def test_a_figure_of_the_things_another_tab_names_reads_each_of_them_once() -> None:
+    """"What is the total salary of everyone who took a holiday?" over a tab of leaves and one of staff was 230,000 for
+    141,000, two people away twice counted twice, and its right answer stood on no list (made-up sheets, 2026-12-29). A figure
+    of what another tab holds of the things a tab's lines name can read each thing once (language.READ_ONCE): an average, a total, a median, a rate, of each
+    group's things, ranked and kept by, in a calculation, each worked out here by hand from the two tabs. Both programs give
+    it, its sheets keep the contract and list the things once, its line says so, and no formula is claimed for it.
+    Contrastive: the highest pay, a count, a figure of the line's own or one that mixes the two reads the lines as ever.
+    Negative: nothing changes where no two lines name one thing, and the form refuses a figure a second line does not
+    change."""
+    from statistics import mean, median
+
+    from engine.program import names as N
+    from engine.program.execute import run, run_dual
+    from engine.program.language import Agg, Breakdown, Calc, Check, Col, Compare, Equals, Groups, Rank, RowArithmetic, Show, Stated, read_again, read_once
+    from engine.program.output import formula, read_as
+    from tests.test_program import _raises, _same
+
+    _plain, linked = _people_linked([LEAVES, STAFF_PAID], [("Leave", "Name", "Staff", "Name")], {})
+    catalog, uploads = linked.catalog, _uploads_of(LEAVES, STAFF_PAID)
+    at = lambda name: Col("t0", _names(catalog).index(name))     # noqa: E731
+    who, kind, days, pay, bonus, department = at("Name"), at("Kind"), at("Days"), at(f"Name{ARROW}Salary"), at(f"Name{ARROW}Bonus"), at(f"Name{ARROW}Department")
+    staff = {name: {"Department": of, "Salary": salary, "Bonus": more} for name, of, salary, more in STAFF_PAID[2]}
+    leaves = [dict(zip(LEAVES[1], line), **staff[line[0]]) for line in LEAVES[2]]
+
+    def once(what, keep=lambda line: True, by=None):
+        """{each group's name: the figures of its people, each once}; the figures alone where nothing is grouped."""
+        groups = {}
+        for line in leaves:
+            if keep(line):
+                groups.setdefault(line[by] if by else None, {})[line["Name"]] = line[what]
+        return {name: list(held.values()) for name, held in groups.items()} if by else list(groups[None].values())
+
+    long, long_kept = (Compare(days, N.GT, 5.0),), lambda line: line["Days"] > 5
+    holiday = (Equals(kind, "holiday"),)
+    salaries, by_department, by_kind = once("Salary", long_kept), once("Salary", by="Department"), once("Salary", by="Kind")
+    assert mean(salaries) == 51000 and mean(line["Salary"] for line in leaves if long_kept(line)) == 50800, "Ann and Cy are away twice"
+    top = lambda totals, sign=1: max(totals.items(), key=lambda held: sign * held[1])     # noqa: E731
+    totals = {name: sum(held) for name, held in by_department.items()}
+    several = {(line["Kind"], line["Department"], line["Name"]): line["Salary"] for line in leaves}
+    pairs = {}
+    for (one, other, _name), held in several.items():
+        pairs[(one, other)] = pairs.get((one, other), 0) + held
+    group = lambda **more: Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, (), pay, key=department, function=N.SUM, **more)     # noqa: E731
+    cases = [
+        (Agg(N.AVG, pay, "t0", long), [(mean(salaries),)]), (Agg(N.SUM, pay, "t0", holiday), [(sum(once("Salary", lambda line: line["Kind"] == "Holiday")),)]),
+        (Agg(N.MEDIAN, pay, "t0", long), [(median(salaries),)]), (Agg(N.DEVIATION, pay, "t0", long), None), (Agg(N.PERCENTILE, pay, "t0", long, level=50), [(median(salaries),)]),
+        (Agg(N.RATIO, RowArithmetic(bonus, N.OVER, pay), "t0", long), [(sum(once("Bonus", long_kept)) / sum(salaries),)]),
+        (Agg(N.SUM, RowArithmetic(pay, N.PLUS, bonus), "t0", long), [(sum(salaries) + sum(once("Bonus", long_kept)),)]),
+        (Breakdown(N.AVG, pay, "t0", (department,)), [(name, mean(held)) for name, held in by_department.items()]),
+        (Breakdown(N.SUM, pay, "t0", (kind,), also=((N.AVG, pay),)), [(name, sum(held), mean(held)) for name, held in by_kind.items()]),
+        (Breakdown(N.SUM, pay, "t0", (kind, department)), [(*names, held) for names, held in pairs.items()]),
+        (Breakdown(N.SUM, pay, "t0", (), long, also=((N.AVG, bonus),)), [(sum(salaries), mean(once("Bonus", long_kept)))]),
+        (Breakdown(N.AVG, pay, "t0", (days,), grain=f"{N.GRAIN_WIDTH}:5"), None),
+        (group(), [top(totals)]), (group(every=True), sorted(totals.items(), key=lambda held: -held[1])), (group(nth=2), [sorted(totals.items(), key=lambda held: -held[1])[1]]),
+        (group(ends=True), [top(totals), top(totals, -1)]), (group(each=kind), None), (group(also=kind), None), (group(by_size=True), [top(totals)]), (group(power=3, every=True), None), (group(tie=N.TIE_UP), [top(totals)]),
+        (Groups("t0", department, N.SUM, (), pay, N.GT, 95000.0, listing=True), [(name,) for name, held in totals.items() if held > 95000]),
+        (Groups("t0", department, N.AVG, (), pay, N.GT, 45000.0), [(sum(mean(held) > 45000 for held in by_department.values()),)]),
+        (Groups("t0", department, N.SUM, (), pay, N.GT, 0.5, listing=True, share=True), [(name,) for name, held in totals.items() if held > 0.5 * sum(once("Salary"))]),
+        (Groups("t0", department, N.KEPT_OVERALL, (), pay, N.GT, listing=True), [(name,) for name, held in by_department.items() if mean(held) > mean(once("Salary"))]),
+        (Groups("t0", department, N.KEPT_AVERAGE, (), pay, N.GT, listing=True), [(name,) for name, held in totals.items() if held > mean(totals.values())]),
+        (Calc(Agg(N.SUM, pay, "t0", long), N.OVER, Agg(N.SUM, days, "t0", long)), [(sum(salaries) / sum(line["Days"] for line in leaves if long_kept(line)),)]),
+        (Stated(Agg(N.AVG, pay, "t0", long), 3, 1), [(51.0,)]), (Check(N.VERSUS, Agg(N.AVG, pay, "t0", long), N.GT, 50900.0), [("True",)]),
+        (Check(N.SAME, Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, (), pay, key=kind, function=N.SUM), right=Rank(N.ENTITY_GROUP, "t0", N.HIGHEST, (), bonus, key=kind, function=N.SUM)), None),
+    ]
+    tables = RequestTables(catalog)
+    for program, wanted in cases:
+        read = read_once(program, catalog)
+        assert read != program and read_again(read) == program, program
+        run_dual(read, tables)
+        rows = [tuple(row) for row in run(read, tables).rows]
+        assert wanted is None or _same(sorted(rows, key=str), sorted(wanted, key=str)), (read_as(read, catalog), rows, wanted)
+        assert read_as(read, catalog) == f"{read_as(program, catalog)}, each Name counted once" and "NA()" in formula(read, tables), (read_as(read, catalog), formula(read, tables))
+        response = _response(catalog, read, _served_record(catalog, read))
+        assert not (broken := _census_breaks(response["views"], response, uploads)), (read_as(read, catalog), broken)
+    sheets = _trail_record(catalog, read_once(Agg(N.AVG, pay, "t0", long), catalog))["views"]
+    listed = next(view for view in sheets if view["label"] == "each Name, Salary once")
+    assert sorted(map(tuple, listed["rows"])) == [("Ann Lee", 40000), ("Bo Day", 52000), ("Cy Fox", 61000)] and sheets[-1]["rows"] == [[51000]], (listed, sheets[-1])
+    for program in (Agg(N.MAX, pay, "t0", long), Agg(N.COUNT, None, "t0", long), Agg(N.COUNT_DISTINCT, department, "t0"), Agg(N.SUM, days, "t0"), Agg(N.SUM, RowArithmetic(pay, N.TIMES, days), "t0"),
+                    Breakdown(N.COUNT, None, "t0", (department,)), Breakdown(N.SUM, pay, "t0", (kind,), also=((N.SUM, days),)), Show("t0", (pay,), long, listing=True),
+                    Rank(N.ENTITY_LINE, "t0", N.HIGHEST, (), pay, (who,)), Agg(N.AVG, Col("t1", 2), "t1")):
+        assert read_once(program, catalog) == program, program
+    assert _raises(lambda: Agg(N.MAX, pay, "t0", once=who)) and _raises(lambda: Agg(N.COUNT, None, "t0", once=who)) and _raises(lambda: Agg(N.AVG, pay, "t0", once=Col("t1", 0)))
+    single = (LEAVES[0], LEAVES[1], [LEAVES[2][0], LEAVES[2][2], LEAVES[2][3], LEAVES[2][5]])
+    _plain, linked = _people_linked([single, STAFF_PAID], [("Leave", "Name", "Staff", "Name")], {})
+    assert read_once(Agg(N.AVG, pay, "t0"), linked.catalog) == Agg(N.AVG, pay, "t0"), "each leave names another person"
+    # a fact two keys away: the credit of the customers whose orders came back, whom the returns reach through the order
+    returned = ("Returns", ["Return", "Order"], [["r1", "o1"], ["r2", "o2"], ["r3", "o3"], ["r4", "o1"]])
+    orders = ("Orders", ["Order", "Customer"], [["o1", "Dunn"], ["o2", "Dunn"], ["o3", "Eke"], ["o4", "Fry"]])
+    credit = ("Customers", ["Customer", "Credit"], [["Dunn", 100], ["Eke", 40], ["Fry", 7]])
+    _plain, linked = _people_linked([returned, orders, credit], [("Returns", "Order", "Orders", "Order"), ("Orders", "Customer", "Customers", "Customer")], {})
+    catalog = linked.catalog
+    reached = Agg(N.SUM, Col("t0", _names(catalog).index(f"Order{ARROW}Customer{ARROW}Credit")), "t0")
+    read = read_once(reached, catalog)
+    assert read.once == Col("t0", _names(catalog).index(f"Order{ARROW}Customer")), read
+    tables = RequestTables(catalog)
+    run_dual(read, tables)
+    assert [[list(row) for row in run(program, tables).rows] for program in (reached, read)] == [[[340]], [[140]]], "Dunn's credit, once for his three returns"
+    print("  PASS  a figure of the things another tab names reads each of them once")
+
+
+def test_whether_a_thing_counts_once_or_for_every_line_is_a_question_of_its_own() -> None:
+    """Behind each figure of what another tab holds of the things its lines name stands the same figure of each thing once,
+    where that is another answer, and beside the choice one question asks which of the two is meant (closed.ONCE_QUESTION):
+    "What is the average pay of the people who took leave?" is of the people, "How much did the visits bring in?" of every
+    visit, though the fee stands with the class. The served answer follows it either way, and stays the choice's where it
+    knows neither. Contrastive: the highest pay and a figure of the leaves' own days have no such reading, whatever is said
+    of the others on their lists."""
+    from tests.test_datasets import sheet_contract
+    into = (KeyLink("Leave", "Name", 0, "Staff", "Name", 0),)
+    question = "What is the average salary of the people who took leave?"
+    reads = {"form": "agg", "aggregate": "avg", "measure": f"Name{ARROW}Salary"}
+    pay = {name: salary for name, _department, salary, _bonus in STAFF_PAID[2]}
+    leaves = (*LEAVES[:2], LEAVES[2][:5])     # Ann and Cy twice, Bo once
+    of_people, of_leaves = sum(pay[name] for name in {line[0] for line in leaves[2]}) / 3, sum(pay[line[0]] for line in leaves[2]) / 5
+    assert (of_people, of_leaves) == (51000, 50800)
+    for said, wanted in (({"qa": 0.9, "qb": 0.05, NONE: 0.05}, of_people), ({"qa": 0.05, "qb": 0.9, NONE: 0.05}, of_leaves), ({"qa": 0.1, "qb": 0.1, NONE: 0.8}, of_leaves)):
+        [response], asked = _asked_of_two_tabs([question], reads, {"once_1": lambda _question, said=said: said}, sheets=(leaves, STAFF_PAID), keys=into)
+        assert response["error"] is None and response["result"]["rows"] == [[wanted]], (said, response["result"], response["read_as"])
+        assert ("each Name counted once" in response["read_as"]) == (wanted == of_people), response["read_as"]
+        assert sheet_contract(response, _uploads_of(leaves, STAFF_PAID)) == []
+        [words] = [words for name, words in asked if name == "once_1"]
+        assert words.startswith("Each row of 'Leave' names one Name, and several rows may name the same one. 'Staff' says of each Name its 'Salary'."), words
+        assert len({words for name, words in asked if name.startswith("once_")}) == len([name for name, _words in asked if name.startswith("once_")]), "one question for each fact"
+    for reads, wanted in (({"form": "agg", "aggregate": "max", "measure": f"Name{ARROW}Salary"}, 61000), ({"form": "agg", "aggregate": "avg", "measure": "Days"}, 8)):
+        [response], _asked = _asked_of_two_tabs([question], reads, dict.fromkeys(("once_1", "once_2", "once_3"), lambda _question: {"qa": 0.9, "qb": 0.05, NONE: 0.05}), sheets=(leaves, STAFF_PAID), keys=into)
+        assert response["error"] is None and response["result"]["rows"] == [[wanted]] and "counted once" not in response["read_as"], (response["result"], response["read_as"])
+    print("  PASS  whether a thing counts once or for every line is a question of its own")
+
+
 def test_what_a_sheets_notes_state_stays_with_the_connected_workbook() -> None:
     """A served question is read on the connected workbook: the statements of the titles and notes (Catalog.said) and the
     column of the lines' notes are its own as they are the plain one's, and the links' columns stand after them."""
@@ -8380,7 +8520,8 @@ TESTS = [
     test_the_sheets_of_a_place_several_share_show_all_who_stand_there,
     test_a_limit_over_several_columns_and_several_periods_are_told_on_their_sheet,
     test_a_table_is_not_counted_by_the_name_each_of_its_own_lines_has, test_keys_that_run_in_a_ring_have_one_column_that_stands_for_them_all,
-         test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
+         test_the_key_of_a_tab_two_keys_away_over_one_column_stands_on_the_combined_sheet, test_a_figure_of_the_things_another_tab_names_reads_each_of_them_once,
+    test_whether_a_thing_counts_once_or_for_every_line_is_a_question_of_its_own, test_a_thing_given_by_its_key_is_given_with_the_name_another_tab_holds_for_it, test_a_key_into_its_own_tab_and_one_a_key_reaches_say_their_names, test_what_a_sheets_notes_state_stays_with_the_connected_workbook, test_a_trail_writes_a_time_and_a_day_without_a_year_as_the_sheet_does,
     test_the_sheets_are_told_as_the_engine_reads_them,
     test_an_answer_calls_each_sheet_by_the_name_on_its_tab,
     test_months_tabs_read_as_one_answer_with_the_names_on_the_tabs,

@@ -112,33 +112,9 @@ def lower_select_query(
         raise UnsupportedDeterministicPlan(
             "aliases are not supported"
         )
-    scalar_aggregate = (
-        bool(query.select)
-        and not query.group_by
-        and all(isinstance(item.expression, Aggregate) for item in query.select)
-    )
-    harmless_scalar_order = scalar_aggregate and (
-        not query.order_by or query.limit in (None, 1)
-    )
-    if query.limit is not None and not query.order_by and not harmless_scalar_order:
-        raise UnsupportedDeterministicPlan("unordered LIMIT is not supported")
     if any(join.alias is not None or join.kind != "INNER" for join in query.joins):
         raise UnsupportedDeterministicPlan("only unaliased inner joins are supported")
-    # A query may rank by a value it does not show ("the customers' names, by total spend"): each such term is
-    # computed beside the shown values under a name of its own, and the sort keeps only the shown ones.
-    shown_names = _select_names(query.select)
-    ranking_only = () if harmless_scalar_order else tuple(dict.fromkeys(
-        term.expression for term in query.order_by
-        if term.expression not in {item.expression for item in query.select}
-    ))
-    if ranking_only:
-        if query.distinct:
-            raise UnsupportedDeterministicPlan("DISTINCT cannot rank by an unprojected expression")
-        used = set(shown_names)
-        query = replace(query, select=query.select + tuple(
-            SelectItem(expression, _next_unique(f"rank_{index}", used))
-            for index, expression in enumerate(ranking_only, 1)
-        ))
+    query, shown = _ranked_beside(query)
 
     table_order = (query.from_table,) + tuple(join.table for join in query.joins)
     if len(table_order) != len(set(table_order)):
@@ -312,10 +288,54 @@ def lower_select_query(
             raise UnsupportedDeterministicPlan("a longest run is selected alone")
         views.append(RunView(f"{slug}_run", views[-1].name, _select_names(query.select)[0],
                              _predicate(run.predicate, bound), _value(run.order, bound)))
-        try:
-            return AnalysisPlan(slug, table_specs, tuple(views))
-        except (ValueError, TypeError) as exc:
-            raise UnsupportedDeterministicPlan(str(exc)) from exc
+    else:
+        table_specs = _worked_out(slug, query, shown, schema, foreign_keys, table_specs, views, views[-1].name, bound, views[0].name, len(anchors))
+    try:
+        return AnalysisPlan(slug, table_specs, tuple(views))
+    except (ValueError, TypeError) as exc:
+        raise UnsupportedDeterministicPlan(str(exc)) from exc
+
+
+def _order_says_nothing(query: SelectQuery) -> bool:
+    """Whether a query gives one row of aggregates, which no order and no first row changes."""
+    return bool(query.select) and not query.group_by and all(isinstance(item.expression, Aggregate) for item in query.select) and (not query.order_by or query.limit in (None, 1))
+
+
+def _ranked_beside(query: SelectQuery) -> tuple[SelectQuery, tuple[str, ...]]:
+    """A query may rank by a value it does not show ("the customers' names, by total spend"): each such term is computed
+    beside the shown values under a name of its own, and the sort keeps only the shown ones. (The query with those values
+    beside the shown ones; the shown ones' names, none where it shows all it ranks by.)"""
+    if _order_says_nothing(query):
+        return query, ()
+    if query.limit is not None and not query.order_by:
+        raise UnsupportedDeterministicPlan("unordered LIMIT is not supported")
+    names = _select_names(query.select)
+    ranking_only = tuple(dict.fromkeys(
+        term.expression for term in query.order_by
+        if term.expression not in {item.expression for item in query.select}
+    ))
+    if not ranking_only:
+        return query, ()
+    if query.distinct:
+        raise UnsupportedDeterministicPlan("DISTINCT cannot rank by an unprojected expression")
+    used = set(names)
+    return replace(query, select=query.select + tuple(
+        SelectItem(expression, _next_unique(f"rank_{index}", used))
+        for index, expression in enumerate(ranking_only, 1)
+    )), names
+
+
+def _worked_out(slug: str, query: SelectQuery, shown: tuple[str, ...], schema: Sequence[Mapping[str, object]], foreign_keys: Sequence[Mapping[str, object]],
+                table_specs: tuple[TableSpec, ...], views: list, rows: str, bound: Mapping, every: str, anchors: int) -> tuple[TableSpec, ...]:
+    """The stages of a query behind the rows it keeps (the stage ``rows``), appended to ``views``: its groups' figures or
+    the values it shows, its different rows, their order and its limit. The plan's tables, with those a subquery of a
+    figure reads. shown: the names the sort keeps (_ranked_beside); bound: the name a stage holds each value under that
+    the query reads, none where its rows are a table's own; every: the stage of all the rows it reads, which a share is
+    of; anchors: how many subqueries of its filter stand before."""
+    before = len(views)
+
+    def last() -> str:
+        return views[-1].name if len(views) > before else rows
 
     # A share (sql_ast.share_of) is its part, aggregated with the rest, over the same aggregate of every
     # row the query reads: the whole, crossed in after the reduction and divided out.
@@ -403,7 +423,7 @@ def lower_select_query(
         if calculations:
             views.append(
                 CalculatedView(
-                    f"{slug}_calculated", views[-1].name, tuple(calculations)
+                    f"{slug}_calculated", last(), tuple(calculations)
                 )
             )
         # A group is a column or a period of a date column ("total amount by month" groups by its year-month).
@@ -425,30 +445,30 @@ def lower_select_query(
         views.append(
             ReducedView(
                 f"{slug}_total",
-                views[-1].name,
+                last(),
                 tuple(aggregate_values),
                 tuple(grouped),
             )
         )
         if worked:
             figures: dict[object, str] = dict(parts)
-            rows = views[-1].name
-            for at, whole in enumerate(dict.fromkeys(_outer_nodes(tuple(worked.values()), ScalarSubquery)), len(anchors) + 1):
+            stage = last()
+            for at, whole in enumerate(dict.fromkeys(_outer_nodes(tuple(worked.values()), ScalarSubquery)), anchors + 1):
                 branch = lower_select_query(f"{slug}_anchor_{at}", whole.query, schema, foreign_keys)
                 table_specs = _with_tables(table_specs, branch)
                 views.extend(branch.views)
-                rows, figures[whole] = _beside(views, slug, at, rows, str(branch.output), branch.view_columns()[str(branch.output)])
-            views.append(CalculatedView(f"{slug}_calculated" + ("_2" if calculations else ""), rows, tuple(     # numbered after the one that works a line's own out
+                stage, figures[whole] = _beside(views, slug, at, stage, str(branch.output), branch.view_columns()[str(branch.output)])
+            views.append(CalculatedView(f"{slug}_calculated" + ("_2" if calculations else ""), stage, tuple(     # numbered after the one that works a line's own out
                 SelectedValue(output_names[index], _value(expression, figures)) for index, expression in worked.items())))
             if query.having is not None:     # the groups the figure cannot be worked out for are in no answer
-                views.append(FilteredView(f"{slug}_kept", views[-1].name, _predicate(query.having, {
+                views.append(FilteredView(f"{slug}_kept", last(), _predicate(query.having, {
                     item.expression: name for item, name in zip(query.select, output_names, strict=True)})))
-            views.append(ProjectedView(f"{slug}_result", views[-1].name, tuple(SelectedValue(name, ViewValue(name)) for name in output_names)))
+            views.append(ProjectedView(f"{slug}_result", last(), tuple(SelectedValue(name, ViewValue(name)) for name in output_names)))
         if sizes:
             views.append(
                 CalculatedView(
                     f"{slug}_sizes",
-                    views[-1].name,
+                    last(),
                     tuple(
                         SelectedValue(output_names[index], FunctionValue("ABS", ViewValue(f"{output_names[index]}_part")))
                         for index in sizes
@@ -458,7 +478,7 @@ def lower_select_query(
             views.append(
                 ProjectedView(
                     f"{slug}_sized",
-                    views[-1].name,
+                    last(),
                     tuple(SelectedValue(name, ViewValue(name)) for name in output_names),
                 )
             )
@@ -469,13 +489,13 @@ def lower_select_query(
                     raise UnsupportedDeterministicPlan("a share of a calculated or distinct aggregate")
                 operand = None if isinstance(part.operand, Star) else _value(part.operand)
                 wholes.append(AggregateValue(f"{output_names[index]}_whole", part.function, operand, second=_second(part)))
-            total = views[-1].name
-            views.append(ReducedView(f"{slug}_whole", views[0].name, tuple(wholes)))
-            views.append(CrossView(f"{slug}_with_whole", total, views[-1].name))
+            total = last()
+            views.append(ReducedView(f"{slug}_whole", every, tuple(wholes)))
+            views.append(CrossView(f"{slug}_with_whole", total, last()))
             views.append(
                 CalculatedView(
                     f"{slug}_shares",
-                    views[-1].name,
+                    last(),
                     tuple(
                         SelectedValue(
                             output_names[index],
@@ -492,7 +512,7 @@ def lower_select_query(
             views.append(
                 ProjectedView(
                     f"{slug}_result",
-                    views[-1].name,
+                    last(),
                     tuple(SelectedValue(name, ViewValue(name)) for name in output_names),
                 )
             )
@@ -509,15 +529,15 @@ def lower_select_query(
                 query.select, _select_names(query.select), strict=True
             )
         )
-        views.append(ProjectedView(f"{slug}_result", views[-1].name, values))
+        views.append(ProjectedView(f"{slug}_result", last(), values))
     if query.distinct:
         # DISTINCT identifies the whole projected tuple. Grouping carries all
         # source-row occurrences into that tuple without choosing a duplicate.
         views.append(ReducedView(
-            f"{slug}_distinct", views[-1].name, (),
+            f"{slug}_distinct", last(), (),
             tuple(SelectedValue(name, ViewValue(name)) for name in _select_names(query.select)),
         ))
-    if query.order_by and not harmless_scalar_order:
+    if query.order_by and not _order_says_nothing(query):
         output_names = _select_names(query.select)
         order = []
         for term in query.order_by:
@@ -551,19 +571,16 @@ def lower_select_query(
         views.append(
             SortedView(
                 f"{slug}_top_results" if query.limit is not None else f"{slug}_sorted",
-                views[-1].name,
+                last(),
                 tuple(order),
                 query.limit,
                 len(query.order_by) if query.with_ties else 0,
-                shown_names if ranking_only else (),
+                shown,
                 query.offset,
                 query.within,
             )
         )
-    try:
-        return AnalysisPlan(slug, table_specs, tuple(views))
-    except (ValueError, TypeError) as exc:
-        raise UnsupportedDeterministicPlan(str(exc)) from exc
+    return table_specs
 
 
 def _with_tables(specs: tuple[TableSpec, ...], branch: AnalysisPlan) -> tuple[TableSpec, ...]:
@@ -590,84 +607,53 @@ def _lower_over_groups(
     foreign_keys: Sequence[Mapping[str, object]],
 ) -> AnalysisPlan:
     """A query over the rows of a grouped query (a derived table): "how many countries have more than 10 billionaires"
-    counts the groups whose own count passes 10, where one statement over the lines can only count lines. The grouped
-    query lowers as its own branch, as a scalar subquery does, and the outer query's stages read its outputs by name:
-    a filter, then one aggregate row over the groups it keeps, or columns of them in a stated order. The filter may
-    compare with a scalar subquery; one over the same groups ("the groups above Alabama's own count") reads the
-    groups' stage itself, so the groups are computed once and a group that is not there gives no value, where a count
-    over its lines would give 0."""
+    counts the groups whose own count passes 10, where one statement over the lines can only count lines; and the average
+    pay of the people a register of leaves names is of those people, each once (engine/program/lowering.py _over_things).
+    The grouped query lowers as its own branch, as a scalar subquery does, and the outer query's stages read its outputs by
+    name: a filter, then what any query works out of the rows it keeps (_worked_out). The filter may compare with a scalar
+    subquery; one over the same groups ("the groups above Alabama's own count") reads the groups' stage itself, so the
+    groups are computed once and a group that is not there gives no value, where a count over its lines would give 0."""
     source = query.from_table
     if not isinstance(source.query, SelectQuery) or not source.query.group_by:
         raise UnsupportedDeterministicPlan("a derived table is a grouped query")
     groups = lower_select_query(f"{slug}_groups", source.query, schema, foreign_keys)
     held = groups.view_columns()[str(groups.output)]
-    tables: dict[str, TableSpec] = {table.name: table for table in groups.tables}
+    tables = groups.tables
     views: list = list(groups.views)
 
     def over(prefix: str, outer: SelectQuery, alias: str) -> tuple[str, tuple[str, ...]]:
         """The stages of one query over the groups, appended to the plan: its last view and that view's columns."""
-        if (outer.joins or outer.group_by or outer.having is not None or outer.distinct or outer.within
-                or outer.from_alias is not None or ((outer.limit is not None or outer.with_ties) and not outer.order_by)):
-            raise UnsupportedDeterministicPlan("a query over groups filters them, then counts or lists them")
-        refs = tuple(dict.fromkeys(_outer_nodes((outer.select, outer.where, outer.order_by), ColumnRef)))
+        nonlocal tables
+        if outer.joins or outer.from_alias is not None or outer.with_ties and not outer.order_by:
+            raise UnsupportedDeterministicPlan("a query over groups reads their rows alone")
+        names = _select_names(outer.select)
+        outer, shown = _ranked_beside(outer)
+        refs = tuple(dict.fromkeys(_outer_nodes((outer.select, outer.where, outer.group_by, outer.having, outer.order_by), ColumnRef)))
         if any(ref.table != alias or ref.name not in held for ref in refs):
             raise UnsupportedDeterministicPlan("a query over groups reads the groups' own outputs")
         bound: dict[object, str] = {ref: ref.name for ref in refs}
-        rows = str(groups.output)
+        rows, at = str(groups.output), 0
         for at, anchor in enumerate(dict.fromkeys(_outer_nodes(outer.where, ScalarSubquery)), 1):
             inner = anchor.query
             if not isinstance(inner, SelectQuery):
                 raise UnsupportedDeterministicPlan("a filter compares with a scalar SELECT")
-            if isinstance(inner.from_table, SubquerySource):
-                if inner.from_table.query != source.query:
-                    raise UnsupportedDeterministicPlan("a filter of groups compares with a value of the same groups")
+            if isinstance(inner.from_table, SubquerySource) and inner.from_table.query == source.query:
                 last, outputs = over(f"{prefix}_anchor_{at}", inner, inner.from_table.alias)
             else:
                 branch = lower_select_query(f"{prefix}_anchor_{at}", inner, schema, foreign_keys)
-                for table in branch.tables:     # a table the query reads keeps its own spec
-                    tables.setdefault(table.name, table)
+                tables = _with_tables(tables, branch)
                 views.extend(branch.views)
                 last, outputs = str(branch.output), branch.view_columns()[str(branch.output)]
             rows, bound[anchor] = _beside(views, prefix, at, rows, last, outputs)
         if outer.where is not None:
             views.append(FilteredView(f"{prefix}_filtered", rows, _predicate(outer.where, bound)))
             rows = views[-1].name
-        names = _select_names(outer.select)
-        if all(isinstance(item.expression, Aggregate) for item in outer.select):
-            if outer.order_by:
-                raise UnsupportedDeterministicPlan("the groups a filter keeps are counted or read whole")
-            views.append(ReducedView(f"{prefix}_total", rows, tuple(
-                AggregateValue(name, item.expression.function,
-                               None if isinstance(item.expression.operand, Star) else _value(item.expression.operand, bound),
-                               distinct=item.expression.distinct, second=_second(item.expression, bound))
-                for item, name in zip(outer.select, names, strict=True))))
-            return views[-1].name, names
-        # an output as it stands, or arithmetic on the outputs of its own row (a figure told in millions)
-        if any(not isinstance(item.expression, (ColumnRef, BinaryExpr)) or next(_outer_nodes(item.expression, (Aggregate, ScalarSubquery)), None) is not None for item in outer.select):
-            raise UnsupportedDeterministicPlan("a query over groups shows their outputs or aggregates them")
-        # A list of groups may be ordered by an output it does not show ("which countries have more than 10", the
-        # largest first): it is projected beside the shown ones and the sort keeps only those.
-        ranking = tuple(dict.fromkeys(term.expression for term in outer.order_by
-                                      if term.expression not in {item.expression for item in outer.select}))
-        if any(not isinstance(expression, ColumnRef) for expression in ranking):
-            raise UnsupportedDeterministicPlan("groups are ordered by their outputs")
-        used = set(names)
-        ranked = tuple(_next_unique(f"rank_{index}", used) for index, _ in enumerate(ranking, 1))
-        views.append(ProjectedView(f"{prefix}_result", rows, tuple(
-            SelectedValue(name, _value(expression, bound))
-            for name, expression in (*zip(names, (item.expression for item in outer.select)), *zip(ranked, ranking)))))
-        if outer.order_by:
-            shown = dict(zip((item.expression for item in outer.select), names)) | dict(zip(ranking, ranked))
-            order = [SortValue(ViewValue(shown[term.expression]), term.direction.upper() == "DESC") for term in outer.order_by]
-            ordered = {item.value.name for item in order}
-            order.extend(SortValue(ViewValue(name), False) for name in names if name not in ordered)     # a stable tie order
-            views.append(SortedView(f"{prefix}_top_results" if outer.limit is not None else f"{prefix}_sorted", views[-1].name,
-                                    tuple(order), outer.limit, len(outer.order_by) if outer.with_ties else 0, names if ranking else (), outer.offset))
+        tables = _worked_out(prefix, outer, shown, schema, foreign_keys, tables, views, rows, bound, str(groups.output), at)
         return views[-1].name, names
 
     over(slug, query, source.alias)
     try:
-        return AnalysisPlan(slug, tuple(tables.values()), tuple(views))
+        return AnalysisPlan(slug, tables, tuple(views))
     except (ValueError, TypeError) as exc:
         raise UnsupportedDeterministicPlan(str(exc)) from exc
 
