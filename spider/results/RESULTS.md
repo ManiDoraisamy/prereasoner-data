@@ -9,6 +9,75 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Amounts in several currencies, tabs that list the same things, and sheets behind every worked-out answer, in one build: 1,611 -> 1,612 of 1,960 never-read first answers right, wrong with no warning 136 -> 136: kept, no accuracy gain claimed: `2ff4b673` (2026-12-30)
+
+Fourteen commits on the engine live since 00:20 UTC (9be6badf, engine d6e3e092), `f77c9dde` to `2ff4b673`. Each engine change has its entry in
+`DECISIONS.md` ("What a cell shows beside its number ..." to "Every answer worked out has its sheets ..."); the grader's fix has its own below.
+
+**What a person saw live -> sees with it** (every sheet invented but the last; the questions, sheets and answers are under `regress/sets/asked/`):
+
+| Question | The sheet | Live | Now |
+|---|---|---|---|
+| "What did the repairs cost in all?" | costs of £312.00, €455.00 and five more | 2,347, no warning | £980.50 and €1,366.50 |
+| "Which supplier has the lowest quote in euros?" | three quotes in pounds, two in euros | the one of £765 (€916), no warning | the one of €910 |
+| "What is the total monthly rent in euros?" | 85, 155 ... shown as "$85.00" | 893, the dollars, no warning | 837.55 |
+| "How many units of each product were ordered?" | a column of currency codes beside the units | mugs 14 and 6 | mugs 20 |
+| "What do the deposits come to?" | "Rs. 1,25,000/-" and seven more | a list of the cells, very likely wrong | 2,824,400 |
+| "What did we take in sales altogether?" | products, prices, stock and sales on four tabs | 37, the units, likely wrong | 1,396.50 |
+| "What is the average salary of the people who scored above 4?" | staff, pay and reviews on three tabs | 46,500, likely wrong | 41,750 |
+| "By how much did we fall in the month after May?" | sales by month | an error | the figure, with its sheets |
+| "total commission amount for card payments", in an account that saved a list of payment instruments | a demo dataset | 0.5655, no warning | 9.28 |
+
+| Set (questions) | Right, before -> now | Wrong with no warning, before -> now |
+|---|---:|---:|
+| Several currencies in one sheet, or shown by the cells' format alone (64) | 34 -> 59 | 18 -> 0 |
+| Days, times and amounts as other programs and countries write them (34) | 29 -> 33 | 0 -> 0 |
+| Several tabs that list the same things, a third names them (23) | 17 -> 23 | 0 -> 0 |
+| Two such lists set against each other (8) | 7 -> 6 | 0 -> 1 |
+
+The first two sets have their own entries below, with the engine each was held against; the last two are `2026-12-29-lists-of-the-same-things.jsonl`,
+asked of v0.4.1 and of this build as served.
+
+**What it makes worse, and is mended next.** "What is the average pay of the people who took more than 5 days of leave?" was 45,600, right, and is 46,500 with
+no warning: the leave tab is now tied to the pay, and a person with two leaves is counted once for each. An average or a total over another tab's figures
+counts a thing once for every line that names it, on the engine live before too ("total salary of everyone who took a holiday this year?"); more links
+between tabs make more such answers.
+
+**The keep gate** (`python -m regress.run_public --gate q51-base q52-cand --judge q51-basej q52-candj`; record
+`regress/sets/gates/2026-12-30-q52-cand.json`, the judge half's reports `regress/sets/frozen_reads/2026-12-30-q51-basej.json` and `...-q52-candj.json`, the
+candidate's run under `regress/sets/public/records/q52-cand`). Both sides were read under the grader of `9b4072b1`, the base anew from the recorded
+answers: its 1,611 is the 1,609 of the gate before this one, two of WikiTableQuestions' counted right by the grader. **Two looks, of the same counts.** The
+first was at `5131a33c` (`2026-12-30-q51-cand.json`, `...-q51-candj.json`): kept, 1 won, 0 lost. Its image then failed in the live scale test: a total over a
+column with a cell "#DIV/0!" was given as if it were whole, where the live engine names the cell, since a repair of the engine's refusal had been left behind
+when these parts were taken out of a larger build. `2ff4b673` puts it back; no question of these sets has such a cell, and it was read again whole.
+First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 850 -> 850 | 0 | 0 | 62 -> 62 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (295 -> 296) | 262 -> 263 | 1 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,899 -> 1,900)** | **1,611 -> 1,612** | **1** | **0** | **136 -> 136** |
+
+Verdict by the rule: kept, no accuracy gain claimed. Right but warned of 121 -> 121, right but sent to its own retry at once 26 -> 26; as served, the
+judge half stands at 266 -> 267. The question won is one the base refused. The engine's reading of a number, which the graders share, differs between the
+two sides (the amounts of "Days, times and amounts" below); no answer of the three sets the grader reads moved.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate
+regress/sets/gates/2026-12-30-q52-cand.json`, the demo set with `--demo-maps`): all seven sets, each whole, no miss, no error. Right as before: fresh dev
+605 of 622, DataBench 279 of 300, WikiTableQuestions 258 of 300, messy 113 of 120, tabs 133 of 134, dated 339 of 343, demo 87 of 91. No answer moved. Of the messy set 22 questions of 120, those of one sheet with a column of currency codes, are asked otherwise: four of them rise from
+likely to very likely correct (messy0, messy2, messy3, messy16), the others stay at their level. Of the demo set 17 of 91 are asked otherwise, on the
+four datasets with such a column, and no mark of theirs moves by 0.005. Of WikiTableQuestions one record differs, in the grades of its listed
+candidates (nt-8837, the grader's fix). The records of fresh dev, DataBench, the tabs and the dated questions are the very same.
+
+**Cost.** Over 1,045 practice questions (WikiTableQuestions, fresh dev, messy and part of DataBench) 31,602 -> 31,603 calls to the Decisions API: an ordinary
+question sends the very calls it sent. A workbook with a column of currency codes sends one call more as it loads.
+
+**Checks on this engine**: the 53 hermetic suites of `tests/run_all.py`, ruff, bandit, the live suites of the demo datasets (each question asked once more
+beside two saved references, new with this build) and of the question families. Twelve draws a workbook of random readings ended in no engine error; that hunt
+is now a suite of its own (`tests/test_random_readings.py`). Its images are built from `2ff4b673`, every live suite within them passed; not live at this commit.
+
 ## "Total amount of GBP orders in Europe" is 810 again beside an account's saved references, and no never-read answer moves: `680e3713`, released at `9be6badf` (2026-12-29)
 
 One change on v0.4.1's engine (d081964f, engine 53907e5c); `DECISIONS.md` holds it, "How sure the engine is that a currency is wanted weighs in the
@@ -113,8 +182,8 @@ British pounds, base and bonus together?" of pay shown in dollars: 15,010 -> 11,
 split by currency ("How many units of each product were ordered?": mugs 14 and 6 -> 20).
 
 **What does not move.** One readable development workbook has a column of codes: each of its 22 messy questions is asked
-otherwise and answered as before, at the level it had. A sheet whose cells write one currency, or none, sends the calls it
-sent.
+otherwise and answered as before, four of them surer than they were (likely to very likely correct), the others at the
+level they had. A sheet whose cells write one currency, or none, sends the calls it sent.
 
 **Cost.** A workbook that writes two signs in one column of numbers is asked once, as it loads, which currency each stands
 for (0.2-0.4 s, beside the other loading calls); one with a column of codes, once which of its numbers are money. A question

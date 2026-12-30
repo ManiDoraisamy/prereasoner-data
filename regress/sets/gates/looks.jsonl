@@ -11,3 +11,5 @@
 {"base_engine_hash": "1d0fd107e30500230e6a4f5fccd5872332507338285fff764668f3791ce2bcd2", "candidate": "f40", "date": "2026-12-29", "engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c"}
 {"base_engine_hash": "e2b87384bab1e6e1287be42654cb67b7b16784f15cc1918a1871a43d77d5499c", "candidate": "m41-cand", "date": "2026-12-29", "engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d"}
 {"base_engine_hash": "53907e5c9bc6b0fe7ec92a1c4806322eb600490efa89f146b4049acc7e8aa35d", "candidate": "g41-cand", "date": "2026-12-29", "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60"}
+{"base_engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60", "candidate": "q51-cand", "date": "2026-12-30", "engine_hash": "d91fd515d79fad0d428e8ef215da8bb9cbd2b22bfd6b57f462af6e116636a5b2"}
+{"base_engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60", "candidate": "q52-cand", "date": "2026-12-30", "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff"}

@@ -81,7 +81,8 @@ hours above wrong with no warning. With this decision 23 are right. The other fo
 amount ("How much does Arlo still owe us?"), which no form here works out: each is very likely wrong, as before. Of ten more
 that set amounts against each other the five within one currency are right, as they were, and the five across two are each
 marked wrong, as they were. The 22 questions the messy set asks of a sheet of subscriptions with such a column are asked
-otherwise and answered as before, each at the level it had (`spider/results/RESULTS.md`).
+otherwise and answered as before, four of them surer than they were, likely to very likely correct, the others at the level
+they had (`spider/results/RESULTS.md`).
 
 **What it costs.** A workbook with such a column is asked one question more at its loading, its "does the sheet hold it" call is
 told that a total of amounts in several currencies is one for each, and so is the choice where the likeliest answer is given
@@ -160,11 +161,14 @@ that both count from 1 name nothing of each other: a child split between them st
 **Measured.** 23 questions on three invented workbooks (goods, staff, vans), written before the change: 17 right -> 23, as served. Of the 209 practice
 workbooks 96 hold several tables, and in 11 of these such a column was left without a key. Ten invented workbooks, each in three orders of its tabs, that
 must be tied (the same products on three tabs, months on three tabs, a product twice in one list, a list that holds some of the products) or must not
-(customers and suppliers coded alike, two tables numbered alike, a quantity or a rating among ids): keys missing 11 -> 1, wrong ones 1 -> 1, a list of
-shelves keyed to one of bins that the API held at 0.70 by itself, before and after. Over 392 kept workbooks the least share that tied two lists was 0.35.
+(customers and suppliers coded alike, two tables numbered alike, a quantity or a rating among ids): of 33 ties 12 were missing and none is, and one is
+wrong before and after, a list of shelves keyed to one of bins that the API held at 0.70 by itself. The questions and the workbooks:
+`regress/sets/asked/2026-12-29-lists-of-the-same-things.jsonl`. Over 392 kept workbooks the least share that tied two lists was 0.35.
 
 **Not covered.** A column holds one key, so a list is reached through the one it is keyed to: from the sales the columns of the products and of the
-prices, not those of the stock. Of eight more questions that set two such lists against each other six are right.
+prices, not those of the stock. Of eight more questions that set two such lists against each other six are right, for the seven of v0.4.1 as served. One
+is wrong through the new link, with no warning: "What is the average pay of the people who took more than 5 days of leave?" is 46,500 for 45,600, a
+person with two leaves counted twice. A thing counted once for each line that names it is a fault of its own, older than this and mended next.
 
 **Rejected.** A lower floor: a number split between two tables' ids at 0.50 and 0.45 names neither's rows for sure.
 

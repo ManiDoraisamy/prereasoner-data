@@ -1,11 +1,11 @@
 {
  "databench": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -24,12 +24,12 @@
   }
  },
  "dated": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -48,12 +48,12 @@
   }
  },
  "demo": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -72,12 +72,12 @@
   }
  },
  "freshdev": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -96,12 +96,12 @@
   }
  },
  "messy": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -120,12 +120,12 @@
   }
  },
  "tabs": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
@@ -144,12 +144,12 @@
   }
  },
  "wtq": {
-  "engine_hash": "d6e3e09273687d4b1a37c5fc665a9fa1d0aa93662985a0143e473a9f3aa90d60",
-  "gate": "regress/sets/gates/2026-12-29-g41-cand.json",
+  "engine_hash": "afc98b8e4298f6bfc4e94ce0ef7caebb65c75b46b334104d4f91d9e71e133cff",
+  "gate": "regress/sets/gates/2026-12-30-q52-cand.json",
   "measure": {
-   "grader": "d2f045e105f83908a220ed99f63c90cf8ceba72aff597859da16c82fdca79032",
-   "importer": "a4881769b4e0e3b6b758d5f25ba552961aaec0162710152139b03459ed50f4f5",
-   "loaders": "d668e6d906d90bee2b26123ab9fda014558ad61842c2149f4985ddd3026cbfea",
+   "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+   "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+   "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
    "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
   },
   "settings": {
