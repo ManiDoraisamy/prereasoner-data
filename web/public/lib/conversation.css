@@ -46,7 +46,9 @@
 .answer-table th:last-child,.answer-table td:last-child{padding-right:0}
 .answer-table th{padding-top:0;color:var(--pr-soft);font-size:12px;font-weight:600}
 .answer-table tr:last-child td{border-bottom:0}
-.answer-table .figure{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* A figure stays on one line; its column's name may take several, or a long one would push the figures past the edge. */
+.answer-table .figure{text-align:right;font-variant-numeric:tabular-nums}
+.answer-table td.figure{white-space:nowrap}
 .answer-table .long{min-width:140px}
 .answer-table .missing{color:var(--pr-soft)}
 

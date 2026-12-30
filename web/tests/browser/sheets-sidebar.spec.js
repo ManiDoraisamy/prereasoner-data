@@ -1288,6 +1288,25 @@ test('an answer that lists rows is a table, and its mark opens under it', async 
   expect((await page.locator('.checkbody').boundingBox()).y).toBeGreaterThanOrEqual(table.y + table.height);
 });
 
+test('a long column name does not cut the figures under it off at the edge', async ({page}) => {
+  // The name stood on one line, so its column ran past the panel and 9.73 showed as 9.7 (the web app, 2026-12-30).
+  const reply = ['Birch Ltd|9.73', 'Cedar Co|1.88', 'Elm GmbH|1,234,011.89 USD'].map(row => row.split('|'))
+    .map(([customer, sum]) => '- Customer: ' + customer + '; total Method \u2192 Commission % of Amount: ' + sum).join('\n');
+  await page.setViewportSize({width: 300, height: 480});
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('commission for each customer');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await answer(page, reply, views);
+  await expect(page.locator('.turn-answer td.figure')).toHaveText(['9.73', '1.88', '1,234,011.89 USD']);
+  const frame = page.locator('.answer-table');
+  expect(await frame.evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0);
+  // A figure still stands on one line.
+  expect(await page.locator('.turn-answer td.figure').evaluateAll(cells => cells.map(cell => {
+    const text = document.createRange(); text.selectNodeContents(cell); return text.getClientRects().length; }))).toEqual([1, 1, 1]);
+});
+
 test('a stylesheet that never comes does not keep the sidebar closed', async ({page}) => {
   await openSidebar(page, orders);
   const shell = require('fs').readFileSync('sheets-addon/Sidebar.html', 'utf8').replace(/<link rel="stylesheet"[^>]*>/g, '')
