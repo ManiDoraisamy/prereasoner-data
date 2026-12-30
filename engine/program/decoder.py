@@ -89,7 +89,8 @@ from engine.program.names import SLOT_STEP, STEP_FALLS, STEP_RISES
 from engine.program.names import (SLOT_STATES, STATES_COUNT, STATES_OPS, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, AGGREGATES, BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
                                   SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, PERCENT_OP, contains_parts, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
-from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, condition_names, figure_names, measure_names, read_names, score_program
+from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, as_merged, condition_names, figure_names, measure_names, read_names, score_program
+from engine.program.verifier import takes_one_of_several
 from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, PRINTED_ROLES
 
 _LINE_GROUP = -2
@@ -1707,6 +1708,7 @@ def _said_words(atom: Atom) -> frozenset[str]:
 ABSENCE_CONDITIONS_MOST = 2     # the conditions an absence takes on each of its sides: its own lines', and the missing ones'
 BAND_KEYS_MOST = 3     # the number columns stated ranges are tried as the groups of, the likeliest keys
 FIGURES_APART_MOST = 4     # the measures of each of two tables whose figures are held against each other, the likeliest
+SECOND_TABLE_WITHIN = 8.0     # how far below the likeliest table the reading may hold a second one whose figure is set against its own: about one chance in fifty-five of holding the answer
 
 
 # the powers of ten between two sizes of one number: its digits, its magnitude (closed.MAGNITUDES), a table's unit
@@ -6675,33 +6677,100 @@ class _Search:
         return sorted(out, key=lambda option: (round(-option.score, _ROUND), option.payload[0].position, measure_columns(option.payload[1])[-1].position))
 
     def cross_table_frames(self) -> list[_Frame]:
-        """Two tables: two blocks of one tab or two tabs, the same line in each. Only for tables the reading itself names.
+        """Two tables: two blocks of one tab or two tabs, a line of each or a figure of each one's lines. Only for tables the
+        reading itself names, or on the kinds list the two it holds together (tables_together) and two tabs alike (tabs_apart).
         Its two conditions may not both use up one number the question states once (_spent_twice): the frame adds both
         sides' scores, and one bound read on each table outranked the count the question asked and filled the list
         (fresh dev FD-0110, FD-0428, 2026-12-23, once a compared number carried its own coordinate)."""
         s = self.s
         form = s(coordinate(SLOT_FORM, CALC))
-        named = [table for table in self.decoder.catalog.tables if self.reading.score(coordinate(SLOT_TABLE, table.id)) > 0]
+        alike = self.tabs_apart() if self.kinds else []
+        named = self.tables_together()
         if len(named) < 2:
-            return []
-        frames = self.checks_apart(named) if self.kinds else []
+            return alike
+        frames = [*alike, *(self.checks_apart(named) if self.kinds else [])]
         if coordinate(SLOT_FORM, CALC) not in self.reading.scores:
             return frames
         for first in named:
             for second in named:
                 if first.id == second.id:
                     continue
-                a_columns = self.column_options(first, self.decoder.indexes[first.id].number_columns, SLOT_SHOWN)
-                b_columns = self.column_options(second, self.decoder.indexes[second.id].number_columns, SLOT_SHOWN)
-                a_atoms = self.per_column(self.atoms_of(first, self.decoder.indexes[first.id]), self.policy.rank_values)
-                b_atoms = self.per_column(self.atoms_of(second, self.decoder.indexes[second.id]), self.policy.rank_values)
                 base = form + s(coordinate(SLOT_TABLE, first.id)) + s(coordinate(SLOT_TABLE, second.id))
-                for op, sized in _CALC_READINGS:
-                    if sized and first.id > second.id:
-                        continue
-                    frames.append(_Frame(base + s(coordinate(SLOT_CALC_OP, op)) + (s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) if sized else 0.0), (a_columns, a_atoms, b_columns, b_atoms),
-                                         lambda options, a=first, b=second, o=op, z=sized: None if self.late and _spent_twice((options[1], options[3])) else Calc(Show(a.id, (options[0],), (options[1].condition,)), o, Show(b.id, (options[2],), (options[3].condition,)), magnitude=z)))
-                frames += self.figures_apart(first, second, base) if self.kinds else []
+                frames += self.cells_apart(first, second, base)
+                frames += self.figures_apart(first, second, base) if self.kinds and not _merges(first, second) else []
+        return frames
+
+    def cells_apart(self, first: CatalogTable, second: CatalogTable, base: float) -> list[_Frame]:
+        """A line's cell of one table against a line's cell of another, each line kept by one condition; and where the kinds
+        call reads one, the change from the second to the first as a share of where it started ("by what percentage did the
+        price of the jug go up", of a tab of old prices and one of new)."""
+        s = self.s
+        sides = tuple(options for table, index in ((table, self.decoder.indexes[table.id]) for table in (first, second))
+                      for options in (self.column_options(table, index.number_columns, SLOT_SHOWN), self.per_column(self.atoms_of(table, index), self.policy.rank_values)))
+
+        def cells(options, op, sized=False):
+            held = self.a_cell_of_each(first, second, options)
+            return None if held is None else Calc(held[0], op, held[1], magnitude=sized)
+
+        frames = [_Frame(base + s(coordinate(SLOT_CALC_OP, op)) + (s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) if sized else 0.0), sides, lambda options, o=op, z=sized: cells(options, o, z))
+                  for op, sized in _CALC_READINGS if not (sized and first.id > second.id)]
+        changed = self.kind(SLOT_CHANGE, CHANGE_SHARE)
+        if changed > 0:
+            frames.append(_Frame(base + changed + self.type_score(A_PERCENT), sides, lambda options: _change(cells(options, MINUS))))
+        return frames
+
+    def a_cell_of_each(self, first: CatalogTable, second: CatalogTable, options: tuple) -> tuple[Show, Show] | None:
+        """The cell of a line of each of two tables, of (the one's column, its condition, the other's column, its condition);
+        None where the two conditions use up one thing the question states once, the stock list's aside. On the kinds list
+        neither is the first of several lines that hold different values there (verifier.takes_one_of_several): "did public
+        school enrollment decrease from 2020-21 to 2021-22", of tabs with a line of the public schools for each of several
+        years, set the first of each tab against the other, and was right by luck (fresh dev FD-0643, 2026-12-29)."""
+        if self.late and _spent_twice((options[1], options[3])):
+            return None
+        held = Show(first.id, (options[0],), (options[1].condition,)), Show(second.id, (options[2],), (options[3].condition,))
+        return None if self.kinds and any(takes_one_of_several(side, self.decoder.catalog) for side in held) else held
+
+    def tables_together(self) -> list[CatalogTable]:
+        """The tables whose figures are set against each other, in the workbook's order: those the reading names, each likelier
+        than an even share to hold the answer. Of two tables one alone can be, so a workbook of two held no figure of one
+        against the other's: "how much was left after expenses", of a fair's income and the expenses below it, was answered
+        with the income, the reading holding a difference, of totals, of both amounts, on the two at 0.61 and 0.39 (made-up
+        structured sheets, 2026-12-29). On the kinds list, where it names no two and reads a calculation or a yes or no, the
+        likeliest has for its pair the likeliest other that it holds within SECOND_TABLE_WITHIN of it: "what did the building
+        bring in after repairs" held the rents at 0.93 and the repairs at 0.07, and "how many parts are left in all" the parts
+        received at 0.89 and those issued at 0.11, naming a quantity of the first alone; the questions of one table of several
+        held the next one's chance at 1 in 300 or less (made-up tabs, 2026-12-29)."""
+        tables = self.decoder.catalog.tables
+        held = {table.id: self.reading.score(coordinate(SLOT_TABLE, table.id)) for table in tables}
+        named = [table for table in tables if held[table.id] > 0]
+        if len(named) > 1 or len(tables) < 2 or not self.kinds or max(self.reading.score(coordinate(SLOT_FORM, form)) for form in (CALC, CHECK)) <= 0:
+            return named
+        first, *others = sorted(tables, key=lambda table: -held[table.id])     # of two held alike the one that stands first (a stable sort)
+        others = [table for table in others if not _merges(first, table)]
+        second = next((table for table in others if held[first.id] - held[table.id] <= SECOND_TABLE_WITHIN), None)
+        return [table for table in tables if table in (first, second)] if second is not None else named
+
+    def tabs_apart(self) -> list[_Frame]:
+        """The two tabs alike that a table the reading names merges, each a side of what the question sets against each other
+        where it names neither of them: "What was our profit?" over the tabs Sales and Costs was held to ask for a difference
+        of two totals of Amount, of both tabs' lines as one table and of no tab by its name, so its sides were one line less
+        another and the answer both tabs added up, 3,285 for 325 (made-up tabs, 2026-12-29). What the reading holds of the
+        merged lines and their columns it holds of either tab's (scoring.as_merged): they are the same columns."""
+        catalog, scores = self.decoder.catalog, self.reading.scores
+        frames: list[_Frame] = []
+        for merged in catalog.tables if max(self.reading.score(coordinate(SLOT_FORM, form)) for form in (CALC, CHECK)) > 0 else ():
+            if len(merged.members) != 2 or self.reading.score(coordinate(SLOT_TABLE, merged.id)) <= 0:
+                continue
+            tabs = [catalog.table(member) for member in merged.members]
+            held = {}
+            for tab in tabs:
+                there = {merged.id: {position: its for its, position in merged.members[tab.id].items()}}
+                held.update((told, max(term, scores.get(told, term))) for name, term in scores.items() if (told := as_merged(name, tab, there)) is not None)
+            each = _Search(self.decoder, replace(self.reading, scores={**scores, **held}), self.weights, self.late, self.kinds)
+            frames += each.checks_apart(tabs)
+            if coordinate(SLOT_FORM, CALC) in scores:
+                base = self.s(coordinate(SLOT_FORM, CALC)) + self.s(coordinate(SLOT_TABLE, merged.id))
+                frames += [frame for first, second in permutations(tabs, 2) for frame in (*each.cells_apart(first, second, base), *each.figures_apart(first, second, base))]
         return frames
 
     def checks_apart(self, named: Sequence[CatalogTable]) -> list[_Frame]:
@@ -6717,28 +6786,48 @@ class _Search:
         ways = self.check_ways()
         frames: list[_Frame] = []
         for first, second in permutations(named, 2):
+            if _merges(first, second):
+                continue
             base = versus + s(coordinate(SLOT_TABLE, first.id)) + s(coordinate(SLOT_TABLE, second.id))
             sides = []
             for table in (first, second):
                 index = self.decoder.indexes[table.id]
                 sides += [self.column_options(table, index.number_columns, SLOT_SHOWN), self.per_column(self.atoms_of(table, index), self.policy.rank_values)]
-            measures = [[option for option in self.measure_options(table, self.decoder.indexes[table.id]) if option.score > 0][:FIGURES_APART_MOST] for table in (first, second)]
-            shared = self.shared_conditions(first, second)
+            measures = [self.figures_of_its_own(table) for table in (first, second)]
+            kept = self.ways_kept(first, second)
             for op, way in ways.items():
-                frames.append(_Frame(base + way, tuple(sides), lambda options, a=first, b=second, o=op: None if _spent_twice((options[1], options[3])) else Check(
-                    VERSUS, Show(a.id, (options[0],), (options[1].condition,)), op=o, right=Show(b.id, (options[2],), (options[3].condition,)))))
+                frames.append(_Frame(base + way, tuple(sides), lambda options, a=first, b=second, o=op: None if (held := self.a_cell_of_each(a, b, options)) is None else Check(VERSUS, held[0], op=o, right=held[1])))
                 for function in (SUM, AVG, COUNT):
                     read = s(coordinate(SLOT_AGGREGATE, function))
                     slots = () if function == COUNT else tuple(measures)
                     if read <= 0 or not all(slots):
                         continue
-                    build = lambda options, held=(None, None), a=first, b=second, o=op, f=function: Check(     # noqa: E731
-                        VERSUS, Agg(f, options[0] if f != COUNT else None, a.id, held[:1] if held[0] is not None else ()), op=o,
-                        right=Agg(f, options[1] if f != COUNT else None, b.id, held[1:] if held[1] is not None else ()))
-                    frames.append(_Frame(base + way + read + s(coordinate(SLOT_CONDITIONS, first.id, 0)), slots, build))
-                    if shared:
-                        frames.append(_Frame(base + way + read + s(coordinate(SLOT_CONDITIONS, first.id, 1)), (*slots, shared), lambda options, b=build: b(options[:-1], options[-1])))
+                    frames += [_Frame(base + way + read + said, (*slots, *conditions), lambda options, w=where, n=len(slots), a=first, b=second, o=op, f=function: None if (held := w(options[n:])) is None else Check(
+                        VERSUS, Agg(f, options[0] if f != COUNT else None, a.id, held[0]), op=o, right=Agg(f, options[1] if f != COUNT else None, b.id, held[1])))
+                               for said, conditions, where in kept]
         return frames
+
+    def ways_kept(self, first: CatalogTable, second: CatalogTable) -> list[tuple[float, tuple[list[_Option], ...], Callable[[tuple], tuple[tuple[Condition, ...], tuple[Condition, ...]] | None]]]:
+        """How the lines of two tables' figures are kept where the two are set against each other: (what the reading holds of so
+        many conditions, the slots that fill them, the conditions of either side they make). Every line of each; those one
+        condition that both hold keeps (shared_conditions); those of one of the two by a condition of its own, every line of the
+        other ("what share of our sales went on rent" is the rent over all sales); and each by its own ("did the pottery
+        classes make more than the rent"), which use up no one thing the question states once."""
+        said = lambda n: self.s(coordinate(SLOT_CONDITIONS, first.id, n))     # noqa: E731
+        ours, theirs = ([option for option in self.per_column(self.atoms_of(table, self.decoder.indexes[table.id]), self.policy.rank_values)
+                         if option.score > 0 and not isinstance(option.payload.condition, OnLine)] for table in (first, second))
+        shared = self.shared_conditions(first, second)
+        ways: list = [(said(0), (), lambda _options: ((), ()))]
+        if shared:
+            ways.append((said(1), (shared,), lambda options: ((options[0][0],), (options[0][1],))))
+        if ours:
+            ways.append((said(1), (ours,), lambda options: ((options[0].condition,), ())))
+        if theirs:
+            ways.append((said(1), (theirs,), lambda options: ((), (options[0].condition,))))
+        if ours and theirs:
+            ways.append((said(2), (ours, theirs), lambda options: None if same_but_column(options[0].condition) == same_but_column(options[1].condition) or _spent_twice(options)
+                         else ((options[0].condition,), (options[1].condition,))))
+        return ways
 
     def figures_apart(self, first: CatalogTable, second: CatalogTable, base: float) -> list[_Frame]:
         """A figure of one table's lines against the same figure of another's, over every line of each or over those one
@@ -6746,46 +6835,70 @@ class _Search:
         paid" is the total of the order lines' quantity x price of a customer less the total of that customer's
         payments, 41,623.44, and was answered with two totals of the order lines, 154,018.36 (the generated sweep over
         linked tabs, 2026-12-25): a contrast's two figures stood on one table. Of the operators and the figures the
-        reading holds and the measures it names, for the kinds list alone."""
+        reading holds and the measures it names, for the kinds list alone; and where the kinds call reads one, the change
+        from the one to the other as a share of where it started ("by what percentage did takings grow from one year to
+        the next", a tab each)."""
         s = self.s
-        measures = [[option for option in self.measure_options(table, self.decoder.indexes[table.id]) if option.score > 0][:FIGURES_APART_MOST] for table in (first, second)]
+        measures = [self.figures_of_its_own(table) for table in (first, second)]
         left = [_Option(option.score + sum(s(coordinate(SLOT_CALC_LEFT, name)) for name in measure_coordinates(option.payload) if slot_of(name) not in KIND_SLOTS), option.payload) for option in measures[0]]
-        shared = self.shared_conditions(first, second)
+        kept = self.ways_kept(first, second)
+        of = lambda function, table, measure, where: Agg(function, measure if function != COUNT else None, table.id, where)     # noqa: E731
+        # what the two are worked into, each with its score: a calculation of them, or the change from the second to the first as a share of where it started
+        worked = [(s(coordinate(SLOT_CALC_OP, op)) + self.type_score(A_PERCENT if op == OVER else A_NUMBER), lambda one, other, o=op: Calc(one, o, other))
+                  for op in CALC_OPS if s(coordinate(SLOT_CALC_OP, op)) > 0 and not (op == PLUS and first.id > second.id)]
+        changed = self.kind(SLOT_CHANGE, CHANGE_SHARE)
+        if changed > 0:
+            worked.append((changed + self.type_score(A_PERCENT), lambda one, other: _change(Calc(one, MINUS, other))))
         frames = []
-        for op in CALC_OPS:
-            if s(coordinate(SLOT_CALC_OP, op)) <= 0 or op == PLUS and first.id > second.id:
-                continue
+        for term, work in worked:
             for function in (SUM, AVG, COUNT):
                 read = s(coordinate(SLOT_AGGREGATE, function))
                 slots = () if function == COUNT else (left, measures[1])
                 if read <= 0 or not all(slots):
                     continue
-                head = base + s(coordinate(SLOT_CALC_OP, op)) + read + self.type_score(A_PERCENT if op == OVER else A_NUMBER)
-                build = lambda options, held=(None, None), o=op, f=function: Calc(     # noqa: E731
-                    Agg(f, options[0] if f != COUNT else None, first.id, held[:1] if held[0] is not None else ()), o,
-                    Agg(f, options[1] if f != COUNT else None, second.id, held[1:] if held[1] is not None else ()))
-                frames.append(_Frame(head + s(coordinate(SLOT_CONDITIONS, first.id, 0)), slots, build))
-                if shared:
-                    frames.append(_Frame(head + s(coordinate(SLOT_CONDITIONS, first.id, 1)), (*slots, shared), lambda options, b=build: b(options[:-1], options[-1])))
+                frames += [_Frame(base + term + read + said, (*slots, *conditions), lambda options, w=where, n=len(slots), made=work, f=function: None if (held := w(options[n:])) is None else made(
+                    of(f, first, options[0] if n else None, held[0]), of(f, second, options[1] if n else None, held[1])))
+                           for said, conditions, where in kept]
         return frames
 
+    def figures_of_its_own(self, table: CatalogTable) -> list[_Option]:
+        """The figures of one table that is set against another: those the reading names, and where it names none there the
+        likeliest of the table's own. The reading is asked once which column holds the question's figure, so of the columns
+        of two tables it holds one alone above none: "what was our profit in September" held the sales' Amount at 0.73 and
+        the expenses' Cost at -1.42, no total of the costs was listed, and one sale less one expense was served, 25 for
+        166.50 (made-up tabs, 2026-12-29)."""
+        options = self.measure_options(table, self.decoder.indexes[table.id])
+        return [option for option in options if option.score > 0][:FIGURES_APART_MOST] or options[:1]
+
     def shared_conditions(self, first: CatalogTable, second: CatalogTable) -> list[_Option]:
-        """The conditions the lines of two tables can both be kept by, best first: one value, part or period of one
-        column, which each of them holds, its own or a copy a key puts there (Catalog.identities): the orders and the
-        payments of one customer, whose name stands on the customers alone."""
+        """The conditions the lines of two tables can both be kept by, best first: one value, part or period the question states
+        once, of one column that each of them holds, its own or a copy a key puts there (Catalog.identities): the orders and the
+        payments of one customer, whose name stands on the customers alone. Where no key links the two, of the columns
+        headed alike ("how many bolts are still in stock", of the parts received and the parts issued), and a period or a
+        text, which says itself what it is, of the likeliest column of each that holds it ("in October after costs", of the
+        days of the sales and those of the costs). Said once, it is held no less than either side holds it."""
         identities = self.decoder.catalog.identities
 
-        def by_root(table: CatalogTable) -> dict[tuple, _Option]:
-            held: dict[tuple, _Option] = {}
+        def things(table: CatalogTable) -> list[tuple[_Option, tuple[tuple, ...]]]:
+            out = []
             for option in self.atoms_of(table, self.decoder.indexes[table.id]):
-                column = getattr(option.payload.condition, "column", None)
+                condition = option.payload.condition
+                column = getattr(condition, "column", None)
                 if isinstance(column, Col) and column.position >= 0:
-                    at = (column.table, column.position)
-                    held.setdefault((identities.get(at, at), *same_but_column(option.payload.condition)), option)
-            return held
+                    at, says = (column.table, column.position), same_but_column(condition)
+                    itself = isinstance(condition, (InPeriod, InPeriods, InYears)) or isinstance(condition, Equals) and isinstance(condition.value, str)
+                    out.append((option, ((identities.get(at, at), *says), (fold(table.columns[column.position].name), *says), *(((None, *says),) if itself else ()))))
+            return out
 
-        ours, theirs = by_root(first), by_root(second)
-        both = [_Option(option.score + theirs[key].score, (option.payload.condition, theirs[key].payload.condition)) for key, option in ours.items() if key in theirs]
+        theirs: dict[tuple, _Option] = {}
+        for option, names in things(second):
+            for name in names:
+                theirs.setdefault(name, option)     # best first
+        both = []
+        for option, names in things(first):
+            other = next((theirs[name] for name in names if name in theirs), None)
+            if other is not None:
+                both.append(_Option(max(option.score, other.score, option.score + other.score), (option.payload.condition, other.payload.condition)))
         return sorted(both, key=lambda option: round(-option.score, _ROUND))[:self.policy.rank_values]
 
 
@@ -7129,6 +7242,12 @@ def _contrast_agg(table, measure, sides, op, sized=False, function=SUM):
     if (op == PLUS or sized) and repr(left.where) > repr(right.where):
         return None
     return Calc(left, op, right, magnitude=sized)
+
+
+def _merges(one: CatalogTable, other: CatalogTable) -> bool:
+    """Whether one of two tables merges the other (CatalogTable.members): its lines are among those of the first, and set
+    against them they say what the first says of them alone."""
+    return one.id in other.members or other.id in one.members
 
 
 def _change(difference):

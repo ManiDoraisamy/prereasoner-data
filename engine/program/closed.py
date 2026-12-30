@@ -63,7 +63,7 @@ from engine.program.language import PERIOD_FIRST, PERIOD_LAST, SECTION, Col, Per
 from engine.program.names import (SLOT_STATES, STATES_ABOVE, STATES_BELOW, STATES_COUNT, STATES_LEAST, STATES_MOST, STATES_OTHER, STATES_RANGE, STATES_TIME, STATES_VALUE, SLOT_WORDED, SLOT_VALUE, LE, GE, SLOT_SETTLED, SLOT_BOUNDS, EACH_BOUND, BELOW_ZERO, OVER, ANYWHERE, STARTS, ENDS, SLOT_CONTAINS, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
                                   SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.names import EQ, MINUS, PLUS, TIMES
-from engine.program.names import NO, SLOT_ABSENT, SLOT_LEFTOVER, SLOT_LINE, SLOT_QUANTIFIER, SLOT_SECTION, SLOT_TABLE, SLOT_WHOLE
+from engine.program.names import NO, SLOT_ABSENT, SLOT_LEFTOVER, SLOT_QUANTIFIER, SLOT_SECTION, SLOT_WHOLE
 from engine.program.names import CALC, CHECK, SLOT_FORM
 from engine.program.language import TURNED, Across, AverageAcross, CompareFigure, holds_an_average, LineAmount, Measure, PercentOf, RowArithmetic, Size, amount_name, measure_columns, one_over_another, part_of_itself, worked_in_steps, worked_name
 from engine.program.names import AMOUNT_GROSS, AMOUNT_LESS, AMOUNT_PLUS, AMOUNT_PROFIT, AMOUNT_SHARE
@@ -98,7 +98,7 @@ from engine.program.names import NE, SLOT_CALC_LEFT, SLOT_CELLS, SLOT_FILTER, SL
 from engine.program.language import TOGETHER, figures_once, is_an_amount, one_by_one, read_again, worked_from
 from engine.program.names import CELL_TEXTS, SLOT_ASKED_UNIT, SLOT_HELD_UNIT, SLOT_IN_UNIT
 from engine.program.output import ordinal
-from engine.program.scoring import Reading
+from engine.program.scoring import Reading, as_merged
 from engine.program.names import SLOT_RATE_PER
 from engine.program.semantics import band_labels, bands_name, bands_named, cell_text, digits_stated, fold, number_text, times_stated, times_written, written_whole
 from engine.program.language import Between, Calc, Compare, CompareColumns, Condition, Contains, Either, Equals, InHours, InPeriod, IsBlank, NotEquals, OneOf, Rank, among_name, each_coordinate, group_gap, order_name, whole_coordinates
@@ -106,7 +106,7 @@ from engine.program.quantities import KINDS_SAID, OPTIONS, SECONDS, TEMPERATURE,
 from engine.program.words import YEARS_FROM, WRITTEN_YEAR, WrittenNumber, WrittenNumbers, ranges_read, written_days
 from engine.program.names import BREAKDOWN, SLOT_STEP, STEP_FALLS, STEP_RISES
 from engine.program.names import A_DATE, A_LIST, A_NAME, A_NUMBER, EACH_GRAINS, SLOT_BLANK, SLOT_ORDERED, SLOT_SEVERAL_KEPT, SLOT_SPLIT
-from engine.program.names import GRAIN_HALF, GRAIN_QUARTER, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_WIDTH, GRAIN_YEARS, SLOT_AMONG, SLOT_BANDS, SLOT_SHARED, SLOT_WORKED, slot_of
+from engine.program.names import GRAIN_HALF, GRAIN_QUARTER, GRAIN_WEEK, GRAIN_WEEKEND, GRAIN_WIDTH, GRAIN_YEARS, SLOT_AMONG, SLOT_BANDS, SLOT_SHARED, slot_of
 from engine.program.names import GRAIN_CALENDAR_MONTH, SLOT_DAY_PART
 from engine.sheet.arranged import BY_CELL, BY_COLUMN, BY_GROUP, BY_HEADINGS, BY_ITEM, BY_LINES, BY_PAIR, EARLIEST, LATEST, Steps, may_step
 from engine.sheet.compiler import blank_lines, key_values, last_labels, lone_labels, stamps_in, times_in
@@ -8207,31 +8207,6 @@ def line_cells_scores(scores: Mapping[str, float], cells: tuple[LineCellsRecord,
     return out
 
 
-_COLUMN_NAMED = re.compile(r"(?<![\w.])([a-z]\d+)\.(-?\d+)(?![\w.])")     # a column in a coordinate: "filter:t0.4", "comparison:>=@t0.4", "key:t0.-1"
-_CELL_NAMED = (SLOT_VALUE, SLOT_CONTAINS, SLOT_MARKED, SLOT_AMONG, SLOT_LEFTOVER)     # the slots a cell's text, or part of one, follows the column in: "value:t0.3=ana"
-
-
-def _as_merged(name: str, table: CatalogTable) -> str | None:
-    """A coordinate of one of the tables ``table`` merges (CatalogTable.members), of its lines or of one or several of its
-    columns, as it reads of the merged ones; None of any other coordinate, and of a column the merged table lacks (one a
-    link added to that table alone)."""
-    slot, _, rest = name.partition(":")
-    owner, said, text = rest.partition("=")
-    if owner in table.members:
-        if slot in (SLOT_PEERS, SLOT_LIMITED):
-            held = [table.members[owner].get(int(position)) for position in text.split(",")]
-            return None if None in held else coordinate(slot, table.id, peers_name(tuple(held)))
-        if slot in (SLOT_WORKED, SLOT_CELLS):     # its columns by position, its operators as they are (language.worked_name), how two figures of a line stand too (CompareFigure.stands)
-            held = [table.members[owner].get(int(token)) if token.isdigit() else token for token in text.split(" ")]
-            return None if None in held else coordinate(slot, table.id, " ".join(map(str, held)))
-        return coordinate(slot, table.id, *([text] if said else [])) if slot in (SLOT_TABLE, SLOT_LINE, SLOT_SECTION) else None
-    head, said, text = name.partition("=") if slot in (*_CELL_NAMED, SLOT_CALC_LEFT) else (name, "", "")
-    columns = {one: {SECTION: SECTION, **table.members[one[0]]}.get(int(one[1])) for one in _COLUMN_NAMED.findall(head) if one[0] in table.members}
-    if not columns or None in columns.values():
-        return None
-    return _COLUMN_NAMED.sub(lambda found: Col(table.id, columns[found.groups()]).name if found.groups() in columns else found[0], head) + said + text
-
-
 def merged_scores(scores: Mapping[str, float], catalog: Catalog) -> dict[str, float]:
     """The reading of a question that asks an answer for each of the tables another merges (split:<the column that names
     each line's>: the sheets of a year's months, the blocks of one tab): what it says of one of them, its lines and its
@@ -8244,7 +8219,7 @@ def merged_scores(scores: Mapping[str, float], catalog: Catalog) -> dict[str, fl
     for table in catalog.tables:
         if table.members and scores.get(coordinate(SLOT_SPLIT, Col(table.id, 0).name), 0.0) > 0:
             for name, term in scores.items():
-                merged = _as_merged(name, table)
+                merged = as_merged(name, table)
                 if merged is not None:
                     out[merged] = max(out.get(merged, term), term)
     return out

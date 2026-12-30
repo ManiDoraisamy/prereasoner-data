@@ -1770,6 +1770,10 @@ class Catalog:
     def table(self, table_id: str) -> CatalogTable:
         return self.by_id[table_id]
 
+    def merging(self, tables: Sequence[str]) -> CatalogTable | None:
+        """The table that merges just these (CatalogTable.members): the family of two tabs alike, of two blocks of one; None where none does."""
+        return next((table for table in self.tables if table.members and table.members.keys() == set(tables)), None)
+
     def titled(self, names: dict[str, str]) -> "Catalog":
         """This workbook as an answer shows it, its tabs by the names their person gave them (``names``: a tab -> its
         name, CatalogTable.titled): what the read-as line, the answer's cells and columns and the steps' sheets are

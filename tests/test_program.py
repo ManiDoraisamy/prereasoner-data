@@ -17,7 +17,7 @@ from engine.program.language import Both
 from engine.program.lowering import plan_schema, to_query
 from engine.program.names import ACROSS_OP
 from engine.program.names import FIGURE_BELOW, SIZE_BELOW
-from engine.program.names import EACH_BOUND, GRAIN_WEEKDAY, KEPT_REPEATED, KEPT_SINGLE, SLOT_ASKED_UNIT, SLOT_BOUNDS, SLOT_EITHER, SLOT_EXTENT, SLOT_GRAIN, SLOT_GROUPS, SLOT_LEFTOVER, SLOT_NTH, SLOT_NUMBER, SLOT_PLACE, SLOT_SORTED
+from engine.program.names import EACH_BOUND, GRAIN_WEEKDAY, KEPT_REPEATED, KEPT_SINGLE, SLOT_ASKED_UNIT, SLOT_BOUNDS, SLOT_EITHER, SLOT_EXTENT, SLOT_GRAIN, SLOT_GROUPS, SLOT_LEFTOVER, SLOT_NTH, SLOT_NUMBER, SLOT_PLACE, SLOT_TABLE, SLOT_SORTED
 from engine.program.names import (A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
                                   EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, EVIDENCE, FORMS, GE, GT, HIGHEST, LOWEST, MAX, MIN, MINUS, OVER, PLUS, SEMANTICS, SLOT_AGGREGATE, SLOT_FORM, SLOTS, STARTS, SUM, TIMES, coarse_type, coordinate, slot_of, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR)
 from engine.program.output import answer_columns, cells_used, compress, explain, formula, kept_lines, read_as
@@ -7798,7 +7798,7 @@ def test_one_tables_figure_is_held_against_another_tables():
     average or a count of one table's lines against the same of another's, over every line or over those one condition
     keeps that both tables hold, each on its own copy of the column (Catalog.identities), which the question states
     once. Both emitters agree. Contrast: the two totals of one table, listed as before; neither earlier list builds it.
-    Negative: a condition whose column the other table holds no copy of is on neither side."""
+    A condition whose column the other table holds no copy of keeps its own table's lines, and every line of the other."""
     from engine.program.language import stated_conditions
     book = [{"name": "bills", "rows": [["Bill", "Shop", "Units", "Price"], ["b1", "Oak", 3, 10.0], ["b2", "Oak", 2, 25.0], ["b3", "Elm", 4, 5.0], ["b4", "Fir", 1, 45.0]]},
             {"name": "receipts", "rows": [["Receipt", "Client", "Paid", "Method"], ["r1", "Oak", 30.0, "card"], ["r2", "Elm", 20.0, "cash"], ["r3", "Oak", 25.0, "cash"], ["r4", "Fir", 15.0, "card"]]}]
@@ -7812,6 +7812,7 @@ def test_one_tables_figure_is_held_against_another_tables():
     assert _one(_answer(owed, tables)) == 80.0 - 55.0 and _one(_answer(every, tables)) == 145.0 - 90.0 and abs(_one(_answer(share, tables)) - 90.0 / 85.0) < 1e-9 and _one(_answer(lines, tables)) == 0.0
     assert read_as(owed, catalog) == 'the total of Units times Price on "bills" where Shop is "Oak", minus the total of Paid on "receipts" where Client is "Oak"'
     assert stated_conditions(owed) == 1 and stated_conditions(Calc(owed.left, MINUS, Agg(SUM, paid, receipts, (Equals(client, "elm"),)))) == 2 and stated_conditions(every) == 0, "one shop, said once; two shops, twice"
+    assert stated_conditions(Check(VERSUS, owed.left, op=GT, right=owed.right)) == 1 == stated_conditions(Calc(owed, OVER, owed.right)), "said once in a yes or no too, and in a change as a share of where it started"
     two_sided = lambda programs: [program for program in programs if isinstance(program, Calc) and isinstance(program.left, Agg) and isinstance(program.right, Agg) and program.left.table != program.right.table]     # noqa: E731
     for program in (owed, every, share, lines, Calc(Agg(AVG, price, bills), MINUS, Agg(AVG, paid, receipts))):
         reading = {name: 2.0 for name in coordinates(program, catalog.column_kind)}
@@ -7819,9 +7820,260 @@ def test_one_tables_figure_is_held_against_another_tables():
         assert program in listed[True, True][:2], (read_as(program, catalog), [read_as(held, catalog) for held in listed[True, True][:4]])
         assert not two_sided(listed[False, False]) and not two_sided(listed[True, False]), "neither earlier list"
         assert not two_sided(Decoder(catalog).enumerate(Reading({**reading, f"calc_op:{program.op}": -1.0}), k=50, late=True, kinds=True)[0]), "nor where the reading holds no such operator"
-    # a condition the bills hold no copy of keeps the lines of neither side
-    cash = {name: 2.0 for name in coordinates(Calc(Agg(SUM, worth, bills), MINUS, Agg(SUM, paid, receipts, (Equals(method, "cash"),))), catalog.column_kind)}
-    assert two_sided(Decoder(catalog).enumerate(Reading(cash), k=50, late=True, kinds=True)[0]) and not any("cash" in read_as(program, catalog) for program in two_sided(Decoder(catalog).enumerate(Reading(cash), k=50, late=True, kinds=True)[0]))
+    # a condition the bills hold no copy of keeps the lines of the receipts alone: what was billed less what came in as cash
+    cash = Calc(Agg(SUM, worth, bills), MINUS, Agg(SUM, paid, receipts, (Equals(method, "cash"),)))
+    held = two_sided(Decoder(catalog).enumerate(Reading({name: 2.0 for name in coordinates(cash, catalog.column_kind)}), k=50, late=True, kinds=True)[0])
+    assert held[0] == cash and _one(_answer(cash, tables)) == 145.0 - 45.0 and all({side.table for side in (program.left, program.right) if side.where} <= {receipts} for program in held), [read_as(program, catalog) for program in held]
+
+
+def test_two_tables_the_reading_splits_its_answer_over_are_set_against_each_other() -> None:
+    """"How much was left after expenses?" of a sheet with a fair's income and, below it, its expenses was answered with
+    the income (made-up structured sheets, 2026-12-29). The reading held a difference, of totals, of both amounts, and the
+    two tables at 0.39 and 0.61: a score above an even share, by which a table counts as named, is one only one of two
+    tables can have, so no workbook of two tables had a figure of one against the other's on any list. The likeliest two
+    are a pair on the kinds list, for a calculation and for a yes or no. Contrast: the same answers over the tables of a
+    question about one of them (0.998 and 0.002) build none, neither earlier list does, nor does a reading of neither
+    form; and where the reading names two of three tables, those are the pair, as before. A table held further below the
+    first is the second too, whether or not the reading names a figure of it: "what did the building bring in after repairs"
+    held the rents at 0.93 and the repairs at 0.07, "how many parts are left in all" the parts issued at 0.11 and no figure of
+    theirs. Contrast: a table held hardly at all is none, whatever figure is named of it (0.995 and 0.005; the questions of one
+    table of several held the next 11.5 or more below it)."""
+    import math
+    from engine.program.names import SLOT_MEASURE
+    fair = [["Income", "Amount"], ["Tickets", 900.0], ["Stalls", 350.0], ["Raffle", 120.0], [None, None], ["Expenses", "Cost"], ["Hall", 400.0], ["Printing", 85.0], ["Food", 210.0]]
+    one_tab = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Fair", "rows": fair}]})))
+    apart = [{"name": "Income", "rows": fair[:4]}, {"name": "Expenses", "rows": fair[5:]}]
+    two_tabs = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": apart})))
+    three = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [*apart, {"name": "Helpers", "rows": [["Helper", "Hours"], ["Ann", 3.0], ["Bo", 5.0]]}]})))
+    crossing = lambda programs: [program for program in programs if getattr(program, "right", None) is not None and hasattr(program.right, "table") and program.left.table != program.right.table]     # noqa: E731
+    split = lambda share, others: 2.0 * math.log(share * others)     # noqa: E731     what the reading's answer over so many tables scores
+    for catalog in (one_tab, two_tabs, three):
+        tables, (income, expenses, *rest) = RequestTables(catalog), [table.id for table in catalog.tables]
+        many = 2 + len(rest)
+        left = Calc(Agg(SUM, Col(income, 1), income), MINUS, Agg(SUM, Col(expenses, 1), expenses))
+        more = Check(VERSUS, Agg(SUM, Col(income, 1), income), op=GT, right=Agg(SUM, Col(expenses, 1), expenses))
+        assert _one(_answer(left, tables)) == 1370.0 - 695.0 and str(_answer(more, tables)[0][0]) == "True"
+        for program in (left, more):
+            scores = {name: 2.0 for name in coordinates(program, catalog.column_kind) if slot_of(name) != SLOT_TABLE}
+            listed = lambda shares, late=True, kinds=True, **others: Decoder(catalog).enumerate(     # noqa: E731,B023
+                Reading({**scores, **{coordinate(SLOT_TABLE, table): split(share, many) for table, share in zip((income, expenses, *rest), shares)}, **others}), k=50, late=late, kinds=kinds)[0]     # noqa: B023
+            both, one = ((0.39, 0.61), (0.998, 0.002)) if not rest else ((0.29, 0.7, 0.01), (0.997, 0.002, 0.001))
+            said = read_as(program, catalog)
+            assert program in listed(both)[:3], (said, [read_as(other, catalog) for other in listed(both)[:4]])
+            figures = {coordinate(SLOT_MEASURE, column.name): score for column, score in ((Col(income, 1), 4.28), (Col(expenses, 1), 1.19))}
+            far, unsaid = (0.93, 0.07) if not rest else (0.92, 0.07, 0.01), {name: -9.0 for name in figures}
+            assert not crossing(listed(one, **unsaid)) and not crossing(listed(both, kinds=False)) and not crossing(listed(both, late=False, kinds=False)), said
+            hardly = (0.995, 0.005) if not rest else (0.985, 0.005, 0.01)
+            of_one = dict(zip(figures, (2.19, -2.09)))     # a quantity of the first table named, none of the second's
+            assert program in listed(far, **figures)[:3] and program in listed(far, **of_one)[:9] and not crossing(listed(hardly, **figures)), (said, [read_as(other, catalog) for other in listed(far, **of_one)[:9]])
+            assert not crossing(listed(far, **figures, **{coordinate(SLOT_FORM, form): -1.0 for form in ("calc", "check")})), said
+            assert not crossing(listed(both, **{coordinate(SLOT_FORM, form): -1.0 for form in ("calc", "check")})), "nor in a reading of neither form"
+        if rest:     # two of three named, each above an even share: the pair, on the kinds list as before
+            assert left in Decoder(catalog).enumerate(Reading({**{name: 2.0 for name in coordinates(left, catalog.column_kind) if slot_of(name) != SLOT_TABLE}, **{
+                coordinate(SLOT_TABLE, table): split(share, 3) for table, share in zip((income, expenses, *rest), (0.5, 0.45, 0.05))}}), k=50, late=True, kinds=True)[0][:3]
+
+
+def test_each_of_two_tables_gives_the_figure_held_likeliest_of_its_own() -> None:
+    """"What was our profit in September?" of a tab of sales and one of expenses was answered with one sale less one expense,
+    25 for 166.50 (made-up tabs, 2026-12-29). The reading is asked once which column holds the question's figure, so it held
+    the sales' Amount over none, 0.73, and the expenses' Cost under it, -1.42, and no list had a total of the costs. Of a
+    table set against another the likeliest of its own figures is the one, for a calculation and for a yes or no, in one
+    month and in all, where the reading names neither side's too. Contrast: a table of which it names a figure gives that
+    one and no other, nor does the likeliest bring the next, and neither earlier list holds a total of one table against
+    one of the other."""
+    from engine.program.names import SLOT_MEASURE, SLOT_SHOWN
+    tabs = [{"name": "Sales", "rows": [["Date", "Customer", "Amount", "Tips"], ["2026-08-08", "Kai", 60.0, 2.0], ["2026-09-06", "Lena", 95.0, 5.0], ["2026-09-14", "Kai", 240.5, 8.0]]},
+            {"name": "Expenses", "rows": [["Date", "For", "Cost", "VAT"], ["2026-08-01", "Rent", 120.0, 0.0], ["2026-09-01", "Rent", 120.0, 0.0], ["2026-09-20", "Paper", 49.0, 9.0]]}]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": tabs})))
+    tables, (sales, costs) = RequestTables(catalog), [table.id for table in catalog.tables]
+    september = period_from_name("2026-09")
+    amount, tips, cost, vat = Col(sales, 2), Col(sales, 3), Col(costs, 2), Col(costs, 3)
+    names = [coordinate(SLOT_MEASURE, column.name) for column in (amount, tips, cost, vat)]
+    seen = lambda programs: {column for program in programs if getattr(program, "right", None) is not None and getattr(program.left, "table", sales) != getattr(program.right, "table", sales)     # noqa: E731
+                             for side in (program.left, program.right) if isinstance(side, Agg) for column in (side.measure,)}
+    for where, profit in (((), 395.5 - 289.0), ((InPeriod(Col(sales, 0), september), InPeriod(Col(costs, 0), september)), 335.5 - 169.0)):
+        kept = lambda side: where[side:side + 1]     # noqa: E731,B023
+        left = Calc(Agg(SUM, amount, sales, kept(0)), MINUS, Agg(SUM, cost, costs, kept(1)))
+        more = Check(VERSUS, Agg(SUM, amount, sales, kept(0)), op=GT, right=Agg(SUM, cost, costs, kept(1)))
+        assert _one(_answer(left, tables)) == profit and str(_answer(more, tables)[0][0]) == "True"
+        for program in (left, more):
+            scores = {name: 2.0 for name in coordinates(program, catalog.column_kind) if slot_of(name) != SLOT_MEASURE} | {coordinate(SLOT_SHOWN, column.name): -4.0 for column in (amount, tips, cost, vat)}
+            listed = lambda held, late=True, kinds=True: Decoder(catalog).enumerate(Reading({**scores, **dict(zip(names, held))}), k=50, late=late, kinds=kinds)[0]     # noqa: E731,B023
+            for held in ((0.73, -9.0, -1.42, -9.0), (-0.14, -9.9, -4.19, -9.5)):     # as the reading held them of "in September" and of "in total"
+                programs = listed(held)
+                assert program in programs[:3] and seen(programs) == {amount, cost}, (held, [read_as(other, catalog) for other in programs[:3]], seen(programs))
+                assert not seen(listed(held, kinds=False)) and not seen(listed(held, late=False, kinds=False)), held
+            assert seen(listed((0.73, -9.0, -1.42, 0.5))) == {amount, vat}, "a figure the reading names is the table's, whatever else it holds likely"
+
+
+def test_two_tabs_alike_are_set_against_each_other_where_the_question_names_neither() -> None:
+    """"What was our profit?" of a workbook with a tab of sales and one of costs, their columns the same, was answered with both
+    added up, 3,285 for 325, "what share of our sales went on rent" with the rent over both, and "by what percentage did takings
+    grow from one year to the next", a tab each, with one year's share of the two (made-up tabs, 2026-12-29). Tabs alike are read
+    as one table (engine/sheet/families.py), and the reading held the difference, the totals and the Amount of that table alone:
+    neither tab as a table, nor its lines by the tab's name. The kinds list sets the two against each other by what the reading
+    holds of the merged lines: a difference, a share of one side's lines, a month of both, a change as a share of where it
+    started and a yes or no; and such a program is named, and so scored, of the merged table where that is held the likelier.
+    Contrast: neither earlier list builds one, nor does a reading of neither form, one that holds the merged table below an
+    even share, or a workbook of three tabs alike; and where the reading names the two tabs themselves the program is named of
+    them. Negative: the merged table is never set against a tab it merges, whose lines are among its own."""
+    from engine.program.language import change_sides
+    from engine.program.names import CHANGE_SHARE, SLOT_CHANGE, SLOT_MEASURE
+    from engine.program.scoring import as_merged, score_program
+    head = ["Date", "What for", "Amount"]
+    sales, costs = [["2026-10-03", "Class", 900.0], ["2026-10-18", "Bowls", 300.0], ["2026-11-21", "Class", 600.0]], [["2026-10-01", "Rent", 600.0], ["2026-11-01", "Rent", 600.0], ["2026-11-07", "Clay", 275.0]]
+    made = lambda tabs: Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": tab, "rows": [head, *rows]} for tab, rows in tabs.items()]})))     # noqa: E731
+    catalog = made({"Sales": sales, "Costs": costs})
+    tables, merged = RequestTables(catalog), next(table for table in catalog.tables if table.merges_tabs)
+    ours, theirs = merged.members
+    assert catalog.merging((theirs, ours)) is merged and catalog.merging((ours,)) is None and catalog.merging((merged.id, ours)) is None
+    of = lambda table, *where: Agg(SUM, Col(table, 2), table, where)     # noqa: E731
+    october, rent = period_from_name("2026-10"), Equals(Col(theirs, 1), "rent")
+    within = lambda table: InPeriod(Col(table, 0), october)     # noqa: E731
+    wanted = {"What was our profit?": (Calc(of(ours), MINUS, of(theirs)), 1800.0 - 1475.0), "What share of our sales went on rent?": (Calc(of(theirs, rent), OVER, of(ours)), 1200.0 / 1800.0),
+              "How much was left over in October?": (Calc(of(ours, within(ours)), MINUS, of(theirs, within(theirs))), 1200.0 - 600.0),
+              "By what percentage did the total fall from one to the other?": (Calc(Calc(of(theirs), MINUS, of(ours)), OVER, of(ours)), (1475.0 - 1800.0) / 1800.0),
+              "Did we earn more than we spent?": (Check(VERSUS, of(ours), op=GT, right=of(theirs)), "True")}
+    pair = lambda program: change_sides(program) or (getattr(program, "left", None), getattr(program, "right", None))     # noqa: E731
+    apart = lambda programs: [program for program in programs if len({side.table for side in pair(program) if isinstance(side, Agg)}) == 2]     # noqa: E731
+    for question, (program, figure) in wanted.items():
+        got = _answer(program, tables)[0][0]
+        assert str(got) == figure if isinstance(figure, str) else abs(float(got) - figure) < 1e-9, (question, got)
+        # as the reading holds such a question: the merged table and its columns, neither tab
+        scores = {told: 3.0 for name in coordinates(program, catalog.column_kind) if (told := as_merged(name, merged) or name)}
+        scores |= {coordinate(SLOT_TABLE, ours): -6.1, coordinate(SLOT_TABLE, theirs): -8.3, coordinate(SLOT_MEASURE, Col(ours, 2).name): -1.7, coordinate(SLOT_MEASURE, Col(theirs, 2).name): -4.4}
+        assert (coordinate(SLOT_CHANGE, CHANGE_SHARE) in scores) == (change_sides(program) is not None)
+        listed = lambda late=True, kinds=True, read=catalog, **others: Decoder(read).enumerate(Reading({**scores, **others}), k=50, late=late, kinds=kinds)[0]     # noqa: E731,B023
+        said = read_as(program, catalog)
+        first = listed()
+        assert program in first[:4], (question, said, [read_as(other, catalog) for other in first[:5]])
+        assert all(merged.id not in {side.table for side in pair(held)} for held in apart(first)), (question, "the merged table against one of its own tabs")
+        assert not apart(listed(kinds=False)) and not apart(listed(late=False, kinds=False)), (question, "neither earlier list")
+        assert not apart(listed(**{coordinate(SLOT_FORM, form): -3.0 for form in ("calc", "check")})) and not apart(listed(**{coordinate(SLOT_TABLE, merged.id): -1.0})), question
+        # named of the merged table here, of the two tabs where the reading names them
+        names = {term.coordinate for term in score_program(program, Reading(scores), catalog).contributions}
+        assert coordinate(SLOT_TABLE, merged.id) in names and not {coordinate(SLOT_TABLE, tab) for tab in (ours, theirs)} & names, (question, names)
+        own = {term.coordinate for term in score_program(program, Reading({name: 3.0 for name in coordinates(program, catalog.column_kind)}), catalog).contributions}
+        assert {coordinate(SLOT_TABLE, tab) for tab in (ours, theirs)} <= own and coordinate(SLOT_TABLE, merged.id) not in own, (question, own)
+        three = made({"Sales": sales, "Costs": costs, "Grants": [["2026-10-05", "Council", 50.0], ["2026-11-05", "Council", 50.0], ["2026-11-06", "Trust", 75.0]]})
+        assert len(next(table for table in three.tables if table.merges_tabs).members) == 3 and not apart(listed(read=three)), (question, "three tabs alike")
+
+
+def test_one_lines_cell_on_each_of_two_tabs_alike_is_set_against_the_other() -> None:
+    """"By what percentage did the price of the jug go up?" of a tab of old prices and one of new was answered with 54.5%, the new
+    price over both added (made-up tabs, 2026-12-29). The reading held a change as a share of where it started, the price as the
+    column shown, the jug and the one table that merges the tabs, and no aggregate, so neither tab's own total was a side. The
+    jug's cell on each tab is: their difference, the one over the other and the change from the first to the second, on the
+    kinds list. Contrast: a reading that holds no such change builds none, nor does either earlier list; and between two tables
+    the reading itself names the change of a cell is offered beside the difference that was. Where it splits its answer over the
+    two, so that it names one of them alone, the kinds list alone holds the cells of both."""
+    from engine.program.language import change_sides
+    from engine.program.names import CHANGE_SHARE, SLOT_CHANGE
+    from engine.program.scoring import as_merged
+    prices = {"Old prices": [["Teapot", 18.5], ["Mug", 6.0], ["Jug", 14.0]], "New prices": [["Teapot", 21.0], ["Mug", 6.6], ["Jug", 16.8]]}
+    alike = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": tab, "rows": [["Product", "Price"], *rows]} for tab, rows in prices.items()]})))
+    unlike = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [
+        {"name": "Quoted", "rows": [["Job", "Quote"], ["Roof", 8400.0], ["Fence", 1950.0]]}, {"name": "Invoiced", "rows": [["Job", "Paid on", "Total"], ["Roof", "2026-10-12", 9150.0], ["Fence", "2026-11-21", 2230.0]]}]})))
+    merged = next(table for table in alike.tables if table.merges_tabs)
+    changes = lambda programs: [program for program in programs if change_sides(program) and len({side.table for side in change_sides(program)}) == 2]     # noqa: E731
+    for catalog, (before, after), at, name, moved in ((alike, tuple(merged.members), 1, "jug", 2.8 / 14.0), (unlike, tuple(table.id for table in unlike.tables), 2, "fence", 280.0 / 1950.0)):
+        cell = lambda table, column: Show(table, (Col(table, column),), (Equals(Col(table, 0), name),))     # noqa: E731,B023
+        old, new = cell(before, 1), cell(after, at)
+        change, gap = Calc(Calc(new, MINUS, old), OVER, old), Calc(new, MINUS, old)
+        assert abs(_one(_answer(change, RequestTables(catalog))) - moved) < 1e-9
+        for program in (change, gap):
+            named = coordinates(program, catalog.column_kind)
+            scores = {(as_merged(told, merged) or told if catalog is alike else told): 3.0 for told in named}
+            if catalog is alike:     # as the reading held it: the merged table, neither tab
+                scores |= {coordinate(SLOT_TABLE, before): -6.4, coordinate(SLOT_TABLE, after): -8.1}
+            assert (coordinate(SLOT_CHANGE, CHANGE_SHARE) in scores) == (program is change)
+            listed = lambda late=True, kinds=True: Decoder(catalog).enumerate(Reading(scores), k=50, late=late, kinds=kinds)[0]     # noqa: E731,B023
+            assert program in listed()[:4], (read_as(program, catalog), [read_as(other, catalog) for other in listed()[:4]])
+            assert not changes(listed(kinds=False)) and not changes(listed(late=False, kinds=False)), "neither earlier list"
+            assert program is change or not changes(listed()), "nor a reading that holds none"
+    quoted, invoiced = (table.id for table in unlike.tables)
+    gap = Calc(Show(invoiced, (Col(invoiced, 2),), (Equals(Col(invoiced, 0), "fence"),)), MINUS, Show(quoted, (Col(quoted, 1),), (Equals(Col(quoted, 0), "fence"),)))
+    shares = {name: 3.0 for name in coordinates(gap, unlike.column_kind)} | {coordinate(SLOT_TABLE, quoted): -0.5, coordinate(SLOT_TABLE, invoiced): 0.4}
+    on = [gap in Decoder(unlike).enumerate(Reading(shares), k=50, late=late, kinds=kinds)[0] for late, kinds in ((False, False), (True, False), (True, True))]
+    assert on == [False, False, True], ("an answer split over the two, one of them named", on)
+
+
+def test_a_cell_set_against_another_tabs_is_not_the_first_of_several() -> None:
+    """Fresh dev FD-0643 (2026-12-29), "did public school enrollment decrease from 2020-21 to 2021-22", of tabs that hold a line
+    of the public schools for each of several years, set the first such line of each tab against the other and was right by
+    luck. On the kinds list a line's cell is set against another tab's, in a difference, a change as a share or a yes or no,
+    only where the lines its condition keeps hold one value there. Contrast: a thing one line holds, or two that say the
+    same, is set as before; and the stock list and the late list of two tables the reading names are as they were."""
+    from engine.program.scoring import as_merged
+    prices = {"Old prices": [["Teapot", 18.5], ["Mug", 6.0], ["Mug", 6.0], ["Jug", 14.0]], "New prices": [["Teapot", 21.0], ["Teapot", 24.0], ["Mug", 6.6], ["Jug", 16.8]]}
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": tab, "rows": [["Product", "Price"], *rows]} for tab, rows in prices.items()]})))
+    merged = next(table for table in catalog.tables if table.merges_tabs)
+    before, after = merged.members
+    for name, held in (("jug", True), ("mug", True), ("teapot", False)):
+        cell = lambda table: Show(table, (Col(table, 1),), (Equals(Col(table, 0), name),))     # noqa: E731,B023
+        old, new = cell(before), cell(after)
+        gap, change, cheaper = Calc(new, MINUS, old), Calc(Calc(new, MINUS, old), OVER, old), Check(VERSUS, new, op=LT, right=old)
+        for program in (gap, change, cheaper):
+            told = {(as_merged(one, merged) or one): 3.0 for one in coordinates(program, catalog.column_kind)}
+            listed = Decoder(catalog).enumerate(Reading({**told, coordinate(SLOT_TABLE, before): -6.4, coordinate(SLOT_TABLE, after): -8.1}), k=50, late=True, kinds=True)[0]
+            assert (program in listed) == held, (name, read_as(program, catalog))
+        named = Reading({one: 3.0 for one in coordinates(gap, catalog.column_kind)})
+        assert all(gap in Decoder(catalog).enumerate(named, k=50, late=late)[0] for late in (False, True)), "the earlier lists"
+
+
+def test_one_thing_a_question_states_keeps_the_lines_of_two_tables_no_key_joins() -> None:
+    """Two tables set against each other were kept by one condition only where a key joins them (made-up structured
+    sheets, 2026-12-29): "how much did we make in October after costs", of a tab of sales and a tab of costs by day, and "how
+    many bolts are still in stock", of the parts received and the parts issued, stood on no list, nor did "what share of our
+    sales went on rent", which keeps the costs alone, nor "did the pottery classes make more than the rent", which keeps
+    each by its own. A period, a text and what stands under one heading keep both, said once: held of one tab's column alone,
+    it is held. Negative: a number under two headings is two things, so it keeps one side alone; and one thing of each side is
+    not the same thing twice."""
+    import math
+    books = {"money": [{"name": "Sales", "rows": [["Date", "What for", "Amount"], ["2026-10-03", "Pottery class", 480.0], ["2026-10-10", "Glaze sale", 215.0], ["2026-11-07", "Kiln rental", 150.0], ["2026-11-21", "Pottery class", 440.0]]},
+                       {"name": "Costs", "rows": [["Paid on", "Type", "Amount"], ["2026-10-01", "Rent", 600.0], ["2026-11-01", "Rent", 600.0], ["2026-11-15", "Repairs", 95.0]]}],
+             "parts": [{"name": "Received", "rows": [["Part", "Quantity", "Crates"], ["Bolts", 500.0, 3.0], ["Hinges", 120.0, 1.0], ["Bolts", 300.0, 2.0], ["Brackets", 80.0, 1.0]]},
+                       {"name": "Issued", "rows": [["Part", "Quantity", "Site"], ["Bolts", 420.0, 3.0], ["Hinges", 95.0, 1.0], ["Bolts", 110.0, 1.0]]}]}
+    split = lambda share: 2.0 * math.log(share * 2)     # noqa: E731     what the reading's answer over two tables scores
+
+    def listed(catalog, program, **others):
+        scores = {name: 2.0 for name in coordinates(program, catalog.column_kind) if slot_of(name) != SLOT_TABLE}
+        shares = {coordinate(SLOT_TABLE, table.id): split(share) for table, share in zip(catalog.tables, (0.55, 0.45))}
+        return Decoder(catalog).enumerate(Reading({**scores, **shares, **others}), k=50, late=True, kinds=True)[0]
+    october = period_from_name("2026-10")
+    for name, wanted in (
+            ("money", lambda came, went: {
+                Calc(Agg(SUM, Col(came, 2), came, (InPeriod(Col(came, 0), october),)), MINUS, Agg(SUM, Col(went, 2), went, (InPeriod(Col(went, 0), october),))): 695.0 - 600.0,
+                Calc(Agg(SUM, Col(went, 2), went, (Equals(Col(went, 1), "rent"),)), OVER, Agg(SUM, Col(came, 2), came)): 1200.0 / 1285.0,
+                Check(VERSUS, Agg(SUM, Col(came, 2), came, (Equals(Col(came, 1), "pottery class"),)), op=GT, right=Agg(SUM, Col(went, 2), went, (Equals(Col(went, 1), "rent"),))): "False"}),
+            ("parts", lambda came, went: {
+                Calc(Agg(SUM, Col(came, 1), came, (Equals(Col(came, 0), "bolts"),)), MINUS, Agg(SUM, Col(went, 1), went, (Equals(Col(went, 0), "bolts"),))): 270.0})):
+        catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": books[name]})))
+        tables, (came, went) = RequestTables(catalog), [table.id for table in catalog.tables]
+        assert not catalog.identities, "no key joins the two"
+        for program, figure in wanted(came, went).items():
+            got, said = _answer(program, tables)[0][0], read_as(program, catalog)
+            assert str(got) == figure if isinstance(figure, str) else abs(float(got) - figure) < 1e-9, (said, got)
+            assert program in listed(catalog, program)[:3], (said, [read_as(other, catalog) for other in listed(catalog, program)[:4]])
+    # three crates of a part received and the site numbered 3: a number under two headings
+    crates, site = Equals(Col(came, 2), 3.0), Equals(Col(went, 2), 3.0)
+    both = Calc(Agg(SUM, Col(came, 1), came, (crates,)), MINUS, Agg(SUM, Col(went, 1), went, (site,)))
+    of_three = [program for program in listed(catalog, both) if isinstance(program, Calc) and isinstance(program.left, Agg) and {program.left.table, program.right.table} == {came, went}]
+    assert of_three and both not in of_three, [read_as(program, catalog) for program in of_three]
+    # the 41 of both tabs' Week, a number that says itself nothing of what it is: the heading does
+    weekly = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Received", "rows": [["Week", "Quantity", "Crates"], [41.0, 500.0, 3.0], [41.0, 120.0, 1.0], [42.0, 300.0, 2.0]]},
+                                                                                             {"name": "Issued", "rows": [["Week", "Quantity", "Site"], [41.0, 420.0, 7.0], [42.0, 95.0, 9.0]]}]})))
+    came, went = (table.id for table in weekly.tables)
+    left = Calc(Agg(SUM, Col(came, 1), came, (Equals(Col(came, 0), 41.0),)), MINUS, Agg(SUM, Col(went, 1), went, (Equals(Col(went, 0), 41.0),)))
+    assert _one(_answer(left, RequestTables(weekly))) == 200.0 and left in listed(weekly, left)[:3], [read_as(other, weekly) for other in listed(weekly, left)[:3]]
+    # a thing among the many both tabs list, which the reading holds of the one tab's column and not of the other's: no other thing goes before it
+    parts, own = [f"part {at}" for at in range(70)], [[3.0], ["north"]]
+    many = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": tab, "rows": [["Part", "Quantity", more], *([part, 10.0 * at + 5.0, *own[side]] for at, part in enumerate(parts))]}
+                                                                                           for side, (tab, more) in enumerate((("Received", "Crates"), ("Issued", "Site")))]})))
+    came, went = (table.id for table in many.tables)
+    of = lambda table: Agg(SUM, Col(table, 1), table, (Equals(Col(table, 0), "part 31"),))     # noqa: E731
+    left, unread = Calc(of(came), MINUS, of(went)), {f"filter:{Col(went, 0).name}": -4.0, f"value:{Col(went, 0).name}=part 31": -4.0}
+    assert left in listed(many, left, **unread), [read_as(other, many)[:120] for other in listed(many, left, **unread)[:9]]
 
 
 def test_a_yes_or_no_sets_one_tables_figure_against_anothers() -> None:
@@ -7833,8 +8085,8 @@ def test_a_yes_or_no_sets_one_tables_figure_against_anothers() -> None:
     below and equal are each offered where the reading holds no way to compare, the one it holds where it does.
     Contrastive: the difference of the same two figures where the reading is of a calculation, and a yes or no over one table,
     each as before. Negative: neither earlier list builds it; no reading without the form of a yes or no does, nor one that
-    names one of the tables alone; a condition the other table holds no copy of stands on neither side; and one number the
-    question states once bounds no line of both."""
+    names one of the tables alone; a condition the other table holds no copy of stands on its own side alone ("more members than
+    bookings paid in cash"); and one number the question states once bounds no line of both."""
     book = [{"name": "Members", "rows": [["Member", "Town", "Fee"], ["Ann", "Hull", 40.0], ["Bob", "York", 25.0], ["Cy", "Hull", 30.0], ["Dee", "Leeds", 25.0], ["Eve", "York", 60.0]]},
             {"name": "Bookings", "rows": [["Booking", "Place", "Paid", "Method"], ["b1", "Hull", 90.0, "card"], ["b2", "York", 20.0, "cash"], ["b3", "Hull", 15.0, "cash"], ["b4", "Leeds", 25.0, "card"]]}]
     catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": book})))
@@ -7861,7 +8113,7 @@ def test_a_yes_or_no_sets_one_tables_figure_against_anothers() -> None:
         assert program in listed(program)[:4], (said, [read_as(other, catalog) for other in listed(program)[:4]])
         assert not apart(listed(program, kinds=False)) and not apart(listed(program, late=False, kinds=False)), "neither earlier list"
         # negative: read as no yes or no, or of one of the two tables alone
-        assert not apart(listed(program, without=(SLOT_FORM,))) and not apart(listed(program, **{f"table:{bookings}": 0.0})), said
+        assert not apart(listed(program, without=(SLOT_FORM,))) and not apart(listed(program, **{f"table:{bookings}": -9.0})), said
     assert read_as(held(everyone, GT, booked), catalog) == 'whether the number of lines on "Members" is above the number of lines on "Bookings"'
     # the way the two are compared: each of the three where the reading holds none, the one it holds where it does
     ways = lambda programs: {program.op for program in apart(programs) if program.left == everyone and program.right == booked}     # noqa: E731
@@ -7871,9 +8123,11 @@ def test_a_yes_or_no_sets_one_tables_figure_against_anothers() -> None:
     assert fewer in listed(fewer)[:2] and not apart(listed(fewer)) and _one(_answer(fewer, tables)) == 1
     of_one = held(of(COUNT, None, members, Equals(town, "hull")), GT, of(COUNT, None, members, Equals(town, "leeds")))
     assert all(of_one in listed(of_one, late, kinds) for late, kinds in ((False, False), (True, False), (True, True))) and _answer(of_one, tables)[0][0] == "True"
-    # negative: a condition of the bookings alone keeps the lines of neither side, and a number written once bounds one side
-    cash = apart(listed(held(everyone, GT, of(COUNT, None, bookings, Equals(method, "cash")))))
-    assert cash and not any(program.left.where or program.right.where for program in cash if isinstance(program.left, Agg)), [read_as(program, catalog) for program in cash]
+    # a condition of the bookings alone keeps their lines and every member; a number written once bounds one side
+    by_cash = held(everyone, GT, of(COUNT, None, bookings, Equals(method, "cash")))
+    cash = apart(listed(by_cash))
+    assert cash[0] == by_cash and _answer(by_cash, tables)[0][0] == "True", [read_as(program, catalog) for program in cash]
+    assert all(side.table == bookings for program in cash if isinstance(program.left, Agg) for side in (program.left, program.right) if side.where), [read_as(program, catalog) for program in cash]
     # (the reading holds a bound of 50 on either table's money, and the booking b1 by name)
     bounded, by_name = held(Show(members, (fee,), (Compare(fee, GT, 50.0),)), GT, Show(bookings, (paid,), (Compare(paid, GT, 50.0),))), held(Show(members, (fee,), (Compare(fee, GT, 50.0),)), GT, cell(paid, booking, "b1"))
     scores = {name: 2.0 for program in (bounded, by_name) for name in coordinates(program, catalog.column_kind)}
@@ -19758,7 +20012,7 @@ TESTS = [
     test_a_date_key_groups_by_its_day_of_the_week, test_either_of_two_conditions_keeps_a_line,
     test_a_figure_of_the_few_highest_or_lowest_numbers_of_a_column,
     test_a_figure_of_the_few_lines_with_another_columns_highest_or_latest_values,
-    test_a_figure_of_two_number_columns_multiplied_line_by_line, test_what_a_line_comes_to_is_worked_out_from_three_of_its_columns, test_one_tables_figure_is_held_against_another_tables, test_one_columns_average_weighted_by_another,
+    test_a_figure_of_two_number_columns_multiplied_line_by_line, test_what_a_line_comes_to_is_worked_out_from_three_of_its_columns, test_one_tables_figure_is_held_against_another_tables, test_two_tables_the_reading_splits_its_answer_over_are_set_against_each_other, test_each_of_two_tables_gives_the_figure_held_likeliest_of_its_own, test_two_tabs_alike_are_set_against_each_other_where_the_question_names_neither, test_one_lines_cell_on_each_of_two_tabs_alike_is_set_against_the_other, test_a_cell_set_against_another_tabs_is_not_the_first_of_several, test_one_thing_a_question_states_keeps_the_lines_of_two_tables_no_key_joins, test_one_columns_average_weighted_by_another,
     test_a_column_of_days_writes_its_time_of_day, test_a_line_is_ranked_and_shown_by_its_moment, test_the_time_between_a_columns_two_ends_is_told_in_the_unit_asked, test_the_lines_of_two_ranges_and_those_outside_one_are_kept, test_a_number_written_twice_is_spent_over_the_columns_it_is_written_for, test_a_figure_a_question_names_is_held_below_an_amount_and_between_two, test_late_by_less_than_so_many_days_is_no_order_that_came_early, test_a_figure_of_two_columns_the_question_half_names_is_held_against_a_number, test_a_figure_lines_are_kept_by_says_as_much_as_one_added_up, test_two_ends_of_a_range_written_two_ways_are_each_at_its_full_amount, test_a_number_is_told_in_the_unit_its_figure_stands_in, test_a_plain_number_is_held_against_cells_written_in_percent, test_an_amount_in_full_stands_at_a_tables_unit_outside_its_figures_too, test_a_worked_out_figure_is_held_against_an_amount_at_its_columns_unit, test_a_place_is_counted_from_either_end_of_the_lines, test_moments_places_and_spans_stand_on_the_kinds_list_alone, test_the_dates_that_order_lines_are_named_once_and_several_lines_are_a_list, test_what_the_kinds_list_alone_reads_of_an_answer_is_bounded_as_it_is_scored, test_rows_are_kept_by_the_time_of_day, test_a_column_of_times_groups_by_the_hour_of_the_day,
     test_a_part_of_the_day_and_the_days_apart_stand_beside_each_other,
     test_a_date_column_is_grouped_by_the_stretches_its_cells_tell,

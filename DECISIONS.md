@@ -5,6 +5,52 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two tables are set against each other by what the reading holds of each (2026-12-30)
+
+"How much was left after expenses?" over a fair's income and the expenses below it was answered with the income, "What was our
+profit in September?" over a tab of sales and one of expenses with one sale less one expense, and "How many bolts are still in
+stock?" with those received. The reading is asked once which table holds the answer, and once which column its figure stands
+in. Of two tables one alone can be likelier than an even share, and of their columns one alone likelier than none, and only
+what scores above zero was offered: a workbook of two tables had no figure of one against the other's on any list.
+
+**Decision.** On the kinds list, where the reading holds a calculation or a yes or no (`engine/program/decoder.py`):
+
+- **The pair** is the tables it names, or its likeliest and the likeliest other that it holds at one chance in 55 of the first
+  or more (`tables_together`).
+- **Two tabs alike** are read as one table that merges them (`engine/sheet/families.py`), and a question that names neither is
+  held to be of that table: of "What was our profit?" over the tabs Sales and Costs the reading held a difference of two totals
+  of the merged table's Amount, and neither tab. It was answered with both added up, 3,285 for 325. What the reading holds of
+  the merged lines and columns it holds of either tab's, so the two are a pair (`tabs_apart`), and what sets one against the
+  other is scored of the two or of the table that merges them, whichever the reading holds the likelier (`scoring.as_merged`).
+  A merged table is never set against a tab it merges.
+- **What is made of the pair** is a calculation, a yes or no, or the change from one to the other as a share of where it
+  started: of a figure of each table's lines (`figures_apart`), or of one line's cell on each (`cells_apart`), as "By what
+  percentage did the price of the jug go up?" of a tab of old prices and one of new; never of the first of several lines that
+  hold different values.
+- **Each table's figure** is the one the reading names of it, or else the likeliest of the table's own (`figures_of_its_own`).
+- **Their lines** are kept by one condition both hold, a period, a text or one of two columns headed alike, which the question
+  states once; by a condition of either; or by one of each (`ways_kept`, `shared_conditions`).
+
+What is so read keeps the score the reading gives it, so it stands first only where nothing the reading names does better.
+The stock list and the late list are as they were, and no question is asked a call more for it.
+
+**Measured.** 94 questions that set two tables against each other, on 19 invented workbooks, each set written before the engine
+was asked it (`regress/sets/asked/2026-12-29-more-two-tabs.jsonl`): what came in against what went out where no key joins the
+two, two tabs of the same columns, one thing's own line on each, and such tabs among others. The engine of 2026-12-29 gave 59
+right, 31 wrong with a warning and 4 with none. With this and the entry below, in a larger build that was not released, 86 were
+right at the first asking and 8 had a warning, and what these showed was mended. Asked again on the engine of 2026-12-30 all 94
+are right. Of 1,608 practice questions read again by their recorded answers sixteen are asked otherwise, by one call of the
+choice, where a figure of one table against another's joined the list: eight keep their answer and their mark (one of them now
+calls the same figure the lowest), and no recording answers the other eight.
+
+**Rejected.** Asking of each table apart which column its figure stands in: a closed call more on every question of a workbook
+with tabs, for what the one answer's shares already say. Taking the first line of each table under the condition, as the
+form of one cell against another does: of several lines it is one sale less one expense.
+
+**Not covered.** Three tabs or more set against each other in one figure; a figure of one tab against another's where a
+question asks of all the rows without naming either ("Who is the best paid engineer?" of the tabs Berlin and Munich): it is
+answered of the tab in view, as a question that names no tab is read (`closed.TAB_IN_VIEW_CONVENTION`).
+
 ## What another tab's rows come to, and a line for each thing or month several tabs name, are columns a question is read over (2026-12-30)
 
 "Which categories are over budget?" sets what a tab of expenses adds up to for each category against the budget a second
@@ -66,8 +112,8 @@ which is the question's, and its sheet shows neither total. Laying the column on
 is loaded: which one is needed, and of what, is the question's.
 
 **Not covered.** Tabs of one layout, which are read as one table with a Tab column; two tables of one tab, told alike in the
-question; two tabs' totals set against each other all together or in one month alone; a thing two tabs write in different
-words; a total under a condition on the other tab's dates.
+question; one month or one thing alone set tab against tab, which is a figure of two tables (the entry above); a thing two
+tabs write in different words; a total under a condition on the other tab's dates.
 
 ## A line's one amount is one, whichever of several columns the sheet writes it in (2026-12-29)
 

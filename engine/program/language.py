@@ -4088,9 +4088,10 @@ def stated_conditions(program: Program) -> int:
     groups = program if isinstance(program, Groups) else program.kept if isinstance(program, Rank) else None
     extra = int(isinstance(program, Rank) and program.place is not None) + int(groups is not None and groups.kept in (*KEPT_STATED, *KEPT_OWN)) + int(isinstance(program, Breakdown) and program.bounds is not None)
     conditions = conditions_of(program)
-    if isinstance(program, Calc) and isinstance(program.left, Agg) and isinstance(program.right, Agg) and program.left.table != program.right.table:
-        said = {same_but_column(condition) for condition in program.left.where}
-        conditions = (*program.left.where, *(condition for condition in program.right.where if same_but_column(condition) not in said))
+    one, other = change_sides(program) or ((program.left, program.right) if isinstance(program, (Calc, Check)) else (None, None))
+    if isinstance(one, Agg) and isinstance(other, Agg) and one.table != other.table:
+        said = {same_but_column(condition) for condition in one.where}
+        conditions = (*one.where, *(condition for condition in other.where if same_but_column(condition) not in said))
     return condition_count(conditions) + extra
 
 
