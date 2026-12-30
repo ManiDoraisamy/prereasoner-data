@@ -9,15 +9,19 @@ repository, so a clone can count it again. Every earlier measurement, Spider inc
   very likely wrong.
 - **Retry clicked** is served with Retry also clicked on every answer marked likely wrong.
 
-## In production, 2026-12-30
+## Latest measured on the public tests, 2026-12-30
 
-[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), live since
-2026-12-30 at 03:21 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`), with Option 1 settings
+[2ff4b673](https://github.com/ManiDoraisamy/prereasoner-data/commit/2ff4b673) (engine hash `afc98b8e4298`), in production
+on 2026-12-30 from 03:21 to 06:38 UTC (engine `prereasoner-api-00661-nav`, chat `prereasoner-chat-00368-joj`), with Option 1 settings
 (`VECTORS=gemini-embedding-2`, `DECISIONS_MODEL=gemini-decision-2`, the retry by `gemini-4-neon`). Its records are under
 `regress/sets/public/records/live-2ff4b673/`.
 
 Since v0.4.1 it reads a currency that says which lines count, as in "total amount of GBP orders in Europe", answers amounts
 written in several currencies, ties tabs that list the same things, and shows the sheets of every worked-out answer.
+
+Production has run [8db73fcd](https://github.com/ManiDoraisamy/prereasoner-data/commit/8db73fcd) (engine hash `6384b3598f21`,
+engine `prereasoner-api-00664-top`) since 06:38 UTC that day. It was not run on the public sets below; its keep gate won none
+and lost none of 1,960 questions.
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
@@ -54,7 +58,7 @@ It repairs v0.4.0's mark. What the engine reads beside an answer can now lower i
 Retry button, instead of starting a retry at once. No first answer moved on the 1,960 questions of the keep gate.
 
 The table was graded before the repair of the WikiTableQuestions grader. This engine gives the same first answers and marks as
-the one in production, so under the repaired grader its WikiTableQuestions row is the one above: 393, 400 and 410.
+2ff4b673, so under the repaired grader its WikiTableQuestions row is the one above: 393, 400 and 410.
 
 | Set | Questions | First answer | Served | Retry clicked |
 |---|---:|---:|---:|---:|
