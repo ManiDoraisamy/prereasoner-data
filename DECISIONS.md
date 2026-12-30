@@ -5,6 +5,57 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A line's one amount is one, whichever of several columns the sheet writes it in (2026-12-29)
+
+A bank's list writes what goes out in one column and what comes in in another. So do a ledger's "Debit" and "Credit", a
+stock card's "Received" and "Issued", and a stall's takings by cash, card and voucher. Each line has one amount, and no
+column held it. The largest and the average were told of the two added up, or of all their cells; a bound was held to one of
+them: "How many transactions were over 100?" of a made-up account was 7 for 11, the payments out alone.
+
+**Decision.**
+
+- **What the lines show first** (`engine/sheet/split_amounts.py` `split_columns`). Columns of numbers side by side, two or
+  more, also under one heading, of which nearly every line fills one and none fills two; a 0 counts as blank. Up to two
+  lines a tab, or a fifth of them, may fill none: what an account opens and closes with. Not so where every line holds the
+  same number (the 1 of the group it is in), where another column holds each line's amount already, where one side is
+  written below 0, where the units or the currencies differ, or of columns headed by years or by 1, 2, 3.
+- **What they are is asked once, at the workbook's loading** (`engine/program/closed.py` `split_record`), and only of such
+  columns: one amount of the line, which stands in the one or the other by its side or its sort, or different measures. The
+  medals of nations that won of one kind each look the same and are different measures. A workbook without such columns is
+  asked nothing.
+- **The amount is then a column more**, "Money out or Money in" (a heading over them named once, "Expenses Travel, Food or
+  Office"; a column without a header by its letter, "Out or D"), each cell the one its line fills, in each tab, in the table
+  that reads tabs alike as one, and in a sheet laid out with its headings. The sheet's own columns stay as they are, so "How
+  much went out?" is still told of the one. Its unit, its currency and whether it can be a year are what is told of the
+  columns it stands in.
+- **No figure takes it beside a column it stands in** (`engine/program/index.py` `one_money`, `written_numbers`), as none
+  takes an amount beside its conversion: "the total of Money out plus Money in plus Money out or Money in" is each amount
+  twice. No sum, difference or ratio of a line holds both, nor does a set of columns read together, here or where a key
+  reaches them: such readings only crowd the list the choice is offered.
+- **The reasoning sheet shows it as a calculated column** beside those it is read from, badged "read from Money out or Money
+  in".
+
+**Measured, on the engine's own first answers.** 20 questions over six invented sheets, written before any engine was asked
+(a savings account, a store room, a market stall, a German ledger with 0 beside each amount, three months on their own tabs,
+and a club whose "Goals" and "Saves" are two measures): all 20 right, none under a warning. The build of that day the change
+was written on had 16 without it; the four misses, each told of one column alone, and one right answer were under a warning.
+Two questions over a bank's export without a header, asked of this change alone: both right (`spider/results/RESULTS.md`).
+
+33 lists of columns in five languages were put to the question in its final words: the 14 of one amount each stand at .94 to
+.98, the 17 of different measures, years, rounds and places at .17 or lower; times taken by hand or automatically (.67) and
+regular or overtime hours (.59) can be read either way and get no column (`closed.SPLIT_FLOOR`, .7).
+
+**What it changes of the sheets we have, and what it costs.** Five of the practice and development sets' 1,165 workbooks hold
+columns so filled; each is told they are different measures, so no table of theirs gains a column, and the five are asked one
+question more at loading. Of 5,167 public tables (WikiTableQuestions' all, HiTab's of training and development) 100 hold such
+columns, and one, a list of sprinters whose times stand under "Hand" or "Auto", is told they are one amount. So the
+benchmarks do not move by this. It is for the lists people keep of money and stock. Over 30,000 lines the looking takes some
+0.04 seconds and the column 0.06, beside a compile of some 8.
+
+**Not covered.** The one amount is not converted into another currency: a question that asks for one is told by the columns
+themselves, or warned. A list with a line that fills both columns has no such amount, and neither has one signed column,
+whose payments out stand below 0.
+
 ## A call Google never answers does not hold the Sheets sidebar (2026-12-30)
 
 In Google Sheets one opening of the sidebar stayed at "Preparing your sheets…" for more than three minutes: its read of

@@ -660,8 +660,9 @@ def test_what_an_answers_amounts_are_in_is_read_from_its_program() -> None:
     share and a limit are no amounts of the answer; the name with the largest of amounts all in one currency is the same in
     every other, that of amounts in several is not; and an amount one key away is what its own sheet says of it."""
     from engine.currency_intent import CURRENCY_OWN, CURRENCY_UNSAID
+    from engine.program.index import index_of
     from engine.program.language import Agg, Calc, Col, Compare, Equals, NotEquals, OneOf, Rank, Stated
-    from engine.program.names import AVG, COUNT, ENTITY_GROUP, ENTITY_LINE, GT, HIGHEST, OVER, SUM
+    from engine.program.names import AVG, COUNT, ENTITY_GROUP, ENTITY_LINE, GT, HIGHEST, MAX, OVER, SUM
 
     asked, amount, code = "total amount in US dollars", Col("t0", 2), Col("t0", 3)
     usd = _connected("USD", said={amount: CURRENCY_OWN}, days={})[3].catalog
@@ -712,6 +713,24 @@ def test_what_an_answers_amounts_are_in_is_read_from_its_program() -> None:
     credit = Col("t0", _names(keyed).index(f"Customer{ARROW}Credit"))
     of = lambda says: told(Agg(SUM, credit, "t0"), "GBP", {Col("t1", 2): says}, keyed)     # noqa: E731
     assert of("GBP") == ("satisfied", "identity", True) and of("USD")[:2] == ("unmet", None) and of(CURRENCY_UNSAID) == ("satisfied", "unit_annotation", False)
+
+    # a line's one amount that stands in one of two columns is in what its sheet says of those
+    account = {"name": "account", "columns": ["Day", "Details", "Money out", "Money in"], "rows": [["2 May", "Rent", "312.5", ""], ["5 May", "Pay", "", "902.75"], ["6 May", "Fuel", "41.25", ""], ["9 May", "Refund", "", "140.5"]]}
+    split = FakeTransport(lambda name, question, state: {"one": 0.97} if "in just one of its columns" in question["instructions"] else {})
+    _key, prepared = _with_transport(split, lambda: prepared_workbook(normalize_tables([account])))
+    largest = Agg(MAX, Col("t0", _names(prepared.catalog).index("Money out or Money in")), "t0")
+    either = lambda out, into: told(largest, "GBP", {Col("t0", 2): out, Col("t0", 3): into}, prepared.catalog)     # noqa: E731
+    assert either("GBP", "GBP") == ("satisfied", "identity", True) and either("USD", "USD")[:2] == either("GBP", "USD")[:2] == ("unmet", None) and either(NONE, NONE) is None
+    # and so it is one key away, where no figure takes it beside a column it stands in, as on its own sheet
+    files = ("files", ["File", "Entry"], [["a.pdf", "E3"], ["b.pdf", "E1"], ["c.pdf", "E2"], ["d.pdf", "E4"]])
+    entries = ("account", ["Entry", *account["columns"][1:]], [[f"E{at}", *row[1:]] for at, row in enumerate(account["rows"], 1)])
+    linked = _people_linked([files, entries], [("files", "Entry", "account", "Entry")], split.rule)[1].catalog
+    out, into, one = (Col("t0", _names(linked).index(f"Entry{ARROW}{name}")) for name in ("Money out", "Money in", "Money out or Money in"))
+    index = index_of(linked.table("t0"))
+    assert index.one_money((out.position, one.position)) and index.one_money((one.position, into.position)) and not index.one_money((out.position, into.position))
+    assert not any(one.position in held for held in index.peer_sets), index.peer_sets
+    away = lambda said: told(Agg(MAX, one, "t0"), "GBP", {Col("t1", 2): said, Col("t1", 3): said}, linked)     # noqa: E731
+    assert away("GBP") == ("satisfied", "identity", True) and away("USD")[:2] == ("unmet", None), (away("GBP"), away("USD"))
 
     # the lines a question keeps by a code are a filter, whether or not it wants a currency
     kept = Agg(COUNT, None, "t0", (Equals(code, "EUR"),))
@@ -7778,9 +7797,10 @@ def test_a_column_read_out_of_cells_stands_beside_them_and_is_no_lookup() -> Non
     badged as the European Central Bank's, on production too, and the whole name of a sale's customer one badged as
     Wikidata's (made-up sheets, 2026-12-25): what the engine reads out of the upload's own cells is no knowledgebase's. It
     stands on a calculated sheet beside the cells it is read from, badged as read from them: a figure of a cell, a
-    person's first and last name as one, reached through a key on the line of the other table, and what a footnote says of
-    a cell. Damaged, each is refused: another line's figure, half a name, a note no sheet says, the lookup it was, and the
-    cells it is read from left out."""
+    person's first and last name as one, reached through a key on the line of the other table, what a footnote says of
+    a cell, and the one amount of a line that stands in one of two columns, 0 in the other or none. Damaged, each is
+    refused: another line's figure, half a name, a note no sheet says, the lookup it was, a line's amount left out, and
+    the cells it is read from left out."""
     import copy
 
     from engine.program import names as N
@@ -7825,6 +7845,26 @@ def test_a_column_read_out_of_cells_stands_beside_them_and_is_no_lookup() -> Non
         view.update(op="world_join", logical_name="lookup", label="look up Power hp")
         view["column_provenance"][-1] = {"kind": "reference", "source": "European Central Bank", "table": "Cars", "column": "Power hp", "operation": "knowledgebase lookup"}
     refused(response, [cars], at, looked_up, "owes a calculated sheet")
+
+    account = _upload_of("Account", [["Day", "What", "Paid out", "Paid in"], ["2 May", "Rent", 312.5, 0], ["5 May", "Pay", "", 902.75], ["6 May", "Fuel", 41.25, "-"], ["9 May", "Refund", 0, 140.5], ["9 May", "Correction", 0, 0]])
+    split = FakeTransport(lambda name, question, state: {"one": 0.97} if "in just one of its columns" in question["instructions"] else {})
+    _key, prepared = _with_transport(split, lambda: prepared_workbook(normalize_tables([dict(account)])))
+    amount = Col("t0", _names(prepared.catalog).index("Paid out or Paid in"))
+    largest, _at = held([account], prepared, Agg(N.MAX, amount, "t0"))
+    response, at = held([account], prepared, Agg(N.COUNT, None, "t0", (Compare(amount, N.GT, 100),)))
+    assert largest["result"]["rows"] == [[902.75]] and response["result"]["rows"] == [[3]], (largest["result"], response["result"])
+    assert response["views"][at]["column_provenance"][-1] == {"kind": "derived", "source": "Prereasoner", "column": "Paid out or Paid in", "inputs": ["Paid out", "Paid in"], "operation": "read from Paid out or Paid in"}
+    heads, lines = _sheet(response["views"][at])
+    assert heads[-3:] == [("Account", "Paid out"), ("Account", "Paid in"), ("", "Paid out or Paid in")] and [line[-1] for line in lines] == ["312.5", "902.75", "41.25", "140.5", "0"], (heads, lines)
+    refused(response, [account], at, put(0, len(heads) - 1, "0"), "where Paid out and Paid in read")
+    refused(response, [account], at, put(1, len(heads) - 1, None), "where Paid out and Paid in read")
+    refused(response, [account], at, lambda view: view["column_provenance"][-1].update(inputs=["Paid out", "Balance"]), "which the sheet does not show")
+    card = _upload_of("Card", [["Line", "Received", "Issued"], *([f"L{at}", *((f"{kilos} kg", "") if into else ("", f"{kilos} kg"))] for at, (kilos, into) in enumerate([(40, 1), (12, 0), (25, 1), (7, 0), (30, 0), (55, 1), (18, 1), (9, 0)], 1))])
+    _key, prepared = _with_transport(split, lambda: prepared_workbook(normalize_tables([dict(card)])))
+    response, at = held([card], prepared, Agg(N.COUNT, None, "t0", (Compare(Col("t0", _names(prepared.catalog).index("Received or Issued")), N.GT, 20),)))
+    heads, lines = _sheet(response["views"][at])
+    assert response["result"]["rows"] == [[4]] and [line[-1] for line in lines] == ["40 kg", "12 kg", "25 kg", "7 kg", "30 kg", "55 kg", "18 kg", "9 kg"], (response["result"], lines)
+    refused(response, [card], at, put(1, len(heads) - 1, "13 kg"), "where Received and Issued read")
 
     _plain, linked = _people_linked([PEOPLE_SALES, PEOPLE_CUSTOMERS], [("Sales", "Customer", "Customers", "ID")], PEOPLE_NAMED)
     uploads = [{"name": name, "columns": header, "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in (PEOPLE_SALES, PEOPLE_CUSTOMERS)]

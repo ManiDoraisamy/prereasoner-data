@@ -1279,7 +1279,7 @@ class StoreNames:
             owner = self.catalog.table(read[0])
             cells = [owner.column_name(at) + (f" ({through})" if through else "") for at in owner.columns[read[1]].of]
             return {"kind": "derived", "source": "Prereasoner", "column": name, "inputs": cells, **({"through": through} if through else {}),
-                    "operation": "read from " + " and ".join(cells) + (" and the sheet's notes" if not owner.columns[read[1]].path else "")}
+                    "operation": "read from " + (" or " if owner.columns[read[1]].either else " and ").join(cells) + (" and the sheet's notes" if not owner.columns[read[1]].path else "")}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates

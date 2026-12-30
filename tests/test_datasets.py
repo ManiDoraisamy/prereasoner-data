@@ -2374,9 +2374,11 @@ def _in_their_currencies(view, sheet, at, amount, uploads) -> list[str]:
 
 def _read_out(view, sheet, said, uploads) -> list[str]:
     """What a sheet breaks of the columns it reads out of others' cells: the figure "60" of "45 kW (60 hp)", a person's first
-    and last name as one, what a footnote says of a cell, the time from one to another ("Ended − Started", _time_between). The cells
+    and last name as one, what a footnote says of a cell, the time from one to another ("Ended − Started", _time_between), the one
+    amount of a line that stands in one of several columns ("read from Debit or Credit"). The cells
     each is read from stand on the sheet, and each of its own is a figure or the words its line's cells there write, both names
-    of a person whole, or, of a noted cell, words the uploads say (``said``: every text of them). An amount's currency is what its
+    of a person whole, the one of a line's cells that is more or less than 0, or, of a noted cell, words the uploads say
+    (``said``: every text of them). An amount's currency is what its
     own cell writes in the upload (``uploads``, _in_their_currencies), which the sheet shows as the figure alone. Until 2026-12-25 the
     hp of an engine was "looked up" in the European Central Bank's rates by its sheet, and until the day after each right length was
     refused, as no words of the two moments it lies between."""
@@ -2402,6 +2404,15 @@ def _read_out(view, sheet, said, uploads) -> list[str]:
                 text = str(row[at] or "").strip()
                 if length is not UNKNOWN and length != (_time(text) * (60 if text.count(":") == 1 else 1) if _CLOCK.fullmatch(text) else text or None):
                     broken.append(f"{name}: {head!r} reads {row[at]!r} from {row[places[1]]!r} to {row[places[0]]!r}")
+                    break
+            continue
+        if len(sources) > 1 and badge["operation"] == "read from " + " or ".join(sources):
+            for row in rows:
+                read = _quantity(row[at])
+                held = [amount for amount in (_quantity(row[i]) for i in places) if isinstance(amount, Decimal) or amount and amount == read]     # words are no amount ("-", "none"), but for one typed with its unit ("40 kg")
+                own = [amount for amount in held if amount] or held[:1]
+                if read != (own[0] if len(own) == 1 else None):
+                    broken.append(f"{name}: {head!r} reads {row[at]!r} where {' and '.join(sources)} read {[row[i] for i in places]}")
                     break
             continue
         for row in rows:

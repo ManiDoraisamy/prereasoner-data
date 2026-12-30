@@ -344,10 +344,19 @@ class TableIndex:
                 out[column.position] = own[column.path[0]][0]
         return out
 
+    @cached_property
+    def written_numbers(self) -> tuple[int, ...]:
+        """The number columns less those that hold a line's one amount wherever the sheet writes it (Column.either), which say
+        again what the columns they are read from say. Columns read together are of these: "the total of Withdrawals plus
+        Deposits plus Withdrawals or Deposits" is each amount twice, and with its like took 419 of the 2,233 places on the
+        lists of 20 questions over six made-up sheets (2026-12-30)."""
+        return tuple(position for position in self.number_columns if not self.table.columns[position].either)
+
     def one_money(self, positions) -> bool:
-        """Whether two of these columns hold one money: a money column and its conversion (money_of)."""
-        held = [self.money_of.get(position, position) for position in positions]
-        return len(set(held)) < len(held)
+        """Whether two of these columns hold one money: a money column and its conversion (money_of), or a column a line's
+        one amount stands in and the one that holds it wherever it stands (Column.either)."""
+        held, columns = [self.money_of.get(position, position) for position in positions], self.table.columns
+        return len(set(held)) < len(held) or any(not set(held).isdisjoint(columns[position].of) for position in held if columns[position].either)
 
     @cached_property
     def own_widths(self) -> dict[int, float]:
@@ -1359,7 +1368,7 @@ class TableIndex:
         columns = self.table.columns
         axes = [tuple(axis.positions) for axis in self.table.table.axes if axis.kind not in (AXIS_FLAG, AXIS_TOTALLED)]
         out: list[tuple[int, ...]] = []
-        rest = tuple(position for position in self.number_columns if columns[position].role != ROW_TOTAL)
+        rest = tuple(position for position in self.written_numbers if columns[position].role != ROW_TOTAL)
         if len(rest) >= 2:
             out.append(rest)
         peers = tuple(column.position for column in columns if column.role == PEER)
@@ -1367,14 +1376,14 @@ class TableIndex:
             out.append(peers)
         run: list[int] = []
         for position in range(len(columns) + 1):
-            if position < len(columns) and position in self.number_columns and columns[position].role != ROW_TOTAL:
+            if position < len(columns) and position in self.written_numbers and columns[position].role != ROW_TOTAL:
                 run.append(position)
                 continue
             if len(run) >= 3:
                 out.append(tuple(run))
             run = []
         sharing: dict[str, list[int]] = {}
-        for position in self.number_columns:
+        for position in self.written_numbers:
             for word in self.name_words[position]:
                 sharing.setdefault(word, []).append(position)
         for word in sorted(sharing):        # "North: Hull", "North: York" and "North: Total" are two towns and what they come to

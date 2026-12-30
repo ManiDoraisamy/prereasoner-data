@@ -12258,7 +12258,64 @@ def test_numbers_beside_a_column_of_codes_are_told_from_money_once_at_the_loadin
     assert laid.columns[boxes.position].kind == V_NUMBER and [index_of(laid).stated_currency(held) for held in (boxes, charge)] == ["", None], laid.tallies
 
 
+def test_which_columns_hold_one_amount_of_a_line_is_asked_once_at_the_loading() -> None:
+    """"How many transactions were over 100?" of a statement that writes what went out in one column and what came in in
+    another counted those of the one (made-up accounts, 2026-12-29). Whether columns side by side of which each line fills
+    one hold one amount between them is asked once a set of headers (closed.split_record), beside lines that fill each, and
+    what is told so has that amount as a column in every tab that heads it so and in the table that reads tabs alike as one
+    (engine/sheet/split_amounts.py). It is in the unit of the columns it stands in, no money where one of them is told to be
+    none, and a sheet laid out with its headings has it too. No figure takes it beside a column it stands in, nor is it one of
+    several columns read together: "the total of Money out plus Money in plus Money out or Money in" is each amount twice, and
+    with its like took a fifth of the lists' places (2026-12-30). Contrastive: columns the call holds to be different measures,
+    is unsure of or leaves unanswered make none. Negative: a workbook whose lines fill no such columns is asked nothing."""
+    from engine.program.answer import prepare_catalog
+    from engine.program.closed import SPLIT_FLOOR, SPLIT_QUESTION, limited_record, split_record, split_told
+    from engine.program.index import index_of
+    from engine.program.language import Compare
+    from engine.program.names import GT
+    header = ["Date", "Details", "Money out", "Money in", "Balance"]
+    january = [header, [45293, "Rent", 312.5, None, 187.5], [45294, "Pay", None, 902.75, 1090.25], [45295, "Fuel", 41.25, None, 1049.0], [45296, "Phone", 18.0, None, 1031.0], [45297, "Refund", None, 40.5, 1071.5]]
+    february = [header, [45324, "Rent", 312.5, None, 759.0], [45325, "Pay", None, 910.0, 1669.0], [45326, "Gift", None, 25.25, 1694.25]]
+    state, questions, keys = split_record(_catalog(january, name="Jan", more=[{"name": "Feb", "rows": february}]))
+    pair = ("money out", "money in")
+    assert keys == {"s00": pair} and questions["s00"]["instructions"] == SPLIT_QUESTION.format(table="T1", columns='"Money out", "Money in"') and sorted(questions["s00"]["criteria"]) == ["more", "one"], (keys, questions)
+    [shown] = state["tables"]
+    assert (shown["table"], shown["tab"], shown["headers"]) == ("T1", "Jan", header) and [line[1:4] for line in shown["lines"]] == [["Rent", "312.5", ""], ["Pay", "", "902.75"], ["Fuel", "41.25", ""], ["Refund", "", "40.5"]], state
+    assert split_told({"s00": {"one": SPLIT_FLOOR}}, keys) == {pair} and split_told({"s00": {"one": SPLIT_FLOOR - 0.01, "more": 0.31}}, keys) == split_told({}, keys) == frozenset()
+    assert split_record(_catalog(ROWS))[1] == {} and split_record(_catalog([[*row[:2], (row[2] or 1.5) if at else row[2], *row[3:]] for at, row in enumerate(january)]))[1] == {}
+
+    def loaded(rows, one, name="Jan", more=()):
+        transport = FakeTransport(lambda _name, question, state: {"one": one, "more": 1 - one} if "in just one of its columns" in question["instructions"] else {})
+        prepared = _with_transport(transport, lambda: prepare(_workbook(rows, name=name, more=more)))
+        return prepared, sum("in just one of its columns" in question["instructions"] for body in transport.bodies for question in body["questions"].values())
+    prepared, asked = loaded(january, 0.96, more=[{"name": "Feb", "rows": february}])
+    held = {table.id: [column.name for column in table.columns if column.either] for table in prepared.catalog.tables}
+    assert asked == 1 and len(held) == 3 and set(map(tuple, held.values())) == {("Money out or Money in",)}, (asked, held)
+    table = prepared.catalog.table("t0")
+    amount = Col("t0", next(column.position for column in table.columns if column.either))
+    assert table.numbers[amount.position] == [312.5, 902.75, 41.25, 18.0, 40.5] and amount.position in index_of(table).number_columns
+    assert table.condition_mask(Compare(amount, GT, 40)) == 0b10111
+    index, (out, came, balance) = index_of(table), (next(column.position for column in table.columns if column.name == name) for name in ("Money out", "Money in", "Balance"))
+    assert index.one_money((out, amount.position)) and index.one_money((balance, amount.position, came)) and not index.one_money((out, came)) and not index.one_money((balance, amount.position))
+    assert any({out, came} <= set(held) for held in index.peer_sets) and not any(amount.position in held for held in index.peer_sets), index.peer_sets
+    assert limited_record("which are over 40?", prepared.catalog, {"limit": {"q00": 0.9, NONE: 0.05}})[0]["columns"] == header[:1] + header[2:]
+    for one in (0.5, 0.02):
+        prepared, asked = loaded(january, one)
+        assert asked == 1 and not any(column.either for table in prepared.catalog.tables for column in table.columns), one
+    # what is told of the columns it stands in is so of it
+    round_ones = [header[:4], [45293, "Rent", 1200, None], [45294, "Pay", None, 2400], [45295, "Fuel", 1500, None], [45296, "Refund", None, 1900]]
+    catalog = Catalog.from_model(compile_workbook(_workbook(round_ones, name="Jan"), split=frozenset({pair})))
+    told = prepare_catalog(catalog, tallies={"t0": frozenset({"money out"})}, units={"t0": {"money out": 3, "money in": 3}}).catalog.table("t0")
+    assert told.tallies == {2, 4} and told.scale_of(4) == 3, (told.tallies, told.units)
+    headed = [["What", "Debit", "Credit"], ["January", None, None], ["Rent", 312.5, None], ["Pay", None, 902.75], ["Fuel", 41.25, None], ["February", None, None], ["Rent", 312.5, None], ["Pay", None, 910.0], ["Fuel", 38.5, None]]
+    prepared, asked = loaded(headed, 0.96, name="Ledger")
+    [laid] = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared.arranged["with headings"].catalog.tables)
+    amount = next(column for column in laid.columns if column.either)
+    assert asked == 1 and amount.name == "Debit or Credit" and laid.numbers[amount.position] == [312.5, 902.75, 41.25, 312.5, 910.0, 38.5], [column.name for column in laid.columns]
+
+
 TESTS = [
+    test_which_columns_hold_one_amount_of_a_line_is_asked_once_at_the_loading,
     test_what_stands_beside_an_answer_warns_of_it_and_sends_none_to_its_retry,
     test_a_sheet_in_several_currencies_says_that_a_figure_of_them_is_one_for_each, test_numbers_beside_a_column_of_codes_are_told_from_money_once_at_the_loading,
     test_a_line_that_adds_up_others_is_asked_by_its_name_at_the_loading, test_a_line_kept_in_its_list_leaves_others_to_be_asked_of, test_a_line_the_sheet_holds_a_record_is_one_where_the_loading_lays_it_out_anew, test_a_label_alone_on_its_line_is_asked_at_the_loading_whether_it_heads_the_lines_under_it,

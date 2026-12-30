@@ -2273,6 +2273,120 @@ def test_a_mark_tells_some_of_a_columns_cells_from_the_others():
         assert marked(cells)[0] == (), cells
 
 
+def test_a_lines_one_amount_written_in_one_of_several_columns_is_a_column_too():
+    """"How many transactions were over 100?" counted those of the one column a statement writes its payments in, 7 where
+    there are 11: a bound was held to one of the two (made-up accounts, 2026-12-29). The columns the
+    loading reads as holding one amount between them (compile_workbook ``split``) make a column of it beside them, each cell
+    the sheet's own. 0 beside an amount is a blank, a line without either has none, and a printed line that fills two, the
+    total of either side, has none. As many stand together as fill no line twice, those of the most lines where a fee is
+    written now and then beside them. Contrastive: without the loading's word no table has such a column. Negative: a line
+    that fills two; another number column between them; the 1 of the one of several groups a line is in; shares; two
+    units; amounts in several currencies; a column beside them that has each line's already; one side written below 0; the
+    figures of several years; two lines alone; more lines without any than a list opens and closes with. Columns under one
+    heading are named by it once, one without a header by its letter, and one that holds nothing but 0 is none of them."""
+    from engine.sheet.split_amounts import headers_of, split_columns
+    from engine.sheet.values import POINT
+
+    def table_of(rows, **told):
+        return compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "October", "rows": rows}]}), **told).tabs[0].tables[0]
+
+    def named(rows, **told):
+        return [tuple(column.name for column in run) for run in split_columns(table_of(rows, **told))]
+    out, into = "Money out", "Money in"
+    said = frozenset({("money out", "money in")})
+    rows = [["Date", "Details", out, into, "Balance"], [36892, "Balance brought forward", None, None, 500.0], [36893, "Rent", 312.5, None, 187.5], [36894, "Refund", None, 40.0, 227.5],
+            [36895, "Fuel", 41.2, None, 186.3], [36896, "Pay", None, 902.75, 1089.05], [36897, "Balance carried forward", None, None, 1089.05]]
+    assert named(rows) == [(out, into)] and len(table_of(rows).columns) == 5
+    table = table_of(rows, split=said)
+    amount = table.columns[-1]
+    assert (amount.name, amount.path, amount.col, amount.of, amount.either, amount.role, amount.kind, amount.filled, amount.distinct) == (f"{out} or {into}", (f"{out} or {into}",), -1, (2, 3), True, MEASURE, "number", 4, 4), amount
+    assert [line.cells[5].value if 5 in line.cells else None for line in table.lines] == [None, 312.5, 40.0, 41.2, 902.75, None]
+    assert all(line.cells[5] is line.cells.get(2, line.cells.get(3)) for line in table.lines if 5 in line.cells), "each its own cell of the sheet"
+    assert len(table_of(rows, split=frozenset({("debit", "credit")})).columns) == 5 and not table_of(rows, split=said).columns[2].either
+    # a 0 beside an amount; an amount of 0; the totals of either side on one printed line, and one of a side alone
+    listed = [["Date", "Details", "Debit", "Credit"], [46143, "Rent", 312.5, 0], [46144, "Pay", 0, 902.75], [46145, "Correction", 0, 0], [46146, "Fuel", 41.25, 0], [46147, "Refund", 0, 40.0]]
+    table = table_of([*listed, ["Total", None, 353.75, 942.75]], split=frozenset({("debit", "credit")}))
+    assert [line.cells[4].value for line in table.lines] == [312.5, 902.75, 0.0, 41.25, 40.0] and len(table.printed) == 1 and 4 not in table.printed[0].cells
+    table = table_of([*listed, ["Total debits", None, 353.75, None], ["Total credits", None, None, 942.75]], split=frozenset({("debit", "credit")}))
+    assert [line.cells[4].value for line in table.printed] == [353.75, 942.75], table.printed
+    # as many as fill no line twice, in the unit one of them states
+    takings = [["Date", "Cash", "Card", "Online"], [46144, 12.5, None, None], [46144, None, 38.0, None], [46145, None, None, 61.2], [46146, 9.75, None, None], [46147, None, 14.4, None]]
+    table = table_of(takings, split=frozenset({("cash", "card", "online")}))
+    assert table.columns[-1].name == "Cash, Card or Online" and [line.cells[4].value for line in table.lines] == [12.5, 38.0, 61.2, 9.75, 14.4]
+    for heads in (("Paid ($)", "Received"), ("Paid", "Received ($)")):
+        dollars = [["Date", *heads], *([day, *amounts] for day, *amounts in ((36892, 5.5, None), (36893, None, 7.0), (36894, 3.25, None)))]
+        (columns,) = split_columns(table_of(dollars))
+        assert table_of(dollars, split=frozenset({headers_of(columns)})).columns[-1].unit == max(column.unit for column in columns) != "", heads
+    # as sure as the least sure of them (Column.sure)
+    meters = [["Day", "Out", "In"], *([46143 + at, *amounts] for at, amounts in enumerate((("1.250", None), (None, "2.125"), ("3.375", None), (None, "4.500"))))]
+    assert table_of(meters, marks={"October": {3: (POINT, 0.8)}}, split=frozenset({("out", "in")})).columns[-1].sure == 0.8
+    # negatives
+    both = [rows[0], *([day, what, 3.5 if what == "Pay" else one, other, left] for day, what, one, other, left in rows[1:])]
+    assert named(both) == [] and len(table_of(both, split=said).columns) == 5
+    between = [["Date", out, "Fee", into], *([36892 + at, 10.5 + at if at % 2 else None, 0.5 + at, None if at % 2 else 20.25 + at] for at in range(6))]
+    assert named(between) == []
+    groups = [["Name", "North", "South", "East"], *([f"n{at}", *(1 if at % 3 == place else None for place in range(3))] for at in range(9))]
+    assert named(groups) == [] and named([[name, *(cell and cell * (at + 1) for cell in cells)] if at else [name, *cells] for at, (name, *cells) in enumerate(groups)]) == [("North", "South", "East")]
+    assert named([["Name", "Won", "Lost"], ["a", "12%", None], ["b", None, "7%"], ["c", "31%", None], ["d", None, "4%"]]) == []
+    assert named([["Name", "Weight (kg)", "Length (cm)"], ["a", 12.5, None], ["b", None, 7.0], ["c", 31.0, None], ["d", None, 4.5]]) == []
+    abroad = [["Date", "Details", out, into], [36892, "Hotel", "€120.50", None], [36893, "Pay", None, "£900.00"], [36894, "Taxi", "£14.00", None], [36895, "Refund", None, "€20.00"], [36896, "Rent", "£312.00", None]]
+    money = {"€": "EUR", "£": "GBP"}
+    assert table_of(abroad, money=money).columns[-1].currencies and named(abroad, money=money) == [], "two currencies are one amount of no line's"
+    listed = lambda *columns: [["Day", *(name for name, _held in columns)], *([46143 + at, *amounts] for at, amounts in enumerate(zip(*(held for _name, held in columns))))]     # noqa: E731
+    debit, credit = ("Debit", [312.5, None, 41.25, None, 11.75]), ("Credit", [None, 902.75, None, 40.5, None])
+    for fee in ([None, 1.5, None, None, None], [1.5, None, None, None, None]):
+        assert named(listed(("Fee", fee), debit, credit)) == named(listed(debit, credit, ("Fee", fee))) == [("Debit", "Credit")], fee
+    each = ("Amount", [312.5, 902.75, 41.25, 40.5, 11.75])
+    assert named(listed(debit, credit, each)) == named(listed(each, debit, credit)) == [] and named(listed(debit, credit, ("Amount", [312.5, 902.75, 41.25, 40.5, 12.0]))) == [("Debit", "Credit")]
+    assert named(listed(("Out", [-312.5, None, -41.25, None, -11.75]), credit)) == [] and named(listed(("Out", [312.5, None, 41.25, None, -11.75]), credit)) == [("Out", "Credit")]
+    assert named(listed(debit, credit, ("Cheque", [0, 0, 0, 0, 0]))) == [("Debit", "Credit")] and named(listed(("Debit", [312.5, None]), ("Credit", [None, 902.75]))) == []
+    kinds = lambda over, *heads: [["What", over, *([None] * (len(heads) - 1))], [None, *heads], *([f"thing {at}", *(10.5 + at if at % len(heads) == own else None for own in range(len(heads)))] for at in range(9))]     # noqa: E731
+    assert named(kinds("Expenses", "Travel", "Food", "Office")) == [("Expenses Travel", "Expenses Food", "Expenses Office")] and named(kinds("Expenses", "2023", "2024", "2025")) == named(kinds("Round", 1, 2, 3)) == []
+    spent = table_of(kinds("Expenses", "Travel", "Food", "Office"), split=frozenset({("expenses travel", "expenses food", "expenses office")}))
+    assert [column.name for column in spent.columns if column.either] == ["Expenses Travel, Food or Office"], [column.name for column in spent.columns]
+    for heads, name in (((None, None), "B or C"), (("Out", None), "Out or C"), ((None, "In"), "B or In"), (("Amount", "Amount"), "Amount or Amount [C]"), (None, "B or C")):
+        bare = [*([] if heads is None else [["Day", *heads]]), *listed(debit, credit)[1:]]
+        (columns,) = split_columns(table_of(bare))
+        assert table_of(bare, split=frozenset({headers_of(columns)})).columns[-1].name == name, heads
+    side = [["Day", "Debit or Credit", "Debit", "Credit"], *([46143 + at, "C" if one is None else "D", one, other] for at, (one, other) in enumerate(zip(debit[1], credit[1])))]
+    assert named(side) == [("Debit", "Credit")] and len(table_of(side, split=frozenset({("debit", "credit")})).columns) == 4, "the sheet's own column has that name"
+    sparse = [["Nation", "Gold", "Silver"], *([f"n{at}", at + 1.0 if at in (1, 4) else None, at + 2.0 if at in (2, 7) else None] for at in range(12))]
+    assert named(sparse) == []
+
+
+def test_a_lines_one_amount_is_a_column_of_the_tabs_it_stands_on_and_of_the_table_that_merges_them():
+    """Months on their own tabs are read as one table, and "the largest transaction of the year" is asked of that: it has a
+    line's one amount too, by its own lines, two of each tab without any at most, and each month's stands in it (Family.held).
+    Negative: a month a line of which fills both has none and leaves the merged table none, while the other months keep theirs."""
+    from engine.sheet.split_amounts import split_columns
+    header, said = ["Date", "Details", "Money out", "Money in", "Balance"], frozenset({("money out", "money in")})
+
+    def tab(name, day, *entries):
+        balance, rows = 500.0, [[day, "Opening balance", None, None, 500.0]]
+        for at, (what, out, into) in enumerate(entries, 1):
+            balance += (into or 0) - (out or 0)
+            rows.append([day + at, what, out, into, balance])
+        return {"name": name, "rows": [header, *rows, [day + len(entries) + 1, "Closing balance", None, None, balance]]}
+    january = tab("January", 45292, ("Rent", 312.5, None), ("Pay", None, 902.75), ("Fuel", 41.25, None), ("Refund", None, 40.5))
+    february = tab("February", 45323, ("Rent", 312.5, None), ("Pay", None, 910.0), ("Phone", 18.75, None), ("Gift", None, 25.25))
+    march = tab("March", 45352, ("Rent", 312.5, None), ("Pay", None, 899.0), ("Fuel", 38.0, None), ("Tax", None, 61.25))
+    model = compile_workbook(workbook_from_json({"name": "book", "tabs": [january, february, march]}), split=said)
+    (family,) = model.families
+    amount = next(column for column in family.table.columns if column.either)
+    assert [table.columns[-1].name for each in model.tabs for table in each.tables] == ["Money out or Money in"] * 3 and amount.name == "Money out or Money in"
+    values = [line.cells[amount.position].value for line in family.table.lines if amount.position in line.cells]
+    assert sorted(values) == sorted([312.5, 902.75, 41.25, 40.5, 312.5, 910.0, 18.75, 25.25, 312.5, 899.0, 38.0, 61.25]), values
+    for each, held in zip(model.tabs, family.held):
+        (table,) = each.tables
+        assert held[table.columns[-1].position] == amount.position and tuple(held[at] for at in table.columns[-1].of) == amount.of
+    assert sum(amount.position not in line.cells for line in family.table.lines) == 6 and split_columns(family.table) == [], "two lines of each month hold no amount, a third of them all"
+    odd = tab("March", 45352, ("Rent", 312.5, None), ("Pay", 1.5, 899.0), ("Fuel", 38.0, None), ("Tax", None, 61.25))
+    model = compile_workbook(workbook_from_json({"name": "book", "tabs": [january, february, odd]}), split=said)
+    assert [any(column.either for column in table.columns) for each in model.tabs for table in each.tables] == [True, True, False]
+    (family,) = model.families
+    assert not any(column.either for column in family.table.columns) and all(at < len(family.table.columns) for held in family.held for at in held.values())
+
+
 def test_a_table_of_lists_is_laid_out_by_its_items():
     """"How many goals did Lee score?" of scorers written "Day, Lee (2)" counted the lines of some cells that hold him, 7
     for 13, and "who has worked with Ann Lee?" gave the cells that name her (the generated sweep, 2026-12-25). Laid out by
@@ -6675,6 +6789,7 @@ def test_a_sheet_in_several_currencies_is_laid_out_no_other_way():
 
 
 TESTS = [
+    test_a_lines_one_amount_written_in_one_of_several_columns_is_a_column_too, test_a_lines_one_amount_is_a_column_of_the_tabs_it_stands_on_and_of_the_table_that_merges_them,
     test_of_two_blocks_that_add_up_the_same_a_total_is_of_the_one_on_its_sheets_side,
     test_a_small_total_of_a_list_in_blocks_side_by_side_is_told_of_its_own_blocks_lines,
     test_a_total_the_sheet_prints_stays_one_where_it_is_laid_out_with_its_headings, test_a_line_set_apart_is_a_total_where_its_sheet_is_laid_out_with_its_lines_across, test_a_total_printed_over_its_lines_stands_for_those_and_not_for_the_block_before,

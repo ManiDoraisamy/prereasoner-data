@@ -57,11 +57,12 @@ class Column:
     items: how its cells list several things each (engine/sheet/lists.py), None where a cell is one.
     numbers: what the workbook's loading read its whole numbers with a mark between them to be (lists.NUMBERS), empty where they are one number or it was not asked.
     marks: each mark that tells some of its cells from the others, with where in the cell it stands (values.cell_marks).
-    of: the positions of the columns whose cells it is read from: one for a figure or a word of that column's cells and for what a note says of them (engine/sheet/compiler.py), two for a person's first and last name as one (engine/sheet/full_names.py); empty for a column of the sheet's own.
+    of: the positions of the columns whose cells it is read from: one for a figure or a word of that column's cells and for what a note says of them (engine/sheet/compiler.py), two for a person's first and last name as one (engine/sheet/full_names.py), those a line's one amount stands in one of (either); empty for a column of the sheet's own.
     times: what the times it writes say ("4:08", "8:15 AM"; names.TIMES_SAY), empty where it writes none or nothing tells.
     no_year: whether its days are written without a year ("February 21"), and stand in one of no meaning (compiler._days_without_year).
     sent: the name an importer gave it by its letter ("Column F", Grid.letters), which the request's table has for it whatever the sheet's own header says; empty where the importer found the header.
     currencies: whether it says which currency each line's amounts are in, those of the columns it is read from (of), whose cells write several (engine/sheet/currencies.py).
+    either: whether it holds the one amount of each line that the sheet writes in one of several columns, those it is read from (of), by which way it goes or which sort it is (engine/sheet/split_amounts.py).
     sure: the probability that its numbers are the ones its cells write, where nothing on the workbook showed it and the loading asked (TabModel.sure); 1.0 for every other column."""
     position: int
     col: int
@@ -85,6 +86,7 @@ class Column:
     no_year: bool = False
     of: tuple[int, ...] = ()
     currencies: bool = False
+    either: bool = False
     sure: float = 1.0
 
     @property

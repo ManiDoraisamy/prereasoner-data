@@ -482,9 +482,11 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     known[link.table_id].add(position)
                 placed[q] = position
                 path = (name, *(column.path if column.path and column.col == -1 else (column.name,)))
+                beside = {**same, **placed} if column.either else placed if column.currencies else {}     # where the columns it is read from stand here
+                read = tuple(beside[part] for part in column.of if part in beside)
                 table.columns.append(Column(position, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
                                             unit=column.unit, filled=filled, distinct=len(seen), items=column.items, marks=column.marks, times=column.times, no_year=column.no_year, sure=column.sure,
-                                            of=tuple(placed[amount] for amount in column.of if amount in placed) if column.currencies else (), currencies=column.currencies))
+                                            of=read, currencies=column.currencies, either=column.either and bool(read)))
             # a converted amount of the other table is read through the key at its line's rate: each line shows the
             # amount, its currency, the rate, the rate's day and the product, as for an amount of its own (the Accuracy
             # review of U1a.1, F4: "customer → credit amount → USD" was a lookup, with no rate and no product)
@@ -677,10 +679,10 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
 
     An amount is in the currency its conversion reads it in; in the one the sheet says of its column; or, where each line
     gives its own, in a column beside it or in the amount's own cell, in those of the lines the program reads. A column a
-    key reaches is what the sheet says of the column it holds, and one of a table laid out anew what it says of the
-    columns of numbers it was laid out from. The answer is
-    in the currency of the amounts its figure, its order or its names come of: those a condition alone reads are limits,
-    and stand for it only where it reads no other."""
+    key reaches is what the sheet says of the column it holds, one of a table laid out anew what it says of the columns of
+    numbers it was laid out from, and one the engine reads from one of several columns (Column.either) is in the currencies
+    of those. The answer is in the currency of the amounts its figure, its order or its names come of: those a condition
+    alone reads are limits, and stand for it only where it reads no other."""
     from engine.program.index import index_of
     from engine.program.language import Condition, Equals, NotEquals, OneOf, Rank, answer_type_of, columns_of, conditions_of
     from engine.program.names import A_COUNT, A_LIST, A_NUMBER, A_PERCENT, A_YES_NO
@@ -719,6 +721,13 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
         read = _read_mask(program, table.id, table, set()) or table.data_mask
         return {CURRENCY_UNSAID if text == UNSAID else text.strip().upper() for i, text in enumerate(table.texts[at]) if read >> i & 1 and text and table.numbers[column.position][i] is not None}
 
+    def codes_of(column: Col) -> set[str]:
+        """The currencies the amounts of a column of numbers are in, nothing where it holds no money: of a line's one amount, those of the columns it stands in one of."""
+        made = catalog.table(column.table).columns[column.position]
+        if made.either:
+            return {code for position in made.of for code in codes_of(Col(column.table, position))}
+        return {code for told in said_of(column) for code in (codes_read(column) if told == CURRENCY_OWN and catalog.table(column.table).layout is None else (told,))}
+
     units: dict[Col, set[str]] = {}     # each amount it reads: the currencies it is in
     converted = set()
     peers = {Col(rank.table, position) for rank in _parts(program, Rank) for position in rank.peers}
@@ -728,7 +737,7 @@ def amounts_read(catalog: Catalog, program, wanted=None, missed: Mapping | None 
             units[column] = {rates.target}
             converted.add(column)
         elif column.position >= 0 and catalog.column_kind(column) == V_NUMBER and column.position not in catalog.table(column.table).knowledgebase:
-            codes = {code for told in said_of(column) for code in (codes_read(column) if told == CURRENCY_OWN and catalog.table(column.table).layout is None else (told,))}
+            codes = codes_of(column)
             if codes:
                 units[column] = codes
     limits = {column for condition in _parts(program, Condition) for column in _parts(condition, Col)} & units.keys()

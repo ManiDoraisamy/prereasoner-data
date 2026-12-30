@@ -10,6 +10,7 @@ from engine.sheet.full_names import add_full_names
 from engine.sheet.grid import Grid, as_read, read_alike, reads_typed
 from engine.sheet.model import SheetModel, TabModel, TimesRead
 from engine.sheet.payload import WorkbookPayload, workbook_from_json
+from engine.sheet.split_amounts import add_split_amounts
 
 
 def _read_by_times(tab: TabModel, timed: Mapping[int, TimesRead]) -> bool:
@@ -26,7 +27,8 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
                      people: Mapping[str, Sequence[tuple[int, int]]] | None = None, kept: Mapping[str, Collection[tuple[int, int]]] | None = None,
                      headings: Mapping[str, Collection[tuple[int, int]]] | None = None, marks: Mapping[str, Mapping[int, tuple[str, float]]] | None = None,
                      summed: Mapping[str, Mapping[tuple[int, int], tuple[int, int]]] | None = None,
-                     totals: Mapping[str, Mapping[int, Sequence[int]]] | None = None, money: Mapping[str, str] | None = None) -> SheetModel:
+                     totals: Mapping[str, Mapping[int, Sequence[int]]] | None = None, money: Mapping[str, str] | None = None,
+                     split: Collection[tuple[str, ...]] | None = None) -> SheetModel:
     """Every tab's model, in workbook order, and the families across them. typed: text cells the workbook's loading read
     as days or months, cell text -> ISO day or month (engine/program/dates.py); a cell of that text in any tab is read as
     that period and keeps its own text. tab_hash does not hold it: a model compiled with it is not cached by tab.
@@ -72,7 +74,10 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
     table's lines across (compile_tab).
     money: {a mark by which cells write a currency: the ISO 4217 code this reading says it stands for}
     (engine/program/closed.py money_codes), by which each table, and each family of tables, whose amounts are written in
-    several currencies names each line's (currencies.py); no tab is compiled again for them."""
+    several currencies names each line's (currencies.py); no tab is compiled again for them.
+    split: the headers of columns that hold one amount of each line between them (split_amounts.headers_of), as this reading
+    says (engine/program/closed.py split_told): each table, and each family of tables, whose lines fill one of them each has
+    that amount as a column too; nor is a tab compiled again for these."""
     groups, lists, suffixes, times, kept, headings, marks, summed, totals = groups or {}, lists or {}, suffixes or {}, times or {}, kept or {}, headings or {}, marks or {}, summed or {}, totals or {}
     if release and before is not None:
         before.families = []
@@ -111,6 +116,8 @@ def compile_workbook(workbook: WorkbookPayload, typed: Mapping[str, str] | None 
     model = SheetModel(workbook.name, tabs, find_families(tabs))
     if money:
         add_currencies([table for tab in tabs for table in tab.tables], model.families, money)
+    if split:
+        add_split_amounts([table for tab in tabs for table in tab.tables], model.families, split)
     return model
 
 

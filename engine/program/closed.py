@@ -116,6 +116,7 @@ from engine.sheet.model import Cell, Column, Line, Table
 from engine.sheet.values import unsettled_suffixes
 from engine.sheet.patterns import far_above, label_patterns
 from engine.sheet.peers import peer_candidates, says_something
+from engine.sheet.split_amounts import headers_of, split_columns
 from engine.sheet.tied import first_figure, names_of_line, tied_lines
 from engine.sheet.values import DAY_SECONDS, HOUR_SECONDS, clock_seconds, parse_number, time_written, without_marks
 from engine.sheet.model import TimesRead
@@ -3860,6 +3861,52 @@ def money_codes(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, st
     return {mark: code for mark, code in likeliest.items() if code != NONE}
 
 
+# Which columns side by side hold one amount of each line between them, read once at a workbook's loading, of those of which
+# each line fills one (engine/sheet/split_amounts.py): what went out of an account or came in, takings by cash or by card.
+# The same is so of the medals of nations that won of one kind each, of a song's places in the charts of two countries, of
+# what was sold in each year by a car that sold in one: no line's amount. Tried on 33 such lists in five languages
+# (2026-12-29): the 14 of accounts, stock, takings and costs by their kind stood at 0.93 or above, the 17 of different
+# measures, years, rounds and places at 0.17 or below, and between them times taken by hand or by a clock (0.67) and hours
+# worked as a rule or over it (0.59).
+SPLIT_ASKED_MOST = 8       # sets of columns asked of, in the workbook's order ...
+SPLIT_COLUMNS_MOST = 12    # ... each of so many columns at most
+SPLIT_LINES_MOST = 8       # the lines shown of each: the first two that fill each column, or the first alone where so many columns share them
+SPLIT_FLOOR = 0.7
+SPLIT_QUESTION = ("Each line of table {table} has a number in just one of its columns {columns}. Do these columns hold one measure of a line, "
+                  "which stands in the one or in another by which way it goes or which sort it is? Or do they hold different measures?")
+SPLIT_OPTIONS = {"one": ("one measure: each line has one amount, and the column it stands in says its side or its sort (paid out or paid in, a debit or a credit, received or issued, "
+                         "paid in cash or by card). So the lines can be compared by it whichever column it stands in: which is the largest, which are over some amount"),
+                 "more": ("different measures, or the figures of different years, rounds, places or groups, all but one of which the line leaves blank: nobody would compare a figure "
+                          "of the one with a figure of another as the line's amount")}
+
+
+def split_record(catalog: Catalog) -> tuple[dict, dict, dict[str, tuple[str, ...]]]:
+    """(STATE, questions, question key -> their headers (split_amounts.headers_of)) of the loading's call about the columns
+    that may hold one amount of each line between them (split_amounts.split_columns), beside lines that fill each; empty
+    where no table, of one tab or of tabs alike, has such. Columns of the same headers on another tab are asked of once."""
+    asked: dict[tuple[str, ...], tuple[CatalogTable, tuple[Column, ...]]] = {}
+    for table in _data_tables(catalog):
+        for columns in split_columns(table.table, len(table.members) or 1):
+            if len(columns) <= SPLIT_COLUMNS_MOST and len(asked) < SPLIT_ASKED_MOST:
+                asked.setdefault(headers_of(columns), (table, columns))
+    tables, questions, keys = [], {}, {}
+    for headers, (table, columns) in asked.items():
+        called, key = f"T{len(tables) + 1}", f"s{len(keys):02d}"
+        shown = [column for column in table.columns if column.col >= 0 and (column.position < UNIT_HEADERS_MOST or column in columns)]
+        each = 2 if 2 * len(columns) <= SPLIT_LINES_MOST else 1
+        filling = [list(islice((at for at, line in enumerate(table.table.lines) if (cell := line.cells.get(column.position)) is not None and cell.value), each)) for column in columns]
+        tables.append({"table": called, **_titled(table), "headers": [_both_ends(column.name, GROUP_HEADER_CHARS) for column in shown],
+                       "lines": [[_cell_written(table.table.lines[at].cells.get(column.position))[:CELL_CHARS] for column in shown] for at in sorted({at for lines in filling for at in lines})]})
+        questions[key] = {"instructions": SPLIT_QUESTION.format(table=called, columns=", ".join(f'"{_both_ends(column.name, GROUP_HEADER_CHARS)}"' for column in columns)), "criteria": dict(SPLIT_OPTIONS)}
+        keys[key] = headers
+    return {"tables": tables}, questions, keys
+
+
+def split_told(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, tuple[str, ...]]) -> frozenset[tuple[str, ...]]:
+    """The headers of the columns the split call holds to be one amount of each line between them."""
+    return frozenset(headers for key, headers in keys.items() if (fields.get(key) or {}).get("one", 0.0) >= SPLIT_FLOOR)
+
+
 # Whose name a column holds, read once at a workbook's loading. A person's first and last name stand in two columns of most
 # lists of people, and no question that asks who can be answered by either alone (engine/sheet/full_names.py); and a line
 # of another tab is asked by its name where the tab in question holds its code: "which customer spent the most" was
@@ -4958,7 +5005,7 @@ def limited_record(question: str, catalog: Catalog, fields: Mapping[str, Mapping
     held = fields.get("limit") or {}
     if max((held.get(option, 0.0) for option in LIMIT_OPTIONS), default=0.0) <= held.get(NONE, 1.0):
         return {}, {}, {}
-    numbers = [(table, [position for position in index_of(table).number_columns if position >= 0 and table.columns[position].role != ROW_TOTAL]) for table in catalog.tables]
+    numbers = [(table, [position for position in index_of(table).written_numbers if position >= 0 and table.columns[position].role != ROW_TOTAL]) for table in catalog.tables]
     columns = _asked_once((table, held) for table, held in numbers if len(held) >= 2)[:LIMITED_MOST]
     if not columns:
         return {}, {}, {}
@@ -5013,7 +5060,7 @@ def together_record(question: str, catalog: Catalog, record: ReadingRecord, fiel
     figures = sum(held for name, held in _slot_read(record, fields, "aggregate").items() if name != coordinate(SLOT_AGGREGATE, COUNT))
     if max(figures, _slot_read(record, fields, "entity").get(coordinate(SLOT_ENTITY, ENTITY_PEER), 0.0)) < 0.5:
         return {}, {}, {}
-    numbers = [(table, tuple(position for position in index_of(table).number_columns if table.columns[position].role != ROW_TOTAL)) for table in _likely_tables(catalog, record, fields)]
+    numbers = [(table, tuple(position for position in index_of(table).written_numbers if table.columns[position].role != ROW_TOTAL)) for table in _likely_tables(catalog, record, fields)]
     asked: list[tuple[CatalogTable, int, list[tuple[str, int]]]] = []
     for table_id, held in itertools.groupby(_asked_once((table, held) for table, held in numbers if len(held) >= READ_TOGETHER_LEAST), key=lambda column: column[0].id):
         columns = list(held)
