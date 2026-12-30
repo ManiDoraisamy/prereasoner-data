@@ -19246,10 +19246,12 @@ def test_each_formula_offered_is_what_its_own_words_say():
     """The formula call answers with the words of a figure, and the figure is what is served: each one offered over the columns
     of six made-up sheets, some 900, is worked out here from its words alone, a formula over the cells of a line, and is what
     the line's own value and the decoder's array say, beside a divisor of nothing too, where there is none. Each has a name a
-    reading can hold, and the name gives the figure back."""
+    reading can hold, and the name gives the figure back; and each is a reading once the call holds it: an order with its
+    discount less the freight, whose first side is itself worked out, ended in an engine error (2026-12-30)."""
     import ast
     import re
     from fractions import Fraction
+    from engine.program.closed import worked_scores
     from engine.program.index import index_of
     from engine.program.language import LineAmount, amount_name, amount_named, worked_name, worked_named
     sheets = ([["Who", "Hours", "Rate", "Extra", "Extra rate"], ["Ann", 38, 12.5, 4, 18.75], ["Bo", 40, 20, 0, 30], ["Cy", 12.5, 16, 3, 16]],
@@ -19283,6 +19285,8 @@ def test_each_formula_offered_is_what_its_own_words_say():
                 array = index_of(table).worked_array(measure)
                 assert all(near(table.line_value(measure, at), want) and near(array[at], want) for at, want in enumerate(wants)), (words, measure, wants, list(array))
                 assert amount_named(amount_name(measure)) == measure if isinstance(measure, LineAmount) else worked_named(worked_name(measure)) == measure, (words, measure)
+                own = amount_name(measure) if isinstance(measure, LineAmount) else worked_name(measure)
+                assert worked_scores({}, {"f000": [measure]}, {"f000": 0.9, "none": 0.05}).get(own, 0) > 0, (words, measure)
                 seen += 1
         assert "Start" not in rows[0] or "(End − Start) × Per km + Tolls" in offered and not any(words.startswith("(Start − End) ×") for words in offered), "a distance driven is no loss"
     assert seen > 700, seen

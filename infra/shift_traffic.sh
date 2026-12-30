@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Release step that moves traffic: all of a Cloud Run service's traffic goes to one revision, and every tag on an
-# older revision is removed in the same command, so the service is left with exactly one deployed revision. A newer
-# tagged revision is a release candidate at its gate and keeps its tag.
+# older revision, and on one that served until this step, is removed in the same command, so the service is left with
+# exactly one deployed revision. A newer tagged revision that served nothing is a release candidate at its gate and
+# keeps its tag; one taken back is none.
 # A tagged older revision is a second live version, reachable at its tag's URL. The engine's warm instances are a
 # service-level minimum, divided among the revisions taking traffic (infra/main.tf), so a tag no longer keeps idle
 # instances running unless a revision was deployed with its own minimum. A rollback names the old revision with this
@@ -32,24 +33,25 @@ traffic() {
 seq_of() { echo "$1" | sed -E 's/.*-0*([0-9]+)-[a-z0-9]+$/\1/'; }
 target_seq=$(seq_of "$revision")
 
+served=" $(traffic | awk -F, '$3 != "" && $3 != "0" {print $1}' | paste -sd' ' -) "
 gcloud run services update-traffic "$service" --to-revisions="$revision=100" "${where[@]}" >/dev/null
 
-older_tags() {
+stale_tags() {
   traffic | while IFS=, read -r name tag _; do
     [ "$name" = "$revision" ] || [ -z "$tag" ] && continue
-    if [ "$(seq_of "$name")" -lt "$target_seq" ]; then echo "$tag"; fi
+    if [ "$(seq_of "$name")" -lt "$target_seq" ] || [[ "$served" == *" $name "* ]]; then echo "$tag"; fi
   done
   return 0
 }
 
-stale=$(older_tags | paste -sd, -)
+stale=$(stale_tags | paste -sd, -)
 if [ -n "$stale" ]; then
-  echo "removing tags on older revisions: $stale"
+  echo "removing tags on revisions that serve no more: $stale"
   gcloud run services update-traffic "$service" --remove-tags="$stale" "${where[@]}" >/dev/null
 fi
 
 routed=$(traffic | awk -F, -v keep="$revision" '$1 != keep && $3 != "" && $3 != "0" {print}')
-left=$(older_tags)
+left=$(stale_tags)
 if [ -n "$routed$left" ]; then
   echo "FAILED: $service still routes or tags another revision:" >&2
   echo "$routed $left" >&2

@@ -19,7 +19,7 @@ from engine.decomposition import build_decomposed_plan, shown_output
 from engine.deterministic import DeterministicAnalysis
 from engine.deterministic.context import analysis_execution_context
 from engine.tables import TableQuery
-from tests.test_datasets import DATASET_DIR, EXPECTED, _tables
+from tests.test_datasets import DATASET_DIR, EXPECTED, _files_of, _home_page_files, _tables, _with_each_other_tab_in_view
 
 
 COMPLEX_DATASETS = ("complex-promotions", "complex-category-gaps",
@@ -48,7 +48,7 @@ def _quote(identifier: str) -> str:
 def _run_fixture(planner: TableQuery, directory: Path, proposal: dict | None = None,
                  question: str | None = None, raw_tables: list[dict] | None = None):
     """Compile `proposal` (default: the shipped fixture) for `question` (default: the prompt)
-    over `raw_tables` (default: the fixture's tables in file-name order), on one request database whose tables connect
+    over `raw_tables` (default: the fixture's tables as the home page sends them), on one request database whose tables connect
     by their keys, as serving does (engine/prepared.py link_tables). Returns the plan, its result and the workbooks its
     leaves read (build_decomposed_plan's catalogs, which name the answer's columns as serving does)."""
     from sqlalchemy.pool import StaticPool
@@ -288,7 +288,26 @@ def test_a_negated_existence_prompt_is_answered_as_one_query():
     assert [list(row) for row in response["result"]["rows"]] == expected["rows"], response["result"]
 
 
+def test_a_demo_is_asked_as_the_page_and_the_sidebar_send_it():
+    """The suites loaded a demo's files by name, commission_rates before payments, and in that order every question of the
+    sheet was right; the home page sends the payments first, and there the release of 2026-12-30 made "total commission
+    amount for card payments" 9.20 for 9.28, which only the browser test of the release found. The files and their order are
+    the page's own (web/public/index.html, DATASETS), read and not copied, and a demo of several tabs is asked again with
+    each other tab in view, first and named, as the Sheets sidebar and the Excel pane send it (tests/test_datasets.py)."""
+    names = lambda tables: [table["name"] for table in tables]     # noqa: E731
+    assert names(_tables(DATASET_DIR / "payment-commissions")) == ["payments", "commission_rates"]
+    assert names(_tables(DATASET_DIR / "complex-promotions")) == names(_tables(DATASET_DIR / "complex-promotions-xlsx")) == ["customers", "products", "orders", "order_items"]
+    assert len(names(_tables(DATASET_DIR / "eval-formesign-assets-xls"))) >= 1, "one the page does not offer"
+    for name, files in _home_page_files().items():
+        assert sorted(files) == [file.name for file in _files_of(DATASET_DIR / name)], name
+    other = _with_each_other_tab_in_view(_tables(DATASET_DIR / "complex-category-gaps"))
+    assert [names(tables) for tables in other] == [["products", "customers", "purchases"], ["purchases", "customers", "products"]]
+    assert _with_each_other_tab_in_view(_tables(DATASET_DIR / "formfacade-workshops")) == [], "one tab has no other"
+    print("  PASS  a demo is asked as the page and the sidebar send it")
+
+
 TESTS = [
+    test_a_demo_is_asked_as_the_page_and_the_sidebar_send_it,
     test_the_serving_entry_point_carries_the_proposal_to_the_decomposition,
     test_the_probe_marks_a_compound_question_without_executing_it,
     test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer,

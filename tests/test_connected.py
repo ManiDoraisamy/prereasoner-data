@@ -7684,10 +7684,11 @@ def _uploads_of(*sheets):
     return [{"name": name, "columns": list(header), "rows": [[str(cell) for cell in row] for row in rows]} for name, header, rows in sheets]
 
 
-def _asked_of_two_tabs(questions, reads, more, sheets=None, keys=(KeyLink("Expenses", "Category", 1, "Budget", "Category", 0),), silent=""):
+def _asked_of_two_tabs(questions, reads, more, sheets=None, keys=(KeyLink("Expenses", "Category", 1, "Budget", "Category", 0),), silent="", meant=""):
     """(the responses of the served entry to ``questions`` over ``sheets`` linked by ``keys``, or over the expenses and the
     budgets, linked by their category, the questions asked, {name: words}); ``silent``: the calls of questions named so go
-    unanswered (tests/test_answer.py)."""
+    unanswered (tests/test_answer.py); ``meant``: the reading the choice takes where it is listed, none where it is not, and
+    the first of each list without."""
     from engine.deterministic.context import analysis_execution_context
     from engine.provenance import ProvenanceContext
     from tests.test_answer import _Silent, _counting_rule
@@ -7696,7 +7697,12 @@ def _asked_of_two_tabs(questions, reads, more, sheets=None, keys=(KeyLink("Expen
     uploads = _uploads_of(*(sheets or (SPENT, ALLOWED)))
     links = RequestLinks({upload["name"]: tuple(upload["columns"]) for upload in uploads}, (), (), tuple(keys), ())
     _use_fake_reader()
-    rule = _counting_rule(reads, more)
+    counting = _counting_rule(reads, more)
+
+    def rule(name, question, state):
+        if name != "reading" or not meant:
+            return counting(name, question, state)
+        return next(({option: 0.95, NONE: 0.02} for option, words in question["criteria"].items() if meant in str(words)), {NONE: 0.95})
     transport = _Silent(rule, silent) if silent else FakeTransport(rule)
     with scratch_database() as database, analysis_execution_context({"slug": "answer", "revision": 1}, "c_" + "0" * 32, execution_mode="verify"):
         database.link_with(lambda _tables: links)
@@ -8240,6 +8246,76 @@ def test_a_figure_of_the_things_whose_rows_come_to_more_than_a_number_is_read_of
         assert "come to more, or to less, than a number" in said and "only whether there is any" in said, said
         assert not [name for name, _words in asked if name.startswith("once_")], asked
     print("  PASS  a figure of the things whose rows come to more than a number is read off their own tab")
+
+
+def test_a_figure_every_single_row_is_worked_out_with_stays_on_the_rows_that_are_added_up() -> None:
+    """"total commission amount for card payments" over the payments and each instrument's rate, 9.28, was held to need what an
+    instrument's payments come to; on that form of the workbook the rates were taken off the payments, whose own numbers were
+    then taken for rates: 9.20 (a sheet of the home page, live from 06:38 to 07:04 UTC on 2026-12-30). So is a sale below its
+    list price, a month under the monthly target, a claim less its excess: no total of a thing's rows says any of it. Which
+    figure every single row needs is asked by itself, beside the calls that follow the rolled one, and only where that one
+    names a figure (closed.rolled_line_record); the figure named stays on the rows, and the answer's sheets hold to the
+    contract. By hand: 3.48 + 2.40 + 1.36 + 5.80 + 2.55 of commission; 5 + 12.50 + 7 + 4 below the list prices; Ann in
+    February and April and Bo in January. Contrast: where a figure is needed once beside what the rows come to, or not at
+    all, none of it is read on them, as before."""
+    from tests.test_answer import _option as option_of
+    from tests.test_datasets import sheet_contract
+    payments = ("payments", ["transaction_id", "payment_instrument", "currency", "amount"], [[1, "card", "USD", 120], [2, "bank transfer", "USD", 300], [3, "digital wallet", "USD", 80], [4, "card", "USD", 200], [5, "digital wallet", "USD", 150]])
+    rates = ("commission_rates", ["payment_instrument", "commission_percent"], [["card", 2.9], ["bank transfer", 0.8], ["digital wallet", 1.7]])
+    sales = ("Sales", ["Sale", "Product", "Sold for"], [["S-1", "Kettle", 30], ["S-2", "Lamp", 47.5], ["S-3", "Kettle", 28], ["S-4", "Lamp", 56], ["S-5", "Kettle", 35]])
+    goods = ("Products", ["Product", "List price"], [["Kettle", 35], ["Lamp", 60]])
+    months = ("Results", ["Month", "Rep", "Sold"], [["January", "Ann", 52], ["February", "Ann", 46], ["March", "Ann", 59], ["April", "Ann", 48], ["January", "Bo", 39], ["February", "Bo", 44]])
+    reps = ("Reps", ["Rep", "Monthly target"], [["Ann", 50], ["Bo", 40]])
+    both = lambda one, other: [(one, 0.46), (other, 0.44)]     # noqa: E731
+    rate, listed, target = f"payment_instrument {ARROW.strip()} commission_percent", f"Product {ARROW.strip()} List price", f"Rep {ARROW.strip()} Monthly target"
+    for sheets, key, question, reads, added, needed, words, answer in (
+            ((payments, rates), KeyLink("payments", "payment_instrument", 1, "commission_rates", "payment_instrument", 0), "How much commission do the payments come to?",
+             {"form": "agg", "aggregate": "sum", "measure": both(rate, "t0.3: amount"), "row_formula": "a × b ÷ 100"}, "what 'amount'", "commission_percent", f'the total of {rate} % of amount on "payments"', [["15.59"]]),
+            ((sales, goods), KeyLink("Sales", "Product", 1, "Products", "Product", 0), "How much did we give away below the list price in all?",
+             {"form": "agg", "aggregate": "sum", "measure": both(listed, "t0.2: Sold for"), "row_formula": "a − b"}, "what 'Sold for'", "List price", f'the total of {listed} minus Sold for on "Sales"', [["28.5"]]),
+            ((months, reps), KeyLink("Results", "Rep", 1, "Reps", "Rep", 0), "How many times was a monthly target missed?",
+             {"form": "agg", "aggregate": "count", "filter": both("t0.2: Sold", target), "pair_first": "t0.2: Sold", "pair_second": target, "comparison": "<"}, "what 'Sold'", "Monthly target", f'the number of lines on "Results" where Sold is below {target}', [["3"]])):
+        rolled_so = {"rolled_00": lambda asked, added=added: {option_of(asked, added): 0.95, NONE: 0.02}}
+        [response], asked = _asked_of_two_tabs([question], reads, {**rolled_so, "brought_00": lambda asked, needed=needed: {option_of(asked, needed): 0.93, NONE: 0.04}}, sheets=sheets, keys=(key,), meant=words)
+        assert response["error"] is None and [[str(cell) for cell in row] for row in response["result"]["rows"]] == answer, (question, response["error"], response["result"], response["read_as"])
+        assert response["read_as"] == words and sheet_contract(response, _uploads_of(*sheets)) == [], (response["read_as"], response["views"])
+        held = [instructions for name, instructions in asked if name.startswith("brought_")]
+        assert len(held) == 1 and f"every single row of '{sheets[0][0]}'" in held[0], held
+        # needed once beside what the rows come to, or not at all: no reading of the rows holds it, and it is not asked where no figure of the rows is needed
+        [without], _asked = _asked_of_two_tabs([question], reads, rolled_so, sheets=sheets, keys=(key,), meant=words)
+        assert without["read_as"] != words and ARROW.strip() not in without["read_as"], (question, without["read_as"])
+        [plain], asked = _asked_of_two_tabs([question], reads, {}, sheets=sheets, keys=(key,), meant=words)
+        assert [[str(cell) for cell in row] for row in plain["result"]["rows"]] == answer and not any(name.startswith("brought_") for name, _words in asked), plain["read_as"]
+    print("  PASS  a figure every single row is worked out with stays on the rows that are added up")
+
+
+def test_which_figure_every_single_row_needs_is_read_key_by_key() -> None:
+    """Of a price and its discount every single row may need both: the likeliest figure stays on the rows and so does one
+    nearly as likely, none that is less likely than none; an amount stays with the column that holds it in the currency the
+    question wants, and is one option (closed.rolled_line_record, rolled_lines). The options are the figures the key brings, by
+    the names their own tab gives them, no text of it; a key that brings none, or whose rows need no total, is not asked."""
+    from engine.program.closed import ROLLED_ROWS, Rolled, brought_figures, rolled_columns, rolled_line_record, rolled_lines
+    from engine.program.language import Col
+    from engine.program.rolled import rolled
+    orders = ("Orders", ["Order", "Product", "Units"], [["O-1", "Mug", 2], ["O-2", "Pot", 1], ["O-3", "Mug", 5]])
+    goods = ("Goods", ["Product", "Price", "Off", "Maker", "In euros"], [["Mug", 4, 10, "Ode", 3.5], ["Pot", 30, 25, "Pim", 26]])
+    catalog = _people_linked([orders, goods], [("Orders", "Product", "Goods", "Product")], {})[1].catalog
+    key, names = ("t0", 1), _names(catalog, "t0")
+    price, off, euros = (Col("t0", names.index(f"Product{ARROW}{name}")) for name in ("Price", "Off", "In euros"))
+    assert brought_figures(catalog, key) == [price, off, euros], brought_figures(catalog, key)
+    called = [(key, "c01", Col("t0", 2)), (key, ROLLED_ROWS, None)]
+    state, questions, asked = rolled_line_record("What did the orders come to after the discount?", catalog, called, {price: euros})
+    assert list(questions) == ["brought_00"] and state["tabs"] == {"Orders": ["Order", "Product", "Units"], "Goods": ["Product", "Price", "Off", "Maker", "In euros"]}, (state, questions)
+    assert questions["brought_00"]["criteria"] == {"c00": "Price", "c01": "Off", NONE: "none of them on every single row"} and asked == {"brought_00": (key, {"c00": price, "c01": off})}, (questions, asked)
+    read = lambda **p: rolled_lines(asked, {"brought_00": {"c00": 0.0, "c01": 0.0, NONE: 0.0, **p}}, {price: euros})[key]     # noqa: E731
+    assert read(c00=0.55, c01=0.4, none=0.05) == (price, off, euros) and read(c00=0.9, c01=0.06, none=0.04) == (price, euros) and read(c01=0.6, none=0.3) == (off,)
+    assert read(c00=0.3, c01=0.2, none=0.5) == () == rolled_lines(asked, {}, {})[key], "none is likelier"
+    assert rolled_line_record("How many orders are there?", catalog, ()) == ({}, {}, {}) == rolled_line_record("How many of each?", catalog, [(("g0", 0), ROLLED_ROWS, None)]), "no total needed, or one of a table no tab holds"
+    made = rolled_columns(called[:1], {}, (), catalog, {key: (off,)})
+    assert made == (Rolled("t0", 1, "t1", Col("t0", 2), (), (off,)),), made
+    grown = rolled(catalog, made)
+    assert _column(grown, f"Product{ARROW}Off")[1] == [10.0, 25.0, 10.0] and _column(grown, f"Product{ARROW}Price")[1] == [None] * 3 == _column(rolled(catalog, rolled_columns(called[:1], {}, (), catalog)), f"Product{ARROW}Off")[1]
+    print("  PASS  which figure every single row needs is read key by key")
 
 
 def test_which_rows_of_a_tab_count_is_read_value_by_value() -> None:
@@ -9484,6 +9560,8 @@ TESTS = [
     test_what_another_tabs_rows_come_to_is_added_up_in_the_currency_a_question_wants,
     test_no_figure_of_a_tabs_rows_adds_two_currencies_up,
     test_a_figure_of_the_things_whose_rows_come_to_more_than_a_number_is_read_off_their_own_tab,
+    test_a_figure_every_single_row_is_worked_out_with_stays_on_the_rows_that_are_added_up,
+    test_which_figure_every_single_row_needs_is_read_key_by_key,
     test_which_rows_of_a_tab_count_is_read_value_by_value,
     test_the_parts_of_a_compound_question_read_the_one_form_it_needs, test_the_parts_of_a_compound_question_are_read_in_the_one_currency_it_wants,
 ]

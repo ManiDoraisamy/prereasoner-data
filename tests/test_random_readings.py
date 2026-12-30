@@ -78,6 +78,11 @@ BOOKS = {
                  [None],
                  ["Which invoices are overdue?", "What do the invoices come to in US dollars?", "What is still outstanding in pounds?", "Which column has the most empty cells, and what is 10% of that number?", "How many days late was R-104 paid?",
                   "What would the invoices come to with 20% tax on top?"]),
+    "orders": ([("Orders", ["Order", "Customer", "Qty", "Unit price", "Discount %", "Shipping", "Unit cost"], [["K-1", "Ash", 4, 25, 10, 6, 14.5], ["K-2", "Birch", 2, 80, 0, 9.5, 51], ["K-3", "Cedar", 10, 12, 25, 6, 7.2],
+                                                                                                                ["K-4", "Ash", 1, 150, 20, 12, 96], ["K-5", "Elm", 6, 18, None, 6, 10.8]])],
+               [None],
+               ["What is left of each order after the discount and the shipping?", "How much did we make in all once the discount, the shipping and the goods are paid for?", "Which order leaves us the most?",
+                "How much more does Ash spend than Birch, after discount?", "On how many orders was the shipping more than a tenth of what the goods came to?", "What share of the price is profit on each order?"]),
 }
 SAID = (0.03, 0.06, 0.1, 0.15)               # how often a closed question is given an answer at all, draw by draw: a question says few things, and the search is long where more are said
 FOLLOWED = 0.8                               # and one asked only because another was given an answer: which column a change is of, on the number it gives

@@ -51,7 +51,7 @@ from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog, as_stored
 from engine.program.closed import (ANSWERED, CONVERT_SURE, CURRENCY_ASKED_MOST, ERRED, KINDS_CLOCK, WARNED, AnswerChoice, AskedOn, asked_on, asked_on_record, answer_key, asked_rows, choice_record, clock_fields, clock_record, column_asked, choice_told, choose_answer, column_marks, column_records, CONVERT_OFFER, convert_record, cells_record, cells_way, figures_fields, figures_record, group_line_records, group_records, group_values, items_way, listing_marks, listing_records, own_lines, peer_records, peers_read,
                                    side_record, sided_fields, with_further_options, fused_reading, absence_record, amount_record, currencies_said, currency_days, currency_record, asked_part_record, asked_size_record, shared_record, shared_told, held_record, held_sheet, holds_record, unheld, kinds_record, lists_record, marked_beside, marked_fields, marked_kind, marks_record, names_read, names_record, none_record, other_scale_questions, note_line, note_record, says_note, stated_record, none_texts, order_record, reading_record, said_record, scale_record, suffix_powers, suffix_records, table_scales, column_units, unit_record, step_records, steps_read, time_records, times_said, tie_record, weekday_record, part_record, compared_record, COMPARED,
                                    left_record, left_text_record, left_texts, leftover_record, limited_record, changes_told, takes_several_columns, two_figures_stand, worked_record, formula_record, other_formulas_record, stands_record, each_column, several_record, heading_record, headings_read, lines_of_the_list, lines_that_add_up, says_denied, settled_as_asked, settled_by_currency, settled_by_table, signed_record, sorted_record, tables_record, tied_record, together_record, twins_record, whole_record, yes_record, yes_said, line_step_read, lines_record, numbers_record, numbers_said, written_record, value_set_question, units_record, held_units_record, api_scores, line_cells_record, among_record, without_other_years)
-from engine.program.closed import ROLLED_WORTH, Gathered, Rolled, amounts_read, gathered_called, gathered_record, rolled_called, rolled_columns, rolled_only, rolled_only_record, rolled_record
+from engine.program.closed import ROLLED_WORTH, Gathered, Rolled, amounts_read, gathered_called, gathered_record, rolled_called, rolled_columns, rolled_line_record, rolled_lines, rolled_only, rolled_only_record, rolled_record
 from engine.program.closed import money_codes, money_records, split_record, split_told, tallies_told, tally_records
 from engine.program.dates import typed_dates
 from engine.program.decoder import NOTHING_MOST, Decoded, Decoder, unstated
@@ -934,12 +934,13 @@ def _asked_on(question: str, prepared: Prepared, reader) -> tuple[AskedOn | None
 def totals_asked(question: str, prepared: Prepared, put_in: Mapping[Col, Col] = MappingProxyType({})) -> tuple[Gathered | None, tuple[Rolled, ...], int]:
     """What a question needs of one tab's rows for each row of another that they name, beside that row's own figures
     (closed.rolled_record), or for each line of a table no tab holds, a line for each thing or month several tabs name
-    (closed.gathered_record): (that table, None where it needs none, the figures, the tokens spent). One closed call of
-    each for a workbook whose tabs name each other, or the same things, so, both at once; and where one holds a figure
-    likelier than none, which of the rows count and, of a worth, what a row comes to, both at once. The question's phrases
-    are read into vectors beside the first, so the reading waits for one round and not for two. A question whose calls
-    the API leaves unanswered is read without (_heard). ``put_in``: the column that holds each amount in the currency the
-    question wants, which is added up in its place (Catalog.amounts_put); empty where it wants none."""
+    (closed.gathered_record): (that table, None where it needs none, the figures, the tokens spent). One closed call of each
+    for a workbook whose tabs name each other, or the same things, so, both at once; and where one holds a figure likelier
+    than none, which of the rows count, which figure of the other tab every single row is worked out with and, of a worth,
+    what a row comes to, all at once. The question's phrases are read into vectors beside the first, so the reading waits
+    for one round and not for two. A question whose calls the API leaves unanswered is read without (_heard). ``put_in``:
+    the column that holds each amount in the currency the question wants, which is added up in its place
+    (Catalog.amounts_put); empty where it wants none."""
     catalog = prepared.catalog
     (state, questions, keys), (gathered_state, gathered_questions, gathered_keys) = rolled_record(question, catalog, put_in), gathered_record(question, catalog, put_in)
     if not questions and not gathered_questions:
@@ -948,7 +949,7 @@ def totals_asked(question: str, prepared: Prepared, put_in: Mapping[Col, Col] = 
     def heard(*records: tuple[dict, dict], phrases: Sequence[str] = ()) -> list[Decision | None]:
         """What each of the calls says, all asked at once, ``phrases`` read into vectors beside them; None of one with no
         question, and of one left unanswered."""
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=len(records)) as pool:
             calls = [pool.submit(contextvars.copy_context().run, _heard, partial(decide, state, questions)) if questions else None for state, questions in records]
             if phrases:
                 stock_reader().encode(phrases)
@@ -966,10 +967,12 @@ def totals_asked(question: str, prepared: Prepared, put_in: Mapping[Col, Col] = 
             return None, (), spent
         only_state, only_questions, asked = rolled_only_record(question, over, called)
         amount_state, amount_questions, columns = amount_record(question, catalog) if any(option == ROLLED_WORTH for _key, option, _column in called) else ({}, {}, {})
-        only, amount = heard((only_state, only_questions), (amount_state, amount_questions))
+        line_state, line_questions, brought = rolled_line_record(question, catalog, called, put_in)
+        only, amount, line = heard((only_state, only_questions), (amount_state, amount_questions), (line_state, line_questions))
     worth = [(term, with_columns(measure, put_in)) for term, measure in amounts_read(columns, amount.fields, catalog)] if amount is not None else ()
-    return (needed, rolled_columns(called, rolled_only(asked, only.fields) if only is not None else {}, worth, over),
-            spent + sum(call.tokens for call in (only, amount) if call is not None))
+    lines = rolled_lines(brought, line.fields, put_in) if line is not None else {}
+    return (needed, rolled_columns(called, rolled_only(asked, only.fields) if only is not None else {}, worth, over, lines),
+            spent + sum(call.tokens for call in (only, amount, line) if call is not None))
 
 
 def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None, currency: float | None = None, spent: int = 0) -> Answer:

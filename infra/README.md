@@ -276,8 +276,10 @@ Community deployment explicitly enables the reviewed `iana_country` dataset.
 >
 > Each service runs exactly one deployed revision. `infra/shift_traffic.sh` is the only way traffic
 > moves, for a release and for a rollback: it routes 100% to the named revision and removes every tag
-> on an older revision in the same command, then fails if any other revision is still routed or an
-> older one tagged. A newer tagged revision is a release candidate at its gate and keeps its tag. Never move traffic with a bare `update-traffic`. The engine's two warm instances and
+> on an older revision, and on one that served until this step, in the same command, then fails if any other revision is
+> still routed or such a one tagged. A newer tagged revision that served nothing is a release candidate at its gate and keeps
+> its tag. A rollback names both services, the engine's revision and the chat's released with it: on 2026-12-30 the chat of a
+> build taken back served 17 minutes beside the older engine. Never move traffic with a bare `update-traffic`. The engine's two warm instances and
 > the chat's one are a service-level minimum (`gcloud run services update --min`), divided among the revisions
 > taking traffic; every revision's own minimum is 0. Never deploy with `--min-instances`: a revision-level
 > minimum stays with a tagged revision whether or not it takes traffic, two 8 vCPU / 16 GiB engines

@@ -6770,6 +6770,12 @@ ROLLED_ONLY_QUESTION = (
     "For each {name} of '{parent}' a figure is worked out of its own rows of '{child}': {what}. Read by the question, is a row of '{child}' whose \"{header}\" is {value} left out of that "
     "figure? left out = the question counts rows of another \"{header}\" alone, or says that these do not count. none if they count with the others, or if the question says nothing of the "
     "\"{header}\".")
+ROLLED_LINE_QUESTION = (
+    "Each row of '{child}' names one row of '{parent}' under '{key}', whose figures then go with it. Does this question need one of those figures on every single row of '{child}', before the rows are added up, counted, "
+    "ranked or listed: to multiply or divide the row's own figure by it (an amount times its rate, hours times a wage), to take one from the other (sold below its list price, a claim less its excess), to hold the row's "
+    "own figure against it (one reading against its limit, one month against a monthly target), or to pick the rows by it alone (the orders of products that cost over 100)? Choose which one. none if the question needs "
+    "such a figure once for each row of '{parent}' instead, by itself or beside what all its rows of '{child}' come to together (how much of a budget is left, who reached a target in all, the average price of the "
+    "products that sold best), or needs none of them.")
 ROLLED_VALUES_MOST = 12     # a column of more different texts says what a row is, not whether it counts
 ROLLED_ASKED_MOST = 60
 
@@ -6777,12 +6783,19 @@ ROLLED_ASKED_MOST = 60
 @dataclass(frozen=True)
 class Rolled:
     """What the rows of ``table`` that name a row of ``other`` under the column ``key`` come to, as a column of that other:
-    how many they are (``measure`` None), or what a figure of theirs adds up to; of those alone that meet ``where``."""
+    how many they are (``measure`` None), or what a figure of theirs adds up to; of those alone that meet ``where``.
+    ``lines``: the figures of ``other`` that are read on each of those rows too (rolled_lines)."""
     table: str
     key: int
     other: str
     measure: Measure | None = None
     where: tuple[Condition, ...] = ()
+    lines: tuple[Col, ...] = ()
+
+
+def brought_figures(catalog: Catalog, key: tuple[str, int]) -> list[Col]:
+    """The number columns that ``key``, (a table's id, a column's position), brings onto the table's rows from the one it names."""
+    return [Col(key[0], position) for position in index_of(catalog.table(key[0])).number_columns if catalog.held.get((key[0], position), (None,))[0] == key[1]]
 
 
 def rolled_record(question: str, catalog: Catalog, put_in: Mapping[Col, Col] = MappingProxyType({})) -> tuple[dict, dict, dict[str, tuple[tuple[str, int], dict[str, Col | None]]]]:
@@ -6874,11 +6887,47 @@ def rolled_only(asked: Mapping[str, tuple[tuple[str, int], str, Col, str | None]
     return {of: [condition for _term, condition in sorted(held, key=lambda pair: -pair[0])] for of, held in out.items()}
 
 
+def rolled_line_record(question: str, catalog: Catalog, called: Sequence[tuple[tuple[str, int], str, Col | None]],
+                       put_in: Mapping[Col, Col] = MappingProxyType({})) -> tuple[dict, dict, dict[str, tuple[tuple[str, int], dict[str, Col]]]]:
+    """Of each key whose rows are added up, which figure of the tab it names the question works every single row out with,
+    or picks the rows by: (STATE, questions, {question: (the key, {option: the figure as the key brings it})}). An amount of
+    each payment is its rate's percent, a sale stands below its list price and a month under the monthly target, and no
+    total of a thing's rows says any of it. Asked by itself, and only where the key brings a figure: none leaves every
+    later call as it was. ``put_in`` as rolled_record has it: an amount is one option, whatever currency it is put in."""
+    questions, asked = {}, {}
+    tabs: dict[str, CatalogTable] = {}
+    for key in dict.fromkeys(key for key, _option, _column in called if key in catalog.parents):
+        child, parent = catalog.table(key[0]), catalog.table(catalog.parents[key][0])
+        options = {f"c{at:02d}": column for at, column in enumerate([column for column in brought_figures(catalog, key) if column not in put_in.values()][:OPTIONS_MOST])}
+        if not options:
+            continue
+        field = f"brought_{len(questions):02d}"
+        questions[field] = {"instructions": ROLLED_LINE_QUESTION.format(child=child.tab, parent=parent.tab, key=child.column_name(key[1])),
+                            "criteria": {**{option: parent.column_name(catalog.held[(column.table, column.position)][2])[:OPTION_CHARS] for option, column in options.items()}, NONE: "none of them on every single row"}}
+        asked[field] = (key, options)
+        tabs.update({child.tab: child, parent.tab: parent})
+    if not questions:
+        return {}, {}, {}
+    return {"question": question, "tabs": {tab: [table.column_name(column.position)[:OPTION_CHARS] for column in table.columns if column.col >= 0] for tab, table in tabs.items()}}, questions, asked
+
+
+def rolled_lines(asked: Mapping[str, tuple[tuple[str, int], Mapping[str, Col]]], fields: Mapping[str, Mapping[str, float]], put_in: Mapping[Col, Col] = MappingProxyType({})) -> dict[tuple[str, int], tuple[Col, ...]]:
+    """The figures those questions hold likelier than none, of each key the likeliest and those nearly as likely (a price and
+    its discount), each with the column that holds it in the currency the question wants."""
+    out = {}
+    for field, (key, options) in asked.items():
+        p = {option: share for option, share in (fields.get(field) or {}).items() if option != NONE and _over_none(fields[field], option) > 0}
+        read = [options[option] for option, share in p.items() if share >= ROLLED_NEAR * max(p.values())]
+        out[key] = tuple(dict.fromkeys((*read, *(put_in[column] for column in read if column in put_in))))
+    return out
+
+
 def rolled_columns(called: Sequence[tuple[tuple[str, int], str, Col | None]], only: Mapping[tuple[tuple[str, int], str], Sequence[Condition]], worth: Sequence[tuple[float, Measure]],
-                   catalog: Catalog) -> tuple[Rolled, ...]:
+                   catalog: Catalog, lines: Mapping[tuple[str, int], tuple[Col, ...]] = MappingProxyType({})) -> tuple[Rolled, ...]:
     """The columns a question needs: each figure called, of all of a row's own rows, and where the question leaves some of
     them out, of those that count: by the surest column that says so, and by all that do. A worth is the likeliest amount
-    the amount call reads on that tab (``worth``: amounts_read); none where it reads none."""
+    the amount call reads on that tab (``worth``: amounts_read); none where it reads none. ``lines``: of each key, what is
+    read on its rows too (rolled_lines)."""
     out = []
     for key, option, column in called:
         if option == ROLLED_WORTH:
@@ -6887,7 +6936,7 @@ def rolled_columns(called: Sequence[tuple[tuple[str, int], str, Col | None]], on
                 continue
             column = max(held, key=lambda pair: pair[0])[1]
         conditions = tuple(only.get((key, option), ()))
-        out += [Rolled(key[0], key[1], catalog.parents[key][0], column, where) for where in dict.fromkeys(((), conditions[:1], conditions))]
+        out += [Rolled(key[0], key[1], catalog.parents[key][0], column, where, lines.get(key, ())) for where in dict.fromkeys(((), conditions[:1], conditions))]
     return tuple(out)
 
 

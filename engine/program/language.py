@@ -394,10 +394,12 @@ def worked_out(measure) -> bool:
 
 
 def worked_in_steps(measure) -> bool:
-    """Whether a line's figure is worked out of another so worked out ("hours times rate, less deductions"): no reading
-    names such a one by an operator over two columns, only the worked calls name it (worked_name)."""
+    """Whether a line's figure is worked out of another so worked out ("hours times rate, less deductions", what an order
+    comes to with its discount less the freight): no reading names such a one by an operator over two columns, only the
+    worked calls name it (worked_name). An amount left out of these (LineAmount) was taken for a column, and "What is left of
+    each order after the discount and the shipping?" ended in an engine error (2026-12-30)."""
     sides = (measure.left, measure.right) if isinstance(measure, RowArithmetic) else (measure.measure,) if isinstance(measure, PercentOf) else ()
-    return figures_share(measure) is None and any(isinstance(side, (RowArithmetic, Across, AverageAcross)) for side in sides)
+    return figures_share(measure) is None and any(isinstance(side, (RowArithmetic, Across, AverageAcross, LineAmount)) for side in sides)
 
 
 def holds_an_average(measure) -> bool:

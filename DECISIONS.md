@@ -5,6 +5,21 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A demo is asked as the page and a sidebar send it, with each other tab in view too (2026-12-30)
+
+"total commission amount for card payments" is 9.28 on the demo of payments and their commission rates. The live suite of the
+demos sent the files by their names, the rates first, and was answered 9.28. The home page sends the payments first, and there
+the engine released on 2026-12-30 at 06:38 UTC answered 9.20, marked likely wrong: the browser test of the release found it 17
+minutes later, and the release was taken back.
+
+**Decision.** `tests/test_datasets.py` loads a demo's files in the order of the page's own registry (`DATASETS` in
+`web/public/index.html`), and fails where the page and a demo's folder disagree on its files. Every question of a demo of
+several tabs is then asked again with each other tab first and named as in view, as a sidebar sends the workbook with that tab
+open. `tests/test_complex_datasets.py` holds both to the page without a database, in every run.
+
+**Rejected.** Every order of a demo of four tabs, 24 askings of a question for four: a client moves the tab in view to the
+front and nothing else.
+
 ## Every part of a compound question is held to the currency its question wants (2026-12-30)
 
 A question whose amounts the engine cannot give in the currency it wants is answered with a sentence that says so. The parts
@@ -99,10 +114,19 @@ is of it. No program form is new, and the workbook's own catalog never changes.
   before the reading, says which figure is needed (`engine/program/closed.py` `rolled_record`), and then which rows count,
   value by value of the columns of few values (`rolled_only_record`). On that form of the workbook no reading uses one of
   the named tab's own figures on the rows that are added up, where the key brings it and it would be added again; the
-  combined sheet still shows it, as its person wrote it (`CatalogTable.unread`). A question that keeps the
-  lines by such a figure needs it as well: "the average price of the products that sold more than 5 units" is the average
-  over the products, of those whose orders come to more than 5, and over the orders it was that of the orders of more than
-  5 units each. Whether a line has any row at all is no such figure: the key says that.
+  combined sheet still shows it, as its person wrote it (`CatalogTable.unread`).
+- **A figure every single row is worked out with stays on the rows** (`Rolled.lines`): a commission is each payment
+  times the rate of its instrument, a sale stands below its list price, a month under the monthly target, and no total
+  of a thing's rows says any of it. Which figure that is, or none, is asked in a call of its own beside the one on which
+  rows count, and only where a figure is called and the key brings one (`rolled_line_record`, `rolled_lines`). The
+  engine first took every figure the key brings off the rows: "total commission amount for card payments", with the
+  payments' tab first, then took the payments' own numbers for rates, 9.20 for 9.28. It was live from 06:38 to 07:04 UTC
+  on 2026-12-30; neither the question sets, nor the gate, nor a suite asked for a row's own amount by another tab's
+  figure with the rows' tab first, and the browser test of the release did.
+- **A question that keeps the lines by such a figure needs it as well**: "the average price of the products that sold
+  more than 5 units" is the average over the products, of those whose orders come to more than 5, and over the orders it
+  was that of the orders of more than 5 units each. Whether a line has any row at all is no such figure: the key says
+  that.
 - **A line for each thing several tabs name, or for each month, quarter, year, week or day their days fall in**, is the
   small table a person would build first, with what either tab's rows come to beside it (`gathered_record`,
   `rolled.gathered`). It is asked at once with the questions about the keys' rows, only of a workbook two of whose tabs name
@@ -132,10 +156,17 @@ mended. Asked again on the engine of 2026-12-30, 93 are right at the first answe
 practice questions read again by their recorded answers 1,245 are asked as before and 360 one short call more; two are read on
 such a form of their workbook, both right, one of them marked likely correct where it was very likely; and one has a call that
 no recording answers. No answer that was right is wrong, or the other way round.
+A row's own amount by another tab's figure was measured apart, on 93 questions over 20 invented workbooks asked with the
+rows' tab first and with it last, each by its first answer (`regress/sets/asked/2026-12-30-a-figure-each-row-needs.jsonl`).
+Before this entry's change 87 and 86 were right, 0 and 1 wrong with no warning; as it was live for 26 minutes 82 and 87, 3
+and 0; now 92 and 92, none with no warning. Of 37 everyday questions over two linked tabs, written to see whether other kinds
+move (`2026-12-30-everyday-over-two-tabs.jsonl`), 70 of 74 askings were right before and 72 are. All 1,819 practice
+questions are asked as they were without the question of the rows' own figure, call for call.
 
 **What it costs.** Over a workbook of two tabs or more that name each other, hold the same things or hold days, one short call
 more a question, asked at once with the reading of its phrases: about 590 tokens on 20,000. Only where it finds a figure
-needed is there a second one, and the question is then read on the form that has the column.
+needed is there a second round, one call on which rows count and one on what every single row is worked out with, and the
+question is then read on the form that has the column.
 
 **Rejected.** A program form that sets two tabs against each other line by line: every condition, order and group over it
 would have needed a form of its own. Stacking the tabs one under the other with a sign for each: which tab counts against

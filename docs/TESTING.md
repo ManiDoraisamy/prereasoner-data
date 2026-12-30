@@ -162,7 +162,7 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_nongeo` | Non-geographic world resolution from pre-synchronized projections |
 | `tests.test_route_wired` | A column's knowledgebase route to SQL end to end |
 | `tests.test_geo` | Population, conversions through the request's links, and concurrency |
-| `tests.test_datasets` | Every example and release-only eval prompt and direct follow-up against the seeded serving path, and each once more beside two saved references that join its workbook |
+| `tests.test_datasets` | Every example and release-only eval prompt and direct follow-up against the seeded serving path, its files in the home page's order, and each once more beside two saved references that join its workbook and with each other tab first and in view |
 | `tests.test_question_families` | Question families over the shipped sheets (output currency vs row filter, codes that live in the upload, place nouns, multi-word places, the sheet's own name, learned rankings); golds from the CSVs and the stored ECB rate, FX to 0.5% |
 
 For a hosted release, set `REQUIRE_ORCHESTRATOR_TESTS=1` before running

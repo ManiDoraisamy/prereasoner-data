@@ -2,15 +2,18 @@
 theirs adds up to; and, where several tabs name the same things, or hold days, and none lists them once, the tab that does.
 
 "Which categories are over budget?" sets what a tab of expenses adds up to for each category against the budget a second
-tab holds for it. A key brings the budget to each expense, where it would be added once for every one of them; no form of
-the language holds a total of one tab against a cell of another. A question that needs one (closed.rolled_record) is read
-on a form of its workbook whose tab of budgets has the total as a column more, so that every condition, difference, share
-and order there is of two columns there is of these. The rows that no row of the other tab names hold 0. The column stands
-on the tab that is named alone, never through the key on the rows it adds up, where it would be added again. The sheets
-show it as worked out of that tab's rows (Column.of, Column.rolled; docs/SHEETS_AS_REASONING.md). Nor is any of the named tab's own figures read on the
-rows added up on this form, where the key brings it: asked how much of her target Mona has reached, the target
-was still added once for each of her three orders, 35.6% for 106.8%, with no warning. The combined sheet still shows it as
-its person wrote it (CatalogTable.unread).
+tab holds for it. A key brings the budget to each expense, where it would be added once for every one of them; no form
+of the language holds a total of one tab against a cell of another. A question that needs one (closed.rolled_record) is
+read on a form of its workbook whose tab of budgets has the total as a column more, so that every condition, difference,
+share and order there is of two columns there is of these. The rows that no row of the other tab names hold 0. The
+column stands on the tab that is named alone, never through the key on the rows it adds up, where it would be added
+again. The sheets show it as worked out of that tab's rows (Column.of, Column.rolled; docs/SHEETS_AS_REASONING.md). Nor
+is any of the named tab's own figures read on the rows added up on this form, where the key brings it: asked how much of
+her target Mona has reached, the target was still added once for each of her three orders, 35.6% for 106.8%, with no
+warning. The combined sheet still shows it as its person wrote it (CatalogTable.unread). A figure that the question
+works every single row out with, or picks the rows by, stays there (Rolled.lines): "total commission amount for card
+payments" is each payment times the rate of its instrument, and with the rates off the payments it was the payments' own
+numbers that were taken for rates, 9.20 for 9.28.
 
 "What was our profit each month?" over a tab of sales and a tab of costs names no tab that has a line for each month. A
 person builds that small table first, and so does ``gathered``: a line for each thing several tabs name, or for each month
@@ -25,7 +28,7 @@ from decimal import Decimal
 import numpy as np
 
 from engine.program.catalog import KIND_TABLE, Catalog, CatalogTable
-from engine.program.closed import GATHERED_PERIODS, ROLLED_ROWS, Gathered, Rolled
+from engine.program.closed import GATHERED_PERIODS, ROLLED_ROWS, Gathered, Rolled, brought_figures
 from engine.program.connected import own_copy, place
 from engine.program.index import index_of
 from engine.program.language import Col, measure_columns
@@ -166,7 +169,8 @@ def rolled(catalog: Catalog, asked: Sequence[Rolled], needed: Gathered | None = 
         return own
     for child_id, key in dict.fromkeys((one.table, one.key) for one in asked if one.other in grown and one.other != GATHERED):
         table = grown.get(child_id) or catalog.table(child_id)
-        brought = [position for position in index_of(table).number_columns if catalog.held.get((child_id, position), (None,))[0] == key]
+        stay = {column for one in asked for column in one.lines}
+        brought = [column.position for column in brought_figures(catalog, (child_id, key)) if column not in stay]
         if brought:
             copy = own_copy(table.table)
             for line in (*copy.lines, *copy.printed):

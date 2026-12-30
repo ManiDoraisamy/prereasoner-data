@@ -13,6 +13,7 @@ stay on the own-data path because the column already answers them.
 
 from __future__ import annotations
 
+import ast
 import csv
 import io
 import json
@@ -37,6 +38,7 @@ from typing import NamedTuple
 DATASET_DIR = Path(__file__).resolve().parents[1] / "web" / "public" / "dataset"
 EXAMPLE_MANIFEST = DATASET_DIR / "dataset.txt"
 EVAL_MANIFEST = DATASET_DIR / "eval.txt"
+HOME_PAGE = DATASET_DIR.parent / "index.html"
 
 
 def _manifest_names(path: Path) -> set[str]:
@@ -145,23 +147,48 @@ REWRITE_EXPECTATIONS = {
 
 
 
+@lru_cache(maxsize=1)
+def _home_page_files() -> dict[str, tuple[str, ...]]:
+    """The files of each demo the home page offers, in the order it sends them (web/public/index.html, DATASETS)."""
+    listed = re.search(r"^const DATASETS=(\{.*?\});$", HOME_PAGE.read_text(encoding="utf-8"), re.S | re.M)
+    return {name: tuple(file if file.endswith(".xlsx") else f"{file}.csv" for file in files) for name, files in ast.literal_eval(listed[1]).items()}
+
+
+def _files_of(ds: Path) -> list[Path]:
+    """A dataset's data files, by name."""
+    return sorted(file for file in ds.iterdir() if file.suffix in (".csv", ".xlsx", ".xls"))
+
+
 def _tables(ds: Path) -> list[dict]:
-    tables = []
-    for f in sorted(ds.glob("*.csv")):
-        rows = list(csv.reader(io.StringIO(f.read_text(encoding="utf-8"))))
-        tables.append({"name": f.stem, "columns": rows[0], "rows": rows[1:]})
-    workbooks = sorted([*ds.glob("*.xlsx"), *ds.glob("*.xls")])
+    """A dataset's tables as a person who opens it sends them: a demo's files in the order of the home page, one it does not
+    offer in the order of their names. All were sent by name until the release of 2026-12-30, commission_rates before
+    payments, and passed; the page sends the payments first, and "total commission amount for card payments" was 9.20 there
+    for 9.28."""
+    files = [ds / name for name in _home_page_files().get(ds.name, ())] or _files_of(ds)
+    tables = {}
+    for file in files:
+        if file.suffix == ".csv":
+            rows = list(csv.reader(io.StringIO(file.read_text(encoding="utf-8"))))
+            tables[file] = [{"name": file.stem, "columns": rows[0], "rows": rows[1:]}]
+    workbooks = [file for file in files if file not in tables]
     if workbooks:
         result = subprocess.run(
             ["node", str(Path(__file__).with_name("workbook_fixture.js")), *map(str, workbooks)],
             capture_output=True, text=True, encoding="utf-8", timeout=60, check=True,
         )
-        for workbook in json.loads(result.stdout):
+        for file, workbook in zip(workbooks, json.loads(result.stdout), strict=True):
+            tables[file] = []
             for sheet in workbook["sheets"]:
                 rows = list(csv.reader(io.StringIO(sheet["csv"])))
-                name = Path(workbook["file"]).stem if len(workbook["sheets"]) == 1 else sheet["name"]
-                tables.append({"name": name, "columns": rows[0], "rows": rows[1:]})
-    return tables
+                name = file.stem if len(workbook["sheets"]) == 1 else sheet["name"]
+                tables[file].append({"name": name, "columns": rows[0], "rows": rows[1:]})
+    return [table for file in files for table in tables[file]]
+
+
+def _with_each_other_tab_in_view(tables: list[dict]) -> list[list[dict]]:
+    """``tables`` as the Sheets sidebar and the Excel pane send them with each tab but the first on screen: that one first,
+    which is the one they name as in view, then the others as they stand."""
+    return [[tables[at], *tables[:at], *tables[at + 1:]] for at in range(1, len(tables))]
 
 
 def _saved_references(tables: list[dict]) -> list:
@@ -4038,7 +4065,7 @@ def main() -> int:
     if unknown_modes:
         raise ValueError(f"unknown EVAL_EXECUTION_MODES: {sorted(unknown_modes)}")
 
-    def serve(tables, question, *, schema, decomposition=None, modes=modes):
+    def serve(tables, question, *, schema, decomposition=None, modes=modes, active_sheet=None):
         responses = []
         for mode in modes:
             requested_mode = None if mode == "default" else mode
@@ -4050,7 +4077,7 @@ def main() -> int:
                     # mappings and knowledgebase rows the request held (RequestTruth)
                     with request_database() as database, observe_execution() as evidence:
                         response = served(schema, Q.serve, tables, question, schema,
-                                          decomposition=decomposition, mode=requested_mode)
+                                          decomposition=decomposition, mode=requested_mode, active_sheet=active_sheet)
                         sheets_broken = sheet_contract(response, tables, RequestTruth(database), evidence=evidence)
                 except Exception as exc:  # noqa: BLE001 — the matrix records backend failures
                     response = {"error": f"{type(exc).__name__}: {exc}"}
@@ -4141,6 +4168,12 @@ def main() -> int:
             fails.append(
                 f"dataset {ds_name!r} ships without eval.txt (follow-up coverage is required)"
             )
+    # What the page offers is what is shipped, or a demo is asked here as nobody sends it (_tables).
+    for unoffered in sorted(example_names ^ set(_home_page_files())):
+        fails.append(f"dataset {unoffered!r} is in only one of dataset.txt and the home page's DATASETS")
+    for ds_name, files in sorted(_home_page_files().items()):
+        if ds_name in on_disk and sorted(files) != [file.name for file in _files_of(DATASET_DIR / ds_name)]:
+            fails.append(f"dataset {ds_name!r}: the home page sends {sorted(files)}, and the directory holds {[file.name for file in _files_of(DATASET_DIR / ds_name)]}")
     for gone in sorted(set(EXPECTED) - on_disk):
         fails.append(
             f"expectation for {gone!r} names a dataset directory that no longer exists"
@@ -4199,6 +4232,17 @@ def main() -> int:
             reason = grade_answer(follow, expected, fx=fx, followup=True)
             if reason:
                 fails.append(f"{name} follow-up {question!r}: {reason}")
+
+        # WITH ANOTHER TAB IN VIEW. The same workbook in Google Sheets or Excel is sent with the tab on screen first: which
+        # that is changes no answer that the workbook gives.
+        for in_view in _with_each_other_tab_in_view(_tables(ds)):
+            on_screen = in_view[0]["name"]
+            for question, expected, fx, plan, followup in asked:
+                turned = serve(in_view, question, schema=schema, decomposition=plan, modes=modes[-1:], active_sheet=on_screen)
+                print(f"{name}: with {on_screen} in view {question!r} -> {_scalar(turned)} (exp {'~' if fx else ''}{expected})")
+                reason = grade_answer(turned, expected, fx=fx, followup=followup)
+                if reason:
+                    fails.append(f"{name} with {on_screen} in view {question!r}: {reason}")
 
         # BESIDE SAVED REFERENCES. An account's references come with every request whose columns they join, and no suite
         # asked these questions beside any: in the browser test of 2026-12-29 "total amount of GBP orders in Europe" was

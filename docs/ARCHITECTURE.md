@@ -585,7 +585,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    same day of another year is no cell it names (`closed.without_other_years`). No other question makes this call.
    Where a tab's rows name those of another under a key, one question a key asks whether the question needs what they
    come to for each of those, beside a figure of theirs or to keep them by, and then which of them count
-   (`closed.rolled_record`, `rolled_only_record`). Beside it,
+   (`closed.rolled_record`, `rolled_only_record`) and, in a call of its own beside that one, which figure the key brings
+   every single row is worked out with, a rate or a limit: that one stays on the rows and the others are read on the other
+   tab alone (`rolled_line_record`, `Rolled.lines`). Beside the first question,
    where two tabs or more name the same things, or hold dates, and none lists them once, one question asks whether it
    needs a line for each of them, or for each month or other period, and what of each tab's rows beside it
    (`closed.gathered_record`). The figures needed are worked out for every line (`rolled.py`), and the question is read
