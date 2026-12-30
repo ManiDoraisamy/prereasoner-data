@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The engine in production on the public tests, Neon and Opus under the same grader: as served 1,219 of 1,439, Neon 1,193, Opus 1,213; no first answer differs from v0.4.1's: `2ff4b673` (2026-12-30)
+
+The engine live since 03:21 UTC (`2ff4b673`, engine hash afc98b8e4298) answered the three public sets again from the paid answers the launch run kept
+(`launch-12367052`), its retries too, with no API key: $0.00 spent. Neon's and Opus's recorded queries were run and graded again on the same checkout. Every
+column is under one grader, which since `9b4072b1` takes an answer written as its key is ("4th" for "4th").
+
+| Set | Questions | Engine alone | As served (very likely wrong retried) | Likely wrong retried too | Neon | Opus |
+|---|---:|---:|---:|---:|---:|---:|
+| DataBench test, files within the upload limit | 450 | 388 (86.2%) | 398 (88.4%) | 405 (90.0%) | 400 (88.9%) | 406 (90.2%) |
+| WikiTableQuestions test sample, its first 489 of 1,000 | 489 | 393 (80.4%) | 400 (81.8%) | 410 (83.8%) | 418 (85.5%) | 417 (85.3%) |
+| HiTab test sample | 500 | 426 (85.2%) | 421 (84.2%) | 398 (79.6%) | 375 (75.0%) | 390 (78.0%) |
+| **The three** | **1,439** | **1,207 (83.9%)** | **1,219 (84.7%)** | **1,213 (84.3%)** | **1,193 (82.9%)** | **1,213 (84.3%)** |
+
+- **No accuracy gain over v0.4.1**: every first answer and every mark is v0.4.1's (d081964f). The three more in each engine column are WikiTableQuestions
+  questions the grader had counted wrong (nu-1544, nu-2864, nu-3024). Neon gains 4 and Opus 3 on the 489; on all 1,000 they are 858 -> 864 and 849 -> 855.
+  DataBench and HiTab do not move under it, and no grade of Neon's or Opus's moved from right to wrong.
+- **As served the engine leads both on the total by its HiTab lead**; on DataBench and WikiTableQuestions both are ahead of it.
+- **Retries**, wrong made right / right made wrong. At once: DataBench 16 / 6, WikiTableQuestions 8 / 1, HiTab 0 / 5. Clicked besides: DataBench 11 / 4,
+  WikiTableQuestions 16 / 6, HiTab 3 / 26.
+- **One call was missing**: the Retry offered on `db/070_OpenFoodFacts/10`, which the launch run never asked. Its first answer is right and counts so under
+  "likely wrong retried too"; asked, it could make that figure one lower.
+- **`db/070_OpenFoodFacts/13` is corrected in the record as in v0.4.1's**: the published comparison grades the engine's answer right and stops on the 44th
+  listed answer, which no one is shown. Run again from a clone, the row is an error until the grader is guarded; its `regraded` says so.
+- **WikiTableQuestions is the sample's first 489 questions**, where the launch run reached its spend cap; it is not the test's score.
+- **Count it again**: `python -m regress.run_public --summary live-2ff4b673`; Neon's and Opus's grades by question are `neon-regraded` and
+  `opus-regraded` beside it.
+
 ## Amounts in several currencies, tabs that list the same things, and sheets behind every worked-out answer, in one build: 1,611 -> 1,612 of 1,960 never-read first answers right, wrong with no warning 136 -> 136: kept, no accuracy gain claimed: `2ff4b673` (2026-12-30)
 
 Fourteen commits on the engine live since 00:20 UTC (9be6badf, engine d6e3e092), `f77c9dde` to `2ff4b673`. Each engine change has its entry in
