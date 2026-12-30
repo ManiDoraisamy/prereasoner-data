@@ -1,0 +1,146 @@
+{
+ "calls_batch": "2026-12-30-q53-candj-freshjudge-32008",
+ "commit": "8db73fcda8885487d098d9b20e1360d5de981790",
+ "date": "2026-12-30",
+ "dirty": false,
+ "engine_hash": "6384b3598f211fca8ca2b6459a1a656c87a5a92c0de493af5b25b34aed969123",
+ "errors": 0,
+ "measure": {
+  "grader": "da6b8e72c8faad0ef8a3d92cc832fa8fb4a149abb04acc1a57ab7071073c76b9",
+  "importer": "e7f10f5b850d5323007de1e52a1f5f7570f09299156040056e4ad58dd7f5c26d",
+  "loaders": "8698e77ed41eab81572c636a8f1b8c24872ceb4eb95648cc967635cf3198526a",
+  "set files": "0cd51d34330d78e42dab2f1b8b369d2d9e71c4235c39b13bfa234644a097dfd8"
+ },
+ "missing": 0,
+ "outside": 0,
+ "questions": 296,
+ "repeated": 0,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 2474.4,
+ "set": "fresh_judge",
+ "settings": {
+  "DECISIONS_MODEL": "gemini-decision-2",
+  "DETERMINISTIC_EXECUTION_MODE": "auto",
+  "QUERY_MODEL": "gemini-4-neon",
+  "VECTORS": "gemini-embedding-2",
+  "VECTORS_DIMENSIONS": 768,
+  "numpy": "1.26.4",
+  "openpyxl": "3.1.5",
+  "pandas": "3.0.3",
+  "pyarrow": "24.0.0",
+  "python": "3.14",
+  "sqlalchemy": "2.0.52",
+  "sqlite": "3.50.4"
+ },
+ "tag": "q53-candj",
+ "totals": {
+  "clicked_right": 265,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 61
+   },
+   "other": {
+    "n": 228,
+    "right": 206
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 295,
+    "right": 267
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final_right": 267,
+  "first": {
+   "answer": {
+    "n": 296,
+    "right": 263
+   }
+  },
+  "first_right": 263,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 49
+   },
+   "comparison": {
+    "n": 28,
+    "right": 26
+   },
+   "date_period": {
+    "n": 13,
+    "right": 13
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 39
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 80
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 31
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 22
+   }
+  },
+  "level": {
+   "likely_correct": {
+    "n": 141,
+    "right": 124
+   },
+   "likely_wrong": {
+    "n": 16,
+    "right": 10
+   },
+   "very_likely_correct": {
+    "n": 128,
+    "right": 126
+   },
+   "very_likely_wrong": {
+    "n": 11,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 286,
+    "right": 260
+   },
+   "True": {
+    "n": 10,
+    "right": 7
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 296,
+    "right": 263
+   }
+  },
+  "why": {}
+ },
+ "upload": "sidebar",
+ "whole": true
+}

@@ -9,6 +9,73 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## What another tab's rows come to, two tables set against each other, each thing counted once, and one question asked alike on every day: 100 -> 156 of 165 questions over several tabs right at the first answer; none of 1,960 never-read first answers moves, 1,612 -> 1,612, wrong with no warning 136 -> 136: `8db73fcd` (2026-12-30)
+
+Nine commits on the engine live since 03:21 UTC (2ff4b673, engine hash afc98b8e4298), `331b1e6b` to `8db73fcd` (engine hash 6384b3598f21). Each change has its
+entry in `DECISIONS.md` ("Every part of a compound question ..." to "A line's one amount is one ...").
+
+**What a person was told -> is told now** (every sheet invented but the last; the questions, sheets and answers are under `regress/sets/asked/`). The first
+seven were asked of the engine released on 2026-12-29 at 03:33 UTC (a268e99a), the next three of the one live now (2ff4b673), the last of the code just before
+its change:
+
+| Question | The sheet | Before | Now |
+|---|---|---|---|
+| "Is there any wine with a quality rating of 10?" | wines of quality 3 to 8 | yes, likely correct | no |
+| "How many bolts are still in stock?" | a tab of deliveries, a tab of what was used | 800, all received, very likely wrong | 270 |
+| "What was our profit?" | a tab of sales, a tab of costs | 3,285, both added up, very likely wrong | 325 |
+| "Did Bo do better in reading the second time?" | two tabs of scores | yes, likely correct | no |
+| "Did the bowl get cheaper?" | old prices and new prices | no, likely correct | yes |
+| "In how many months did we make more than 150 after expenses?" | a tab of sales, a tab of expenses | 6, very likely wrong | 3 |
+| "Which season gained the most visitors?" | the visitors of two years, a tab each | Summer, the largest, likely correct | Autumn, by 785 |
+| "What is the average age of the members who came to yoga?" | a tab of members, a tab of visits | 40.25, one who came twice counted twice, likely correct | 42.33 |
+| "What is the total salary of everyone who took a holiday this year?" | staff, and their leave | 230,000, likely wrong | 141,000 |
+| "What is the average price of the products that sold more than 5 units?" | products, and their orders | 26.75, likely wrong | 46.33 |
+| "total amount for all European countries in GBP" | the demo sheet of orders | the one total on 29 of 30 days' exchange rates, a figure for each country on the other | the one total on all 30 |
+
+| Set (questions) | Right before | Right at the first asking of the change | Right now |
+|---|---:|---:|---:|
+| Two tabs or more, one total against another, a number no line holds (165), first answers | 100 (7 wrong with no warning) | 153 (0) | 156 (0); as served 165 |
+| Two tabs set against each other (76), first answers | 29 | 71 (1) | 76 (0) |
+| A figure of the things another tab names (28), as served | 19 (1) | 24 (1) | 26 (1) |
+
+The first two sets are those of the entries of DECISIONS.md named above; their "before" is the first answer, and an answer marked very likely wrong was
+retried by the live site then as now, so a person was often helped by the retry; what it gave was not asked. The 76 were asked before of a larger build that
+was not released. Of the 165 nine are right by the retry their mark owed. The first askings are the honest figures: what they showed was mended.
+
+A list that writes what goes out in one column and what comes in in another now holds each line's one amount as well: "How many transactions were over 100?" of
+such an account was 7, the payments out alone, in the build this was written on, and is 11. Of 20 questions over six such sheets that build had 16 right, and all
+20 with it.
+
+**What is still wrong.** "How much stock is left of the products that were ordered more than twice?" is told for each product, 12 and 300, and not in all, 312,
+with no warning; the engine before gave 312 by its retry. "How many units do we have in stock of the products ordered from Leeds?" is such a list too, under a warning.
+
+**The keep gate** (`python -m regress.run_public --gate q52-cand q53-cand --judge q52-candj q53-candj`; record `regress/sets/gates/2026-12-30-q53-cand.json`,
+the judge half's report `regress/sets/frozen_reads/2026-12-30-q53-candj.json`, the candidate's run under `regress/sets/public/records/q53-cand`). One look.
+First answers, totals only:
+
+| Set | Questions (answered) | Right, base -> candidate | Won | Lost | Wrong with no warning |
+|---|---|---|---|---|---|
+| WikiTableQuestions (`wtq-fresh3`) | 1,000 (1,000) | 850 -> 850 | 0 | 0 | 62 -> 62 |
+| DataBench (`databench-unread`) | 368 (308) | 258 -> 258 | 0 | 0 | 31 -> 31 |
+| HiTab's judge half (`hitab-judge`) | 296 (296) | 241 -> 241 | 0 | 0 | 24 -> 24 |
+| Fresh dev round three, judge half | 296 (296) | 263 -> 263 | 0 | 0 | 19 -> 19 |
+| **all** | **1,960 (1,900)** | **1,612 -> 1,612** | **0** | **0** | **136 -> 136** |
+
+Verdict by the rule: kept, no accuracy gain claimed. Right but warned of 121 -> 121, right but sent to its own retry at once 26 -> 26; as served, the judge
+half stands at 267 -> 267. These sets hold next to no question over linked tabs, so what the build is for does not show in them.
+
+**The references are kept on these files** (`python -m regress.run_dev_decisions --sets ... --keep --gate regress/sets/gates/2026-12-30-q53-cand.json`, the
+demo set with `--demo-maps`): all seven sets, each whole, no miss, no error. Right as before: fresh dev 605 of 622, DataBench 279 of 300, WikiTableQuestions 258
+of 300, messy 113 of 120, tabs 133 of 134, dated 339 of 343, demo 87 of 91. No answer moved, right or wrong, and wrong with no warning stays at 43. One level
+moved: FD-0425, wrong before and after, is likely wrong instead of very likely wrong, so its Retry waits for a click.
+
+**Cost.** Over the 1,819 questions of the six practice sets 27.97 -> 28.18 calls to the Decisions API and 77,781 -> 78,345 tokens a question; 1,448 of them send
+the very calls they sent. A workbook whose tabs name each other, hold the same things or hold days is asked one short call more a question, some 590 tokens.
+
+**Checks on this engine**: the 53 hermetic suites of `tests/run_all.py`, ruff, bandit, the nine live suites (each demo question once more beside two saved
+references, the question families on two days' exchange rates), and twelve draws a workbook of random readings (`tests/test_random_readings.py`), no engine
+error among them.
+
 ## Amounts in several currencies, tabs that list the same things, and sheets behind every worked-out answer, in one build: 1,611 -> 1,612 of 1,960 never-read first answers right, wrong with no warning 136 -> 136: kept, no accuracy gain claimed: `2ff4b673` (2026-12-30)
 
 Fourteen commits on the engine live since 00:20 UTC (9be6badf, engine d6e3e092), `f77c9dde` to `2ff4b673`. Each engine change has its entry in
